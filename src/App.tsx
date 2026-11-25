@@ -70,6 +70,9 @@ import {
   Wheat,
   X,
 } from "lucide-react";
+import { QuantityStepper as Quantity, PriceDisplay } from "./design-system/Commerce";
+import { money, isWeightedProduct, quantityUnits, lineItemTotal, formatQuantity, pricePer100g, unitPriceLabel } from "./design-system/pricing";
+import { useWinterMode } from "./design-system/useWinterMode";
 import { apiFetch, apiUrl } from "./api";
 import { BrandLogo } from "./components/BrandLogo";
 import { UrbanButton } from "./components/UrbanControls";
@@ -352,20 +355,6 @@ const orderStatusMeta: Record<OrderStatus, { label: string }> = {
   completed: { label: "Заказ доставлен" },
   cancelled: { label: "Заказ отменён" },
 };
-
-const money = (value: number) => `${value.toLocaleString("ru-RU")} ₽`;
-const isWeightedProduct = (product: Product) =>
-  product.step > 1 && product.unit.includes("г");
-const quantityUnits = (product: Product, quantity: number) =>
-  isWeightedProduct(product) ? quantity / product.step : quantity;
-const lineItemTotal = (product: Product, quantity: number, addonsTotal = 0) =>
-  Math.round((product.price + addonsTotal) * quantityUnits(product, quantity));
-const formatQuantity = (product: Product, quantity: number) =>
-  isWeightedProduct(product) ? `${quantity} г` : `${quantity} шт`;
-// Display rates use the same gram step as the cart. Fixed portions are sold by count.
-const pricePer100g = (product: Product) => product.price * 100 / product.step;
-const unitPriceLabel = (product: Product) =>
-  isWeightedProduct(product) ? `${money(pricePer100g(product))} / 100 г` : money(product.price);
 
 function categoryPriceLabel(products: Product[]) {
   const available = products.filter((product) => product.isActive && product.isAvailable);
@@ -907,7 +896,7 @@ function useFavorites() {
 }
 
 function App() {
-  const [winterEnabled, setWinterEnabled] = useState(() => localStorage.getItem("winter-mode") === "on");
+  const [winterEnabled, setWinterEnabled] = useWinterMode();
   const { data, error, reload } = useBootstrap();
   const cart = useCart(data);
   const location = useLocation();
@@ -947,11 +936,6 @@ function App() {
     document.documentElement.dataset.theme = activeTheme;
     localStorage.setItem("theme-mode", themeMode);
   }, [activeTheme, themeMode]);
-
-  useEffect(() => {
-    document.documentElement.dataset.winter = winterEnabled ? "on" : "off";
-    localStorage.setItem("winter-mode", winterEnabled ? "on" : "off");
-  }, [winterEnabled]);
 
   useEffect(() => {
     captureAttribution();
@@ -2297,7 +2281,7 @@ function HomeProductCard({
         </div>
         <div className="home-product-buy">
           <span>
-            <strong>{unitPriceLabel(product)}</strong>
+            <PriceDisplay product={product} />
             {!isWeightedProduct(product) && <small>{product.unit}</small>}
           </span>
           {needsConfiguration ? (
@@ -3310,7 +3294,7 @@ function ProductCard({
           </Link>
         </div>
         <div className="menu-product-buy">
-          <strong className="price">{unitPriceLabel(product)}</strong>
+          <PriceDisplay className="price" product={product} />
           {!isWeightedProduct(product) && <small>{product.unit}</small>}
           <button
             ref={configureButtonRef}
@@ -3776,38 +3760,6 @@ function ProductPage({
         )}
       </main>
       <HomeFooter settings={data.settings} />
-    </div>
-  );
-}
-
-function Quantity({
-  value,
-  step,
-  displayValue,
-  onChange,
-}: {
-  value: number;
-  step: number;
-  displayValue?: string;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <div className="quantity">
-      <button
-        type="button"
-        onClick={() => onChange(Math.max(value - step, step))}
-        aria-label="Уменьшить количество"
-      >
-        −
-      </button>
-      <span>{displayValue || value}</span>
-      <button
-        type="button"
-        onClick={() => onChange(value + step)}
-        aria-label="Увеличить количество"
-      >
-        +
-      </button>
     </div>
   );
 }
