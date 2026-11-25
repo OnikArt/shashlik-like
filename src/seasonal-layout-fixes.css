@@ -1,5 +1,5 @@
 /* Shared navigation and home hero refinements. */
-@media (min-width: 761px) {
+@media (min-width: 901px) {
   .urban-header .urban-nav { gap: clamp(2px, .55vw, 10px); }
   .urban-header .urban-nav > a {
     display: inline-flex;

@@ -362,6 +362,21 @@ const lineItemTotal = (product: Product, quantity: number, addonsTotal = 0) =>
   Math.round((product.price + addonsTotal) * quantityUnits(product, quantity));
 const formatQuantity = (product: Product, quantity: number) =>
   isWeightedProduct(product) ? `${quantity} г` : `${quantity} шт`;
+// Display rates use the same gram step as the cart. Fixed portions are sold by count.
+const pricePer100g = (product: Product) => product.price * 100 / product.step;
+const unitPriceLabel = (product: Product) =>
+  isWeightedProduct(product) ? `${money(pricePer100g(product))} / 100 г` : money(product.price);
+
+function categoryPriceLabel(products: Product[]) {
+  const available = products.filter((product) => product.isActive && product.isAvailable);
+  const gramRates = available.filter(isWeightedProduct).map(pricePer100g);
+  const portions = available.filter((product) => !isWeightedProduct(product)).map((product) => product.price);
+  return [
+    gramRates.length ? `От ${money(Math.min(...gramRates))} / 100 г` : "",
+    portions.length ? `От ${money(Math.min(...portions))}${gramRates.length ? " / шт" : ""}` : "",
+  ].filter(Boolean).join(" · ");
+}
+
 const defaultModifierSelections = (product: Product, data: Bootstrap): ModifierSelection[] =>
   (product.modifierGroupIds || []).flatMap((groupId) => {
     const group = data.modifierGroups.find((item) => item.id === groupId && item.isActive);
@@ -1694,7 +1709,29 @@ function HomeReboot({ data, cartCount, cartTotal, onCartOpen, activeOrder }: Hom
         </div>
         <div className="urban-hero-visual"><picture><source media="(max-width: 640px)" srcSet="/assets/home-hero-cinematic.webp" /><img src="/assets/home-hero-reference-v2.jpg" alt="Шашлык на шампурах с овощами и картофелем" width="1774" height="887" fetchPriority="high" /></picture></div>
       </section>
-      <section className="urban-section urban-categories" aria-labelledby="urban-categories-title"><div className="urban-heading"><div><p className="urban-eyebrow">Выбери свой вкус</p><h2 id="urban-categories-title">Наше меню</h2></div><Link to="/menu">Смотреть всё меню <ArrowRight size={18} /></Link></div><div className="urban-category-grid">{categories.slice(0, 4).map((item) => { const product = data.products.find((entry) => entry.isActive && entry.categoryId === item.id && entry.imageUrl); return <Link key={item.id} to={`/menu?category=${encodeURIComponent(item.id)}`} className="urban-category">{product && <img src={product.imageUrl} alt="" loading="lazy" decoding="async" />}<span className="urban-category-copy"><strong>{item.name}</strong>{item.minPrice && <small>{item.minPrice}</small>}</span><span className="urban-category-arrow"><ArrowRight size={19} aria-hidden="true" /></span></Link>; })}</div></section>
+      <section className="urban-section urban-categories" aria-labelledby="urban-categories-title">
+        <div className="urban-heading">
+          <div><p className="urban-eyebrow">Выбери свой вкус</p><h2 id="urban-categories-title">Наше меню</h2></div>
+          <Link to="/menu">Смотреть всё меню <ArrowRight size={18} /></Link>
+        </div>
+        <div className="urban-category-grid">
+          {categories.slice(0, 4).map((item) => {
+            const entries = data.products.filter((entry) => entry.categoryId === item.id);
+            const product = entries.find((entry) => entry.isActive && entry.imageUrl);
+            const priceLabel = categoryPriceLabel(entries);
+            return (
+              <Link key={item.id} to={`/menu?category=${encodeURIComponent(item.id)}`} className="urban-category">
+                {product && <img src={product.imageUrl} alt="" loading="lazy" decoding="async" />}
+                <span className="urban-category-copy">
+                  <strong>{item.name}</strong>
+                  {priceLabel && <small>{priceLabel}</small>}
+                </span>
+                <span className="urban-category-arrow"><ArrowRight size={19} aria-hidden="true" /></span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
       {sitePromo && <section className="urban-promo" aria-labelledby="urban-promo-title"><Gift size={40} aria-hidden="true" /><h2 id="urban-promo-title">Выгодные <em>акции</em></h2><p>Актуальные предложения для вашего заказа</p><Link className="urban-link-button urban-link-button--secondary" to="/promotions">Смотреть акции <ArrowRight size={18} /></Link></section>}
       <section className="urban-section urban-reasons" aria-labelledby="urban-reasons-title"><div><p className="urban-eyebrow">Нам доверяют</p><h2 id="urban-reasons-title">Почему<br />выбирают нас</h2></div><div className="urban-reasons-grid"><div><span className="urban-reason-number">01 / ОГОНЬ</span><Flame aria-hidden="true" /><strong>Настоящий мангал</strong><small>Готовим на углях, а не на конвейере.</small></div><div><span className="urban-reason-number">02 / ВКУС</span><Beef aria-hidden="true" /><strong>Блюда на углях</strong><small>Сочный вкус в каждом заказе.</small></div><div><span className="urban-reason-number">03 / СЕРВИС</span><Clock3 aria-hidden="true" /><strong>Удобный заказ</strong><small>От выбора блюда до получения.</small></div><div><span className="urban-reason-number">04 / ГОРОД</span><Heart aria-hidden="true" /><strong>Любимый вкус Воронежа</strong><small>Для тех, кто любит по-настоящему.</small></div></div></section>
       <section className="urban-section urban-story" aria-labelledby="urban-story-title"><img src="/assets/cinematic-grill-optimized.jpg" alt="Шашлык готовится на мангале" loading="lazy" decoding="async" /><div><p className="urban-eyebrow">О нас</p><h2 id="urban-story-title">Шашлык Лайк —<br />больше, чем еда</h2><p>Готовим блюда на углях и делаем заказ удобным для вас.</p><Link className="urban-link-button urban-link-button--secondary" to="/about">Узнать больше <ArrowRight size={18} /></Link></div></section>
@@ -2074,12 +2111,19 @@ function HomeHeader({
     };
   }, [phonesOpen]);
   useEffect(() => {
-    if (!open || window.innerWidth > 760) return;
+    if (!open) return;
+    const compactHeader = window.matchMedia("(max-width: 900px)");
+    const closeOnDesktop = () => { if (!compactHeader.matches) setOpen(false); };
+    compactHeader.addEventListener("change", closeOnDesktop);
     const previousOverflow = document.body.style.overflow;
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", closeOnEscape);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener("keydown", closeOnEscape); };
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+      compactHeader.removeEventListener("change", closeOnDesktop);
+    };
   }, [open]);
   useEffect(() => { setOpen(false); }, [location.pathname]);
   const navigation = [
@@ -2253,8 +2297,8 @@ function HomeProductCard({
         </div>
         <div className="home-product-buy">
           <span>
-            <strong>{money(product.price)}</strong>
-            <small>{product.unit}</small>
+            <strong>{unitPriceLabel(product)}</strong>
+            {!isWeightedProduct(product) && <small>{product.unit}</small>}
           </span>
           {needsConfiguration ? (
             <Link
@@ -3211,7 +3255,7 @@ function ProductCard({
 
   const handleAdd = () => {
     if (!product.isAvailable) return;
-    if (hasModifiers) {
+    if (hasModifiers || isWeightedProduct(product)) {
       trackEvent("product_view", { productId: product.id });
       setConfiguring(true);
       return;
@@ -3266,8 +3310,8 @@ function ProductCard({
           </Link>
         </div>
         <div className="menu-product-buy">
-          <small>{product.unit}</small>
-          <strong className="price">{money(product.price)}</strong>
+          <strong className="price">{unitPriceLabel(product)}</strong>
+          {!isWeightedProduct(product) && <small>{product.unit}</small>}
           <button
             ref={configureButtonRef}
             type="button"
@@ -3313,6 +3357,13 @@ function ProductCard({
               </button>
             </header>
             <div className="configurator-content">
+              {isWeightedProduct(product) && (
+                <fieldset className="configurator-addons">
+                  <legend>Вес · {unitPriceLabel(product)}</legend>
+                  <Quantity value={quantity} step={product.step}
+                    displayValue={formatQuantity(product, quantity)} onChange={setQuantity} />
+                </fieldset>
+              )}
               {product.options?.length ? (
                 <label className="configurator-field">
                   <span>Лаваш</span>
@@ -3593,7 +3644,7 @@ function ProductPage({
             </div>
             {product.categoryId === "combo" && <div className="product-set-components"><h2>В составе сета</h2><ul>{(product.components || []).map((component) => { const included = data.products.find((item) => item.id === component.productId); return included ? <li key={included.id}>{included.name} — {component.quantity} {included.unit}</li> : null; })}</ul></div>}
             <div className="product-detail-meta">
-              <span>{product.unit}</span>
+              <span>{isWeightedProduct(product) ? unitPriceLabel(product) : product.unit}</span>
               <span
                 className={
                   product.isAvailable ? "status-pill ok" : "status-pill stop"
