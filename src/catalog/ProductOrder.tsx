@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { Heart, X } from "lucide-react";
-import type { Bootstrap, MenuProps, Product } from "../App";
+import type { Bootstrap, CartItem, MenuProps, Product } from "../App";
 import { Button, Checkbox, IconButton, Radio, Select } from "../design-system/Controls";
 import { QuantityStepper } from "../design-system/Commerce";
 import { formatQuantity, isWeightedProduct, lineItemTotal, money, pricePer100g, unitPriceLabel } from "../design-system/pricing";
@@ -21,12 +21,12 @@ function Rate({ product }: { product: Product }) {
     <span>{weighted ? "/ 100 г" : product.unit}</span></div>;
 }
 
-export function ProductConfiguration({ product, data, onAdd, onDone }: OrderProps & { onDone?: () => void }) {
-  const [quantity, setQuantity] = useState(product.step || 1);
-  const [option, setOption] = useState("");
-  const [addons, setAddons] = useState<string[]>([]);
-  const [modifiers, setModifiers] = useState(() => defaultModifierSelections(product, data));
-  const [onion, setOnion] = useState(false);
+export function ProductConfiguration({ product, data, onAdd, onDone, initial }: OrderProps & { onDone?: () => void; initial?: CartItem }) {
+  const [quantity, setQuantity] = useState(initial?.quantity ?? (product.step || 1));
+  const [option, setOption] = useState(initial?.option ?? "");
+  const [addons, setAddons] = useState<string[]>(initial?.addons ?? []);
+  const [modifiers, setModifiers] = useState(() => defaultModifierSelections(product, data).map(selection => initial ? { ...selection, optionIds: initial.modifiers?.find(group => group.groupId === selection.groupId)?.optionIds ?? [] } : selection));
+  const [onion, setOnion] = useState(initial?.onionChoice === "with");
   const prefix = useId();
   const groups = activeGroups(product, data);
   const extras = availableAddons(product, data);
@@ -75,12 +75,12 @@ export function ProductConfiguration({ product, data, onAdd, onDone }: OrderProp
     <div className={s.buyBar}>
       {(needsOption || missing) && product.isAvailable && <small>Выберите {needsOption ? "вариант блюда" : missing?.name}.</small>}
       <div><span>Итого</span><strong data-total="">{money(total)}</strong></div>
-      <Button disabled={!canAdd} onClick={add}>{product.isAvailable ? "В корзину" : "Недоступно"}</Button>
+      <Button disabled={!canAdd} onClick={add}>{product.isAvailable ? (initial ? "Сохранить" : "В корзину") : "Недоступно"}</Button>
     </div>
   </div>;
 }
 
-function ProductDialog({product, data, onAdd, close}: OrderProps & { close: () => void }) {
+export function ProductDialog({product, data, onAdd, close, initial}: OrderProps & { close: () => void; initial?: CartItem }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useId();
   useEffect(() => {
@@ -100,7 +100,7 @@ function ProductDialog({product, data, onAdd, close}: OrderProps & { close: () =
     <div className={s.dialogClose}><IconButton label="Закрыть настройку" onClick={close}><X size={20}/></IconButton></div>
     <ProductPhoto sizes="(max-width: 540px) 100vw, 480px" className={s.dialogPhoto} src={productDisplayImage(product)} width="800" height="600" alt=""/>
     <div className={s.dialogBody}><header><h2 id={title}>{product.name}</h2>{product.description && <p>{product.description}</p>}</header>
-      <ProductConfiguration product={product} data={data} onAdd={onAdd} onDone={close}/></div>
+      <ProductConfiguration product={product} data={data} onAdd={onAdd} onDone={close} initial={initial}/></div>
   </dialog>,document.body);
 }
 

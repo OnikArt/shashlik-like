@@ -1,6 +1,6 @@
 import storefront from "./components/storefront.module.css";
 import { EditionLogo } from "./components/BrandLogo";
-import { ProductCard as CatalogCard, ProductConfiguration } from "./catalog/ProductOrder";
+import { ProductCard as CatalogCard, ProductConfiguration, ProductDialog } from "./catalog/ProductOrder";
 import { productDisplayImage, supportsOnionChoice } from "./catalog/productOptions";
 import { ProductPhoto } from "./catalog/ProductPhoto";
 import { CatalogStatus } from "./catalog/CatalogStatus";
@@ -183,7 +183,7 @@ export type Bootstrap = {
   pickupPoints: PickupPoint[];
   settings: Settings;
 };
-type CartItem = {
+export type CartItem = {
   productId: string;
   quantity: number;
   option?: string;
@@ -685,6 +685,7 @@ function useCart(data: Bootstrap | null) {
           const modifiersTotal = modifiers.reduce((sum, selection) => sum + selection.options.reduce((optionSum, option) => optionSum + option.price, 0), 0);
           return {
             ...item,
+            original: item,
             product,
             addons,
             modifiers,
@@ -694,6 +695,7 @@ function useCart(data: Bootstrap | null) {
         .filter(Boolean) as Array<
         Omit<CartItem, "addons" | "modifiers"> & {
           product: Product;
+          original: CartItem;
           addons: Addon[];
           modifiers: Array<{ group: ModifierGroup; options: ModifierOption[] }>;
           lineTotal: number;
@@ -803,6 +805,10 @@ function useCart(data: Bootstrap | null) {
     );
   }
 
+  function replaceItem(previous: CartItem, next: CartItem) {
+    setItems(current => current.map(item => item === previous ? next : item));
+  }
+
   function clear() {
     setItems([]);
   }
@@ -821,6 +827,7 @@ function useCart(data: Bootstrap | null) {
     add,
     update,
     remove,
+    replaceItem,
     clear,
   };
 }
@@ -3003,6 +3010,7 @@ function CartDrawer({
     const scrollbarWidth =
       window.innerWidth - document.documentElement.clientWidth;
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return;
       if (event.key === "Escape") {
         event.preventDefault();
         onCloseRef.current();
@@ -3082,7 +3090,7 @@ type CommercePageProps = {
 function CartPage({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
   useEffect(() => trackEvent("cart_opened", { value: cart.subtotal }), []);
   return (
-    <div className="home-shell commerce-shell">
+    <div className={`home-shell commerce-shell ${editionTokens.scope} ${storefront.commerce}`}>
       <HomeHeader
         settings={data.settings}
         cartCount={cart.count}
@@ -3091,9 +3099,6 @@ function CartPage({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
         activeOrder={activeOrder}
       />
       <main className="cart-page">
-        <div className="commerce-backdrop" aria-hidden="true">
-          <img src="/assets/home-hero-cinematic.webp" alt="" />
-        </div>
         <div className="cart-page-shell home-container">
           <div className="cart-page-intro">
             <Link className="cart-page-close" to="/menu" aria-label="Закрыть корзину и вернуться в меню">
@@ -3138,6 +3143,8 @@ function CartContent({
   checkoutSummary?: boolean;
   checkoutQuote?: { discount: number; total: number; deliveryPrice: number } | null;
 }) {
+  const [editing, setEditing] = useState<CartItem | null>(null);
+  const editProduct = editing && data.products.find(product => product.id === editing.productId);
   const [promoDraft, setPromoDraft] = useState(cart.promoCode);
   const promoInputId = checkoutSummary ? "checkout-promo-code" : compact ? "drawer-promo-code" : "cart-promo-code";
   const promoControls = checkoutSummary
@@ -3154,7 +3161,7 @@ function CartContent({
   if (!cart.detailed.length) {
     return (
       <div className={`empty-cart${compact ? " compact" : ""}`}>
-        <img className="empty-cart-visual" src="/assets/basket-3d.png" alt="" aria-hidden="true" />
+        <ShoppingBag size={46} aria-hidden="true" />
         {compact ? <h2>Пока пусто</h2> : <h2>Выберите блюдо по вкусу</h2>}
         <p>{compact ? "Выберите блюда — мы сохраним их здесь." : "Шашлык, шаурма и другие блюда уже ждут вас в меню."}</p>
         <Link className="button primary" to="/menu" onClick={onCheckout}>
@@ -3167,7 +3174,7 @@ function CartContent({
     <div className="cart-items">
       {cart.detailed.map((item, index) => (
         <article key={`${item.productId}-${index}`} className="cart-row">
-          <img src={productDisplayImage(item.product)} alt="" />
+          <ProductPhoto src={productDisplayImage(item.product)} sizes="100px" width={100} height={84} loading="lazy" alt=""/>
           <div>
             <strong>{item.product.name}</strong>
             {item.option && <small>{item.option}</small>}
@@ -3176,6 +3183,8 @@ function CartContent({
             ) : null}
             {supportsOnionChoice(item.product) && <small>{item.onionChoice === "with" ? "С луком" : "Без лука"}</small>}
             {item.modifiers.length ? <small>{item.modifiers.flatMap((selection) => selection.options.map((option) => `${selection.group.name}: ${option.name}`)).join(" · ")}</small> : null}
+            {!checkoutSummary && item.product.isAvailable && <button type="button" className={storefront.edit}
+              onClick={() => setEditing(item.original)}>Изменить состав</button>}
             <Quantity
               value={item.quantity}
               step={item.product.step || 1}
@@ -3196,6 +3205,10 @@ function CartContent({
           </div>
         </article>
       ))}
+      {editing && editProduct && <ProductDialog product={editProduct} data={data} initial={editing}
+        close={() => setEditing(null)}
+        onAdd={(product, quantity, option, addons = [], modifiers, onionChoice) =>
+          cart.replaceItem(editing, { productId: product.id, quantity, option, addons, modifiers, onionChoice })}/>}
     </div>
   );
   const crossSellBlock = crossSell.length > 0 && (
@@ -3231,7 +3244,7 @@ function CartContent({
         <div className="cart-heading">
           <div>
             <p>Состав заказа</p>
-            <h1 id={titleId}>В корзине</h1>
+            <h2 id={titleId}>Состав корзины</h2>
           </div>
           <span className="cart-heading-count">{cart.detailed.length}</span>
         </div>
@@ -3562,7 +3575,7 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
     : null);
 
   return (
-    <div className="home-shell commerce-shell">
+    <div className={`home-shell commerce-shell ${editionTokens.scope} ${storefront.commerce}`}>
       <HomeHeader
         settings={data.settings}
         cartCount={cart.count}
@@ -3571,15 +3584,12 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
         activeOrder={activeOrder}
       />
       <main className="checkout-page">
-        <div className="checkout-hero" aria-hidden="true">
-          <img src="/assets/chicken-skewer-reference-v1.jpg" alt="" />
-        </div>
         <div className="home-container checkout-wrap">
           <Link className="checkout-back" to="/cart">
             <ArrowLeft aria-hidden="true" /> Вернуться в корзину
           </Link>
           <div className="page-head">
-            <p>Оформление заказа</p>
+
             <h1>
               Оформление <strong>заказа</strong>
             </h1>
@@ -3591,7 +3601,7 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
           <form className="checkout-grid" onSubmit={submit}>
             <div className="form-panel checkout-form-card">
               <section className="checkout-step checkout-step-fulfillment" aria-labelledby="checkout-fulfillment-title">
-              <h2 id="checkout-fulfillment-title"><span className="checkout-step-number">1</span>Способ получения</h2>
+              <h2 id="checkout-fulfillment-title">Способ получения</h2>
               <div className="segmented checkout-fulfillment-options">
                 <button
                   type="button"
@@ -3612,7 +3622,7 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
               </div>
               </section>
               <section className="checkout-step checkout-step-address" aria-labelledby="checkout-address-title">
-                <h2 id="checkout-address-title"><span className="checkout-step-number">2</span>{deliveryType === "delivery" ? "Адрес доставки" : "Точка самовывоза"}</h2>
+                <h2 id="checkout-address-title">{deliveryType === "delivery" ? "Адрес доставки" : "Точка самовывоза"}</h2>
               {deliveryType === "delivery" ? (
                 <>
                   <label>
@@ -3716,14 +3726,14 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
               )}
               </section>
               <section className="checkout-step checkout-step-contact" aria-labelledby="checkout-contact-title">
-                <h2 id="checkout-contact-title"><span className="checkout-step-number">3</span>Контактные данные</h2>
+                <h2 id="checkout-contact-title">Контактные данные</h2>
                 <div className="checkout-contact-fields">
                   <label>Ваше имя<span className="checkout-input-wrap"><UserRound aria-hidden="true" /><input required minLength={2} autoComplete="name" value={form.customerName} onChange={(event) => setForm({ ...form, customerName: event.target.value })} placeholder="Как к вам обращаться" /></span></label>
-                  <label>Телефон<span className="checkout-input-wrap"><Phone aria-hidden="true" /><input required title="Введите номер в формате +7 (900) 000-00-00" inputMode="tel" autoComplete="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: formatRussianPhone(event.target.value) })} placeholder="+7 (___) ___-__-__" /></span></label>
+                  <label>Телефон<span className="checkout-input-wrap"><Phone aria-hidden="true" /><input required type="tel" title="Введите номер в формате +7 (900) 000-00-00" inputMode="tel" autoComplete="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: formatRussianPhone(event.target.value) })} placeholder="+7 (___) ___-__-__" /></span></label>
                 </div>
               </section>
               <section className="checkout-step checkout-step-payment" aria-labelledby="checkout-payment-title">
-                <h2 id="checkout-payment-title"><span className="checkout-step-number">4</span>Способ оплаты при получении</h2>
+                <h2 id="checkout-payment-title">Способ оплаты при получении</h2>
               <div className="payment-note">
                 <div
                   className="segmented checkout-payment-options"
@@ -3771,10 +3781,10 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
               </div>
               </section>
               <section className="checkout-step checkout-step-comment" aria-labelledby="checkout-comment-title">
-                <h2 id="checkout-comment-title"><span className="checkout-step-number">5</span><span className="checkout-step-title">Комментарий к заказу <small>по желанию</small></span></h2>
+                <h2 id="checkout-comment-title"><span className="checkout-step-title">Комментарий к заказу <small>по желанию</small></span></h2>
                 <label><span className="sr-only">Комментарий к заказу</span><span className="checkout-input-wrap checkout-textarea-wrap"><MessageCircle aria-hidden="true" /><textarea value={form.comment} onChange={(event) => setForm({ ...form, comment: event.target.value })} placeholder="Например: без лука, больше соуса и т. д." /></span></label>
               </section>
-              {error && <p className="form-error">{error}</p>}
+              {error && <p className="form-error" role="alert">{error}</p>}
             </div>
             <aside className="summary-panel">
               <div className="checkout-summary-head"><div><h2>Ваш заказ</h2><span>{cart.detailed.length} {new Intl.PluralRules("ru").select(cart.detailed.length) === "one" ? "позиция" : new Intl.PluralRules("ru").select(cart.detailed.length) === "few" ? "позиции" : "позиций"}</span></div><Link to="/cart" aria-label="Изменить состав заказа"><ArrowRight aria-hidden="true" /> Изменить</Link></div>
