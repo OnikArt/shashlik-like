@@ -1,0 +1,31 @@
+.flow { background:var(--background); color:var(--text); padding-block:var(--section); }
+.wrap,.foot { width:min(calc(100% - 2 * var(--gutter)),var(--max-width)); margin-inline:auto; }
+.wrap > section + section { margin-top:var(--section); }
+.head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:12px 24px; margin-bottom:20px; }
+.flow h2 { font:var(--h2); color:var(--heading); letter-spacing:-.035em; text-transform:none; margin:0; }
+.flow a,.footer a { color:inherit; text-underline-offset:4px; }
+.flow a:hover,.footer a:hover { color:var(--brand); }
+.categories,.points { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:16px; }
+.category { display:grid; grid-template-columns:minmax(0,1fr) 96px; align-items:center; gap:12px; padding:12px; background:var(--surface); border-radius:var(--radius); text-decoration:none; }
+.category img { width:96px; height:72px; display:block; object-fit:cover; border-radius:var(--radius); grid-column:2; grid-row:1; }
+.category span { grid-column:1; grid-row:1; overflow-wrap:anywhere; }
+.category small,.points small { display:block; color:var(--text-secondary); font:var(--caption); }
+.band,.season,.story { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; padding:clamp(20px,4vw,48px); border-radius:var(--radius-media); background:var(--selection); }
+.season { background:var(--heading); color:var(--inverse); }
+.season h2,.season a,.season a:hover { color:inherit; }
+.story img { display:block; width:100%; height:auto; aspect-ratio:2; object-fit:cover; border-radius:var(--radius); }
+.band p,.season p,.story p { margin-block:12px; }
+.points article,.faq details { padding:16px 0; border-top:1px solid var(--control-border); }
+.points h3 { font:var(--h5); margin:0; }
+.points p { margin:8px 0; }
+.points a,.faq summary,.footer a { display:inline-flex; align-items:center; min-height:44px; }
+.points a + a { margin-inline-start:12px; }
+.faq summary { cursor:pointer; font:var(--label); }
+.faq summary::before { content:"+"; margin-inline-end:12px; }
+.faq details[open] summary::before { content:"−"; }
+.faq p { margin:0 0 0 22px; color:var(--text-secondary); }
+.footer { background:var(--surface-secondary); padding:32px 0; border-top:1px solid var(--border); }
+.foot { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:16px; }
+.foot nav,.foot div { display:flex; align-items:flex-start; flex-direction:column; }
+.foot small { color:var(--text-secondary); }
+@media(max-width:690px) { .band,.season,.story { grid-template-columns:1fr; gap:12px; } }

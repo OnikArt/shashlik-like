@@ -129,3 +129,12 @@
  .dialogBody .buyBar { padding:10px 0 max(10px,env(safe-area-inset-bottom)); }
 }
 @media(max-width:369px){.grid { grid-template-columns:minmax(0,1fr); } .cardBuy { flex-direction:row; align-items:center; } }
+
+.choiceRow { padding-inline:8px; border-radius:var(--radius); }
+.choiceRow:has(input:checked) { background:var(--selection); color:var(--heading); }
+.choiceRow:has(input:focus-visible) { outline:2px solid var(--focus); outline-offset:2px; }
+.rate strong { color:var(--heading); font-weight:760; }
+.cardBuy button:enabled:active { background:var(--brand-active); color:var(--inverse); }
+@media (min-width:370px) and (max-width:700px) {
+  .cardCopy > p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+}

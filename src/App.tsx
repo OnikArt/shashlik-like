@@ -1,3 +1,5 @@
+import storefront from "./components/storefront.module.css";
+import { EditionLogo } from "./components/BrandLogo";
 import { ProductCard as CatalogCard, ProductConfiguration } from "./catalog/ProductOrder";
 import { productDisplayImage, supportsOnionChoice } from "./catalog/productOptions";
 import { ProductPhoto } from "./catalog/ProductPhoto";
@@ -1654,42 +1656,73 @@ type HomeProps = {
 const homePrimaryPhone = "+7 (909) 211-82-11";
 const phoneHref = (value: string) => `tel:${value.replace(/[^+\d]/g, "")}`;
 
-function HomeReboot({ data, cartCount, cartTotal, onCartOpen, activeOrder }: HomeProps) {
+function HomeReboot({ data, onAdd, cartCount, cartTotal, onCartOpen, activeOrder }: HomeProps) {
   const { enabled: winter } = useContext(WinterContext);
-  const pork = data.products.find(product => product.id === "pork-neck" && product.isActive);
-  const categories = data.categories.filter((item) => item.isActive !== false && data.products.some((product) => product.isActive && product.categoryId === item.id));
-  const sitePromo = data.promotions?.find((promotion) => promotion.code === "САЙТ" && promotion.type === "percent" && promotion.amount === 10);
+  const { favorites, toggleFavorite } = useFavorites();
+  const [copyStatus, setCopyStatus] = useState("");
+  const available = data.products.filter(product => product.isActive && product.isAvailable);
+  const pork = available.find(product => product.id === "pork-neck");
+  const groups = data.categories.filter(category => category.isActive !== false)
+    .map(category => ({ category, products: available.filter(product => product.categoryId === category.id) }))
+    .filter(group => group.products.length);
+  const recommendations = available.filter(product => product.isFeatured).slice(0, 4);
+  const sitePromo = data.promotions?.find(promo => promo.code === "САЙТ" && promo.type === "percent" && promo.amount === 10);
+  const points = data.pickupPoints.filter(point => point.isActive);
+  const { freeDeliveryFrom, deliveryPrice } = data.settings;
+  const deliveryTerms = `Доставка бесплатно от ${money(freeDeliveryFrom)} до применения скидки. При меньшей сумме доставка стоит ${money(deliveryPrice)}.`;
+  const questions = [
+    ["Сколько стоит доставка?", deliveryTerms],
+    ["Как оплатить заказ?", "Выберите доступный способ оплаты при оформлении. Оплата производится при получении."],
+    ["Как считается цена весового блюда?", "В меню указана цена за 100 г. При выборе порции вы увидите итог с учётом веса и дополнений."],
+    ...(sitePromo ? [["Куда ввести промокод?", `Введите «${sitePromo.code}» в корзине и нажмите «Применить». Скидка появится в сумме заказа.`]] : []),
+  ];
   return <div className="urban-home">
     <HomeHeader settings={data.settings} cartCount={cartCount} cartTotal={cartTotal} onCartOpen={onCartOpen} activeOrder={activeOrder} />
     <main>
-      <GrillHero winter={winter} deliveryPrice={data.settings.deliveryPrice} freeFrom={data.settings.freeDeliveryFrom}
+      <GrillHero winter={winter} deliveryPrice={deliveryPrice} freeFrom={freeDeliveryFrom}
         promo={sitePromo} productLink={pork ? `/product/${pork.slug}` : undefined} />
-      <section className="urban-section urban-categories" aria-labelledby="urban-categories-title">
-        <div className="urban-heading">
-          <div><p className="urban-eyebrow">Выбери свой вкус</p><h2 id="urban-categories-title">Наше меню</h2></div>
-          <Link to="/menu">Смотреть всё меню <ArrowRight size={18} /></Link>
-        </div>
-        <div className="urban-category-grid">
-          {categories.slice(0, 4).map((item) => {
-            const entries = data.products.filter((entry) => entry.categoryId === item.id);
-            const product = entries.find((entry) => entry.isActive && entry.imageUrl);
-            const priceLabel = categoryPriceLabel(entries);
-            return (
-              <Link key={item.id} to={`/menu?category=${encodeURIComponent(item.id)}`} className="urban-category">
-                {product && <img src={product.imageUrl} alt="" loading="lazy" decoding="async" />}
-                <span className="urban-category-copy">
-                  <strong>{item.name}</strong>
-                  {priceLabel && <small>{priceLabel}</small>}
-                </span>
-                <span className="urban-category-arrow"><ArrowRight size={19} aria-hidden="true" /></span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-      {sitePromo && <section className="urban-promo" aria-labelledby="urban-promo-title"><Gift size={40} aria-hidden="true" /><h2 id="urban-promo-title">Выгодные <em>акции</em></h2><p>Актуальные предложения для вашего заказа</p><Link className="urban-link-button urban-link-button--secondary" to="/promotions">Смотреть акции <ArrowRight size={18} /></Link></section>}
-      <section className="urban-section urban-reasons" aria-labelledby="urban-reasons-title"><div><p className="urban-eyebrow">Нам доверяют</p><h2 id="urban-reasons-title">Почему<br />выбирают нас</h2></div><div className="urban-reasons-grid"><div><span className="urban-reason-number">01 / ОГОНЬ</span><Flame aria-hidden="true" /><strong>Настоящий мангал</strong><small>Готовим на углях, а не на конвейере.</small></div><div><span className="urban-reason-number">02 / ВКУС</span><Beef aria-hidden="true" /><strong>Блюда на углях</strong><small>Сочный вкус в каждом заказе.</small></div><div><span className="urban-reason-number">03 / СЕРВИС</span><Clock3 aria-hidden="true" /><strong>Удобный заказ</strong><small>От выбора блюда до получения.</small></div><div><span className="urban-reason-number">04 / ГОРОД</span><Heart aria-hidden="true" /><strong>Любимый вкус Воронежа</strong><small>Для тех, кто любит по-настоящему.</small></div></div></section>
-      <section className="urban-section urban-story" aria-labelledby="urban-story-title"><img src="/assets/cinematic-grill-optimized.jpg" alt="Шашлык готовится на мангале" loading="lazy" decoding="async" /><div><p className="urban-eyebrow">О нас</p><h2 id="urban-story-title">Шашлык Лайк —<br />больше, чем еда</h2><p>Готовим блюда на углях и делаем заказ удобным для вас.</p><Link className="urban-link-button urban-link-button--secondary" to="/about">Узнать больше <ArrowRight size={18} /></Link></div></section>
+      <div className={editionTokens.scope + " " + storefront.flow}><div className={storefront.wrap}>
+        <section aria-labelledby="home-categories">
+          <div className={storefront.head}><h2 id="home-categories">Выберите блюда</h2><Link to="/menu">Всё меню <ArrowRight size={16}/></Link></div>
+          <div className={storefront.categories}>{groups.map(({category, products}) =>
+            <Link className={storefront.category} key={category.id} to={`/menu?category=${encodeURIComponent(category.id)}`}>
+              <ProductPhoto src={productDisplayImage(products[0])} sizes="96px" width={96} height={72} alt="" loading="lazy"/>
+              <span><strong>{category.name}</strong><small>{categoryPriceLabel(products)}</small></span>
+            </Link>)}</div>
+        </section>
+        {!!recommendations.length && <section aria-labelledby="home-recommendations">
+          <div className={storefront.head}><h2 id="home-recommendations">Рекомендуем попробовать</h2></div>
+          <div className={catalog.grid}>{recommendations.map(product => <ProductCard key={product.id} product={product} data={data}
+            onAdd={onAdd} favorite={favorites.includes(product.id)} onFavorite={toggleFavorite}/>)}</div>
+        </section>}
+        <section className={storefront.band} aria-label="Доставка и скидка">
+          <div><h2>Доставка и самовывоз</h2><p>{deliveryTerms}</p><Link to="/delivery">Условия получения заказа</Link></div>
+          {sitePromo && <div><h2>−{sitePromo.amount}% по коду «{sitePromo.code}»</h2><p>Добавьте промокод в корзине.</p>
+            <CatalogButton variant="secondary" onClick={async () => {
+              try { await navigator.clipboard.writeText(sitePromo.code); setCopyStatus("Промокод скопирован"); }
+              catch { setCopyStatus(`Введите «${sitePromo.code}» в корзине`); }
+            }}>Скопировать промокод</CatalogButton>
+            <p role="status">{copyStatus}</p></div>}
+        </section>
+        {winter && <section className={storefront.season}><h2>Блюда на углях к праздничному столу</h2>
+          <div><p>Выберите шашлык, люля-кебаб и дополнения к зимнему ужину.</p><Link to="/menu">Смотреть меню</Link></div></section>}
+        <section className={storefront.story}>
+          <img src="/assets/grill-pork-480.jpg" srcSet="/assets/grill-pork-480.jpg 480w, /assets/grill-pork-900.jpg 900w" sizes="(max-width: 690px) 90vw, 50vw" width={900} height={600}
+            alt="Свиная шея на лаваше с луком и зеленью" loading="lazy" decoding="async"/>
+          <div><h2>С мангала к вашему столу</h2><p>Шашлык и люля-кебаб готовим на углях в Воронеже.</p><Link to="/about">О «Шашлык Лайк»</Link></div>
+        </section>
+        {!!points.length && <section aria-labelledby="home-pickup">
+          <div className={storefront.head}><h2 id="home-pickup">Где забрать заказ</h2><Link to="/delivery#kiosks">Точки самовывоза</Link></div>
+          <div className={storefront.points}>{points.map(point => <article key={point.id}>
+            <h3>{point.address || point.name}</h3>{point.hours && <p>{point.hours}</p>}
+            {point.phone && <a href={phoneHref(point.phone)}>{point.phone}</a>}
+            {point.mapUrl && <a href={point.mapUrl} target="_blank" rel="noreferrer">Маршрут</a>}
+          </article>)}</div>
+        </section>}
+        <section className={storefront.faq} aria-labelledby="home-faq"><div className={storefront.head}><h2 id="home-faq">Частые вопросы</h2></div>
+          {questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+        </section>
+      </div></div>
     </main><HomeFooter settings={data.settings} />
   </div>;
 }
@@ -2606,60 +2639,22 @@ function FavoritesPage({
 }
 
 function HomeFooter({ settings }: { settings: Settings }) {
-  const secondaryPhone = formatRussianPhone(settings.phone);
-  const telegramBrand = settings.telegramBrand.toLowerCase();
-  const telegramOrders = settings.telegramOrders.toLowerCase();
-  return (
-    <footer className={`home-footer ${editionTokens.winterPalette}`}>
-      <div className="home-container">
-        <div>
-          <Link className="home-brand" to="/">
-            <span className="home-brand-mark">
-              <ThumbsUp />
-            </span>
-            <span>
-              <strong>
-                ШАШЛЫК <i>ЛАЙК</i> × ШАШЛЫЧ<i>ОК</i>
-              </strong>
-              <small>Воронеж · настоящий вкус на углях</small>
-            </span>
-          </Link>
-          <p>Две сети — одна любовь к настоящему вкусу.</p>
-        </div>
-        <nav>
-          <strong>Навигация</strong>
-          <Link to="/menu">Меню</Link>
-          <Link to="/promotions">Акции</Link>
-          <Link to="/delivery">Доставка</Link>
-          <Link to="/favorites">Избранное</Link>
-          <Link to="/about">О нас</Link>
-          <Link to="/contacts">Контакты</Link>
-        </nav>
-        <div>
-          <strong>Контакты</strong>
-          <a href={phoneHref(homePrimaryPhone)}>{homePrimaryPhone}</a>
-          <a href={phoneHref(secondaryPhone)}>{secondaryPhone}</a>
-          <span>Ежедневно {settings.workHours}</span>
-        </div>
-        <div>
-          <strong>Мы в Telegram</strong>
-          <a href={`https://t.me/${telegramBrand.replace("@", "")}`}>
-            {telegramBrand}
-          </a>
-          <a href={`https://t.me/${telegramOrders.replace("@", "")}`}>
-            {telegramOrders}
-          </a>
-        </div>
-      </div>
-      <div className="home-footer-bottom home-container">
-        <span>
-          © {new Date().getFullYear()} Шашлык Лайк × ШашлычОК. Все права
-          защищены.
-        </span>
-        <span>Воронеж</span>
-      </div>
-    </footer>
-  );
+  const { enabled } = useContext(WinterContext);
+  const phones = [...new Set([homePrimaryPhone, formatRussianPhone(settings.phone)].filter(Boolean))];
+  const channels = [...new Set([settings.telegramBrand, settings.telegramOrders].filter(Boolean))];
+  return <footer className={editionTokens.scope + " " + storefront.footer}>
+    <div className={storefront.foot}>
+      <div><Link to="/" aria-label="На главную"><EditionLogo winter={enabled}/></Link>
+        <strong>Шашлык Лайк × ШашлычОК</strong><small>© {new Date().getFullYear()} · Воронеж</small></div>
+      <nav aria-label="Разделы сайта"><Link to="/menu">Меню</Link><Link to="/promotions">Акции</Link>
+        <Link to="/delivery">Доставка и самовывоз</Link><Link to="/favorites">Избранное</Link>
+        <Link to="/about">О нас</Link><Link to="/contacts">Контакты</Link></nav>
+      <div><strong>Вопросы о заказе</strong>
+        {phones.map(phone => <a key={phone} href={phoneHref(phone)}>{phone}</a>)}
+        {settings.workHours && <small>{settings.workHours}</small>}
+        {channels.map(channel => <a key={channel} href={`https://t.me/${channel.replace(/^@/, "")}`}>{channel}</a>)}</div>
+    </div>
+  </footer>;
 }
 
 function CategoryBand({ categories }: { categories: Category[] }) {
