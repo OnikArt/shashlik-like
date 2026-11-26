@@ -53,3 +53,17 @@
 .locations { scroll-margin-top:90px; }
 .locations p { white-space:pre-line; }
 .locations a { overflow-wrap:anywhere; }
+
+.system { min-height:60vh; display:grid; place-items:center; padding:var(--gutter); }
+.system > section { width:min(100%,660px); padding:clamp(20px,5vw,48px); background:var(--surface); border-radius:var(--radius-media); }
+.system h1,.orderIntro h1 { font:var(--h1); color:var(--heading); text-transform:none; letter-spacing:-.04em; }
+.system a { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--brand); }
+.system p,.orderIntro p { color:var(--text-secondary); margin-block:12px; }
+.orderIntro { width:min(calc(100% - 2 * var(--gutter)),var(--max-width)); margin-inline:auto; padding-block:var(--s8); }
+.orderIntro h1 { margin:0; }
+.tracking { background:var(--background) !important; color:var(--text); }
+.tracking :global(:is(.order-status-card,.order-status-tracker,.order-status-thanks,.order-status-review)) { background:var(--surface) !important; border-color:var(--border) !important; box-shadow:none !important; }
+.tracking :global(:is(.order-status-card,.order-status-tracker,.order-status-thanks,.order-status-review) :is(h2,h3,p,b,strong,dt,dd)) { color:var(--text) !important; }
+.activeOrder:global(.active-order-indicator) { background:var(--heading) !important; color:var(--inverse); }
+.notice:global(.toast) { background:var(--text); color:var(--inverse); z-index:90; border-radius:var(--radius); }
+.notice:global(.toast) a { color:inherit; text-decoration:underline; }

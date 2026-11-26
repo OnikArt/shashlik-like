@@ -1201,7 +1201,7 @@ function App() {
           />
           <Route
             path="*"
-            element={<SystemState title="404" text="Такой страницы нет." />}
+            element={<SystemState title="Страница не найдена" text="Проверьте адрес или вернитесь на главную." />}
           />
         </Routes>
       </div>
@@ -1223,7 +1223,7 @@ function App() {
         onClose={() => setDrawerOpen(false)}
       />
       {toast && (
-        <div className="toast" role="status">
+        <div className={`toast ${editionTokens.scope} ${storefront.notice}`} role="status">
           <strong>{toast}</strong>
           <Link to="/cart">Перейти в корзину</Link>
         </div>
@@ -1449,7 +1449,7 @@ function ActiveOrderIndicator({ order }: { order: TrackingOrder }) {
   const currentIndex = orderStageIndex(order);
   return (
     <aside
-      className="active-order-indicator"
+      className={`active-order-indicator ${editionTokens.scope} ${storefront.activeOrder}`}
       aria-label={`Активный заказ ${order.orderNumber}`}
       aria-live="polite"
     >
@@ -3825,6 +3825,7 @@ function Success({
       }
     })();
   const token = localStorage.getItem("activeOrderTrackingToken") || "";
+  if (!orderNumber || !token) return <SystemState title="Нет активного заказа" text="Выберите блюда в меню, чтобы оформить заказ."/>;
   return (
     <div className="home-shell success-shell">
       <HomeHeader
@@ -3834,11 +3835,10 @@ function Success({
         onCartOpen={onCartOpen}
         activeOrder={activeOrder}
       />
-      <main className="success-page">
-        <div className="success-mark">
+      <main className={editionTokens.scope + " " + storefront.system}>
+        <section><div className="success-mark">
           <Check />
         </div>
-        <p className="eyebrow">Заказ подтверждён сервером</p>
         <h1>Заказ принят</h1>
         <p>
           Мы получили ваш заказ и передали его команде. Оплата производится при
@@ -3871,6 +3871,7 @@ function Success({
             <Send /> Написать в Telegram
           </a>
         </div>
+        </section>
       </main>
       <HomeFooter settings={settings} />
     </div>
@@ -3895,24 +3896,7 @@ function OrderStatusState({
   action?: string;
   onAction?: () => void;
 }) {
-  return (
-    <main className="order-status-state">
-      <span>
-        <Flame aria-hidden="true" />
-      </span>
-      <p>Статус заказа</p>
-      <h1>{title}</h1>
-      <div>{text}</div>
-      {action && onAction && (
-        <button type="button" onClick={onAction}>
-          <RefreshCw aria-hidden="true" /> {action}
-        </button>
-      )}
-      <Link to="/">
-        Вернуться на главную <ArrowRight aria-hidden="true" />
-      </Link>
-    </main>
-  );
+  return <SystemState title={title} text={text} actionLabel={action} onAction={onAction}/>;
 }
 
 function orderHeroCopy(order: TrackingOrder) {
@@ -4113,36 +4097,11 @@ function OrderTracking({
   const supportPhone = "+7 (909) 211-82-11";
 
   return (
-    <div className={`order-status-shell home-shell status-${order.status}`}>
+    <div className={`order-status-shell home-shell status-${order.status} ${editionTokens.scope} ${storefront.tracking}`}>
       {header}
       <main>
-        <section
-          className="order-status-hero"
-          aria-labelledby="order-status-title"
-        >
-          <img
-            src="/assets/home-hero-cinematic.webp"
-            alt=""
-            width="1792"
-            height="1024"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="order-status-hero-overlay" />
-          <div className="order-status-container order-status-hero-copy">
-            <p className="order-status-eyebrow">
-              <Flame aria-hidden="true" /> Статус заказа
-            </p>
-            <h1 id="order-status-title">
-              {hero.title}
-              <strong>{hero.accent}</strong>
-            </h1>
-            <p>{hero.lead}</p>
-            <span className="order-status-handwrite" aria-hidden="true">
-              Готовим
-              <br />с любовью!
-            </span>
-          </div>
+        <section className={storefront.orderIntro} aria-labelledby="order-status-title">
+          <p>Заказ №{order.orderNumber}</p><h1 id="order-status-title">{hero.title} {hero.accent}</h1><p>{hero.lead}</p>
         </section>
 
         {state === "reconnecting" && (
@@ -8339,21 +8298,12 @@ function SystemState({
   actionLabel?: string;
   onAction?: () => void;
 }) {
-  return (
-    <main className="system-state">
-      <h1>{title}</h1>
-      <p>{text}</p>
-      {onAction ? (
-        <button className="button primary" type="button" onClick={onAction}>
-          {actionLabel || "Повторить"}
-        </button>
-      ) : (
-        <Link className="button primary" to="/">
-          На главную
-        </Link>
-      )}
-    </main>
-  );
+  return <main className={editionTokens.scope + " " + storefront.system}>
+    <section><h1>{title}</h1><p>{text}</p>
+      {onAction ? <CatalogButton onClick={onAction}>{actionLabel || "Повторить"}</CatalogButton>
+        : <Link to="/">На главную <ArrowRight size={16}/></Link>}
+    </section>
+  </main>;
 }
 
 export default App;
