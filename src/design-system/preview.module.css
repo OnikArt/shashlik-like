@@ -68,3 +68,5 @@
 @media (max-width: 420px) {
   .theme span { display: none; }
 }
+.promoBand { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; gap:12px; background:var(--promo); color:var(--cream); }
+.page :is(h1,h2,h3,h4) { color:var(--heading); }

@@ -1,0 +1,33 @@
+{
+  "first": {
+    "nodes": 602,
+    "listeners": 194,
+    "particles": 26
+  },
+  "trend": [
+    {
+      "nodes": 602,
+      "listeners": 194,
+      "particles": 26
+    },
+    {
+      "nodes": 602,
+      "listeners": 194,
+      "particles": 26
+    },
+    {
+      "nodes": 602,
+      "listeners": 194,
+      "particles": 26
+    }
+  ],
+  "checks": [
+    "hidden tab signal pauses snow",
+    "dropdown preview"
+  ],
+  "auto": {
+    "value": "+7 (900) 000-00-00",
+    "autofill": true
+  },
+  "errors": []
+}

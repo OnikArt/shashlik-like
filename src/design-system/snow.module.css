@@ -1,0 +1,7 @@
+.snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; contain:strict; container-type:size; }
+.snow i { position:absolute; top:-8px; width:var(--size); height:var(--size); border-radius:50%; background:#fffaf2; border:1px solid rgb(67 80 68 / 32%); opacity:.88; animation:fall linear infinite; }
+.snow[data-paused=true] i { animation-play-state:paused; }
+.snow[data-quiet=true] { opacity:.65; }
+@keyframes fall { from { transform:translate3d(0,0,0) } to { transform:translate3d(var(--drift),calc(100cqh + 16px),0) } }
+@media(max-width:767px) { .snow i:nth-child(n+15) { display:none; animation:none; } }
+@media(prefers-reduced-motion:reduce) { .snow { display:none; } .snow i { animation:none; } }

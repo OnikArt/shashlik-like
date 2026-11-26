@@ -1,3 +1,8 @@
+import editionTokens from "./design-system/tokens.module.css";
+import { GrillHeader } from "./components/GrillHeader";
+import { GrillHero } from "./components/GrillHero";
+import { WinterSnow } from "./design-system/WinterSnow";
+import { formatRussianPhone } from "./components/formatRussianPhone";
 import {
   CSSProperties,
   createContext,
@@ -77,6 +82,7 @@ import { apiFetch, apiUrl } from "./api";
 import { BrandLogo } from "./components/BrandLogo";
 import { UrbanButton } from "./components/UrbanControls";
 
+const HeaderCategories = createContext<Category[]>([]);
 const WinterContext = createContext({ enabled: false, toggle: () => {} });
 
 function WinterToggle() {
@@ -393,28 +399,6 @@ const shiftLabel = (shift: ShiftType) =>
 const currentShiftTheme = (): ActiveTheme => {
   const hour = new Date().getHours();
   return hour >= 9 && hour < 21 ? "day" : "night";
-};
-const formatRussianPhone = (value: string) => {
-  let digits = value.replace(/\D/g, "");
-  if (!digits) return "";
-  if (digits.startsWith("8")) digits = `7${digits.slice(1)}`;
-  if (digits.startsWith("9")) digits = `7${digits}`;
-  if (!digits.startsWith("7")) digits = `7${digits}`;
-  digits = digits.slice(0, 11);
-  const body = digits.slice(1);
-  const parts = [
-    body.slice(0, 3),
-    body.slice(3, 6),
-    body.slice(6, 8),
-    body.slice(8, 10),
-  ];
-  let formatted = "+7";
-  if (parts[0]) formatted += ` (${parts[0]}`;
-  if (parts[0]?.length === 3) formatted += ")";
-  if (parts[1]) formatted += ` ${parts[1]}`;
-  if (parts[2]) formatted += `-${parts[2]}`;
-  if (parts[3]) formatted += `-${parts[3]}`;
-  return formatted;
 };
 const normalizeRussianPhone = (value: string) => {
   let digits = value.replace(/\D/g, "");
@@ -1023,6 +1007,7 @@ function App() {
 
   return (
     <WinterContext.Provider value={{ enabled: winterEnabled, toggle: () => setWinterEnabled((value) => !value) }}>
+      <HeaderCategories.Provider value={data.categories.filter(category => category.isActive !== false && (category.id === "combo" || data.products.some(p => p.isActive && p.categoryId === category.id)))}>
       {!isAdmin && !usesHomeDesign && (
         <Header
           settings={data.settings}
@@ -1243,6 +1228,7 @@ function App() {
           <Link to="/cart">Перейти в корзину</Link>
         </div>
       )}
+      </HeaderCategories.Provider>
     </WinterContext.Provider>
   );
 }
@@ -1678,21 +1664,15 @@ const homePrimaryPhone = "+7 (909) 211-82-11";
 const phoneHref = (value: string) => `tel:${value.replace(/[^+\d]/g, "")}`;
 
 function HomeReboot({ data, cartCount, cartTotal, onCartOpen, activeOrder }: HomeProps) {
+  const { enabled: winter } = useContext(WinterContext);
+  const pork = data.products.find(product => product.id === "pork-neck" && product.isActive);
   const categories = data.categories.filter((item) => item.isActive !== false && data.products.some((product) => product.isActive && product.categoryId === item.id));
   const sitePromo = data.promotions?.find((promotion) => promotion.code === "САЙТ" && promotion.type === "percent" && promotion.amount === 10);
   return <div className="urban-home">
     <HomeHeader settings={data.settings} cartCount={cartCount} cartTotal={cartTotal} onCartOpen={onCartOpen} activeOrder={activeOrder} />
     <main>
-      <section className="urban-hero" aria-labelledby="urban-home-title">
-        <div className="urban-hero-copy">
-          <p className="urban-eyebrow"><span />Доставка из мангала по Воронежу</p>
-          <h1 id="urban-home-title">Настоящий<br />шашлык<br /><em>с мангала</em></h1>
-          <p className="urban-hero-lead">Сочные блюда на углях готовим для вас и доставляем по Воронежу.</p>
-          <div className="urban-hero-actions"><Link className="urban-link-button urban-link-button--primary" to="/menu"><span>Заказать сейчас</span><ArrowRight size={20} aria-hidden="true" /></Link><Link className="urban-link-button urban-link-button--secondary" to="/menu"><Grid2X2 size={18} aria-hidden="true" /> Смотреть меню</Link></div>
-          <div className="urban-hero-benefits" aria-label="Преимущества"><span><Flame aria-hidden="true" /><span>Готовим на углях</span></span><span><Truck aria-hidden="true" /><span>Доставка по Воронежу</span></span><span><Leaf aria-hidden="true" /><span>Свежие продукты</span></span></div>
-        </div>
-        <div className="urban-hero-visual"><picture><source media="(max-width: 640px)" srcSet="/assets/home-hero-cinematic.webp" /><img src="/assets/home-hero-reference-v2.jpg" alt="Шашлык на шампурах с овощами и картофелем" width="1774" height="887" fetchPriority="high" /></picture></div>
-      </section>
+      <GrillHero winter={winter} deliveryPrice={data.settings.deliveryPrice} freeFrom={data.settings.freeDeliveryFrom}
+        promo={sitePromo} productLink={pork ? `/product/${pork.slug}` : undefined} />
       <section className="urban-section urban-categories" aria-labelledby="urban-categories-title">
         <div className="urban-heading">
           <div><p className="urban-eyebrow">Выбери свой вкус</p><h2 id="urban-categories-title">Наше меню</h2></div>
@@ -2072,121 +2052,15 @@ function HomeHeader({
   activePath?: string;
   activeOrder?: TrackingOrder | null;
 }) {
-  const [open, setOpen] = useState(false);
-  const location = useLocation();
   const { favorites } = useFavorites();
-  const secondaryPhone = formatRussianPhone(settings.phone);
-  const [phonesOpen, setPhonesOpen] = useState(false);
-  const phonePopoverRef = useRef<HTMLDivElement>(null);
-  const phoneButtonRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!phonesOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setPhonesOpen(false); phoneButtonRef.current?.focus(); }
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      if (!phonePopoverRef.current?.contains(event.target as Node)) setPhonesOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [phonesOpen]);
-  useEffect(() => {
-    if (!open) return;
-    const compactHeader = window.matchMedia("(max-width: 900px)");
-    const closeOnDesktop = () => { if (!compactHeader.matches) setOpen(false); };
-    compactHeader.addEventListener("change", closeOnDesktop);
-    const previousOverflow = document.body.style.overflow;
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", closeOnEscape);
-      compactHeader.removeEventListener("change", closeOnDesktop);
-    };
-  }, [open]);
-  useEffect(() => { setOpen(false); }, [location.pathname]);
-  const navigation = [
-    ["Главная", "/"],
-    ["Меню", "/menu"],
-    ["Акции", "/promotions"],
-    ["Доставка", "/delivery"],
-    ["О нас", "/about"],
-    ["Контакты", "/contacts"],
-  ];
-  return (
-    <>
-      <header className="urban-header">
-        <div className="urban-header-inner">
-          <Link
-            className="urban-brand"
-            to="/"
-            aria-label="Шашлык Лайк и ШашлычОК, главная"
-          >
-            <BrandLogo />
-          </Link>
-          <nav
-            className={open ? "urban-nav open" : "urban-nav"}
-            aria-label="Навигация по сайту"
-          >
-            <div className="urban-nav-mobile-heading"><span>ШАШЛЫК ЛАЙК / ВОРОНЕЖ</span><strong>Куда отправимся?</strong></div>
-            {navigation.map(([label, href]) => (
-              <Link
-                className={(activePath || location.pathname) === href ? "active" : ""}
-                key={href}
-                to={href}
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </Link>
-            ))}
-            <div className="urban-nav-mobile-phones">
-              <a href={phoneHref(homePrimaryPhone)}>{homePrimaryPhone}</a>
-              <a href={phoneHref(secondaryPhone)}>{secondaryPhone}</a>
-            </div>
-            <div className="urban-nav-winter"><WinterToggle /><span>Зимний режим</span></div>
-          </nav>
-          <div className="urban-header-actions">
-            <span className="urban-desktop-winter"><WinterToggle /></span>
-            <div className="urban-phone-menu" ref={phonePopoverRef}>
-              <button type="button" ref={phoneButtonRef} className="urban-icon-button" aria-label="Показать телефоны для звонка" aria-haspopup="true" aria-expanded={phonesOpen} onClick={() => setPhonesOpen((value) => !value)}><Phone size={20} aria-hidden="true" /></button>
-              {phonesOpen && <div className="urban-phone-popover" role="group" aria-label="Телефоны для звонка"><a href={phoneHref(homePrimaryPhone)} onClick={() => setPhonesOpen(false)}>{homePrimaryPhone}</a><a href={phoneHref(secondaryPhone)} onClick={() => setPhonesOpen(false)}>{secondaryPhone}</a></div>}
-            </div>
-            <Link
-              className="urban-icon-button urban-favorites-button"
-              to="/favorites"
-              aria-label={`Открыть избранное, товаров ${favorites.length}`}
-            >
-              <Heart />
-              {favorites.length > 0 && <b>{favorites.length}</b>}
-            </Link>
-            <button
-              className="urban-cart-button"
-              onClick={onCartOpen}
-              aria-label={`Открыть корзину, товаров ${cartCount}`}
-            >
-              <ShoppingBag />
-              {cartCount > 0 && <b>{cartCount}</b>}
-              <span>{cartTotal > 0 ? money(cartTotal) : "Корзина"}</span>
-            </button>
-            <button
-              className="urban-icon-button urban-menu-button"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            >
-              {open ? <X /> : <MenuIcon />}
-            </button>
-          </div>
-        </div>
-      </header>
-      {activeOrder && <ActiveOrderIndicator order={activeOrder} />}
-    </>
-  );
+  const { enabled, toggle } = useContext(WinterContext);
+  const categories = useContext(HeaderCategories);
+  const phones = [...new Set([homePrimaryPhone, formatRussianPhone(settings.phone)].filter(Boolean))];
+  return <>
+    <GrillHeader categories={categories} phones={phones} count={cartCount} total={cartTotal} onCart={onCartOpen}
+      favorites={favorites.length} winter={enabled} toggleWinter={toggle} />
+    {activeOrder && <ActiveOrderIndicator order={activeOrder} />}
+  </>;
 }
 
 function HomeSectionHead({
@@ -2745,7 +2619,7 @@ function HomeFooter({ settings }: { settings: Settings }) {
   const telegramBrand = settings.telegramBrand.toLowerCase();
   const telegramOrders = settings.telegramOrders.toLowerCase();
   return (
-    <footer className="home-footer">
+    <footer className={`home-footer ${editionTokens.winterPalette}`}>
       <div className="home-container">
         <div>
           <Link className="home-brand" to="/">
@@ -2844,6 +2718,7 @@ function Menu({
   onCartOpen,
   activeOrder,
 }: MenuProps) {
+  const { enabled: winter } = useContext(WinterContext);
   const [params, setParams] = useSearchParams();
   const active = params.get("category") || "all";
   const [query, setQuery] = useState("");
@@ -2927,6 +2802,7 @@ function Menu({
             fetchPriority="high"
             decoding="async"
           />
+          <WinterSnow winter={winter} quiet />
         </div>
         <div className="menu-hero-inner home-container">
           <div className="menu-hero-copy">
@@ -3834,7 +3710,7 @@ function CartDrawer({
   if (!open) return null;
   return (
     <div
-      className="drawer-shell"
+      className={`drawer-shell ${editionTokens.winterPalette}`}
       role="dialog"
       aria-modal="true"
       aria-label="Корзина"

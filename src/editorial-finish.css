@@ -99,7 +99,7 @@ html[data-winter="on"] .commerce-shell .checkout-form-card .segmented button.act
 .production-standalone .promotion-showcase.standalone .button.primary { border-radius:10px; background:#a9273a !important; }
 
 /* The status line and pages use one deliberate visual rhythm. */
-.urban-header + .active-order-indicator { margin-top:0 !important; margin-bottom:0 !important; top:0 !important; }
+:is(.urban-header,[data-grill-header]) + .active-order-indicator { margin-top:0 !important; margin-bottom:0 !important; top:0 !important; }
 .production-standalone > .active-order-indicator { margin-top:0 !important; margin-bottom:0 !important; top:0 !important; min-height:66px; grid-template-columns:minmax(180px,1fr) minmax(250px,1.3fr) auto; gap:22px; padding-block:10px; background:#183d36; border:0; }
 .production-standalone > .active-order-indicator .active-order-summary strong { color:#fffdfa !important; }
 .production-standalone > .active-order-indicator .active-order-summary small { color:#d5e2d6 !important; }
@@ -224,9 +224,6 @@ html[data-winter="on"] .order-status-tracker { background:#fffdfa; border-color:
   .production-standalone > .active-order-indicator .active-order-link { min-width:0; padding:8px 10px; font-size:0 !important; }
   .order-status-tracker { padding:22px 20px; }
 }
-@media (prefers-reduced-motion:reduce) {
-  html[data-winter="on"] body::before,html[data-winter="on"] body::after { animation:none; }
-}
 
 /* Editorial reasons: a photographic lead and three distinct supporting cards. */
 .urban-home .urban-reasons-grid {
@@ -265,7 +262,7 @@ html[data-winter="on"] .urban-home .urban-reasons-grid > div:nth-child(3) { back
 html[data-winter="on"] .urban-home .urban-reasons-grid > div:nth-child(4) { background:#173f38; border-color:#173f38; }
 
 /* Active order lives as a slim status rail directly beneath the header. */
-.urban-header + .active-order-indicator,
+:is(.urban-header,[data-grill-header]) + .active-order-indicator,
 .production-standalone > .active-order-indicator {
   width:100% !important; min-height:72px; margin:0 !important; top:0 !important;
   padding:12px max(22px,calc((100vw - 1450px)/2)) !important;
@@ -315,7 +312,7 @@ html[data-winter="on"] body :is(
 ):hover:not(:disabled) { background:#862033 !important; border-color:#862033 !important; color:#fff !important; }
 
 @media (max-width:760px) {
-  .urban-header + .active-order-indicator,
+  :is(.urban-header,[data-grill-header]) + .active-order-indicator,
   .production-standalone > .active-order-indicator {
     display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 12px;
     min-height:0; padding:12px 20px !important;
@@ -422,7 +419,7 @@ html:not([data-winter="on"]) body :is(
 html:not([data-winter="on"]) .urban-header .urban-nav > a.active { background:#e84b0b; border-color:#e84b0b; color:#fff; border-radius:13px; }
 
 /* Normal season order rail uses charcoal and fire orange. */
-html:not([data-winter="on"]) :is(.urban-header + .active-order-indicator,.production-standalone > .active-order-indicator) {
+html:not([data-winter="on"]) :is(:is(.urban-header,[data-grill-header]) + .active-order-indicator,.production-standalone > .active-order-indicator) {
   background:#241b16 !important; border-bottom:1px solid #3a2a20 !important;
 }
 html:not([data-winter="on"]) .active-order-indicator .active-order-summary :is(strong,small),

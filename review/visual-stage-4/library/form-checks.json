@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "mask",
+    "keyboard switch",
+    "native indeterminate",
+    "invalid phone",
+    "promo demo"
+  ],
+  "errors": []
+}

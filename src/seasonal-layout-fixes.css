@@ -49,7 +49,7 @@
   .urban-home .urban-hero-benefits > span svg { width: 23px; height: 23px; }
 }
 
-/* A full-page Christmas palette with falling snow. */
+/* Legacy seasonal surfaces. Animated snow is confined to food photography. */
 html[data-winter="on"] {
   --christmas-pine: #153f39;
   --christmas-muted: #476963;
@@ -89,9 +89,9 @@ html[data-winter="on"] :is(.urban-header .urban-nav > a, .urban-header .urban-ic
 html[data-winter="on"] .urban-header .urban-nav > a:hover:not(.active) { background: #e1eee7; color: #8e2538; }
 html[data-winter="on"] .urban-header .urban-nav > a.active { background: #a9273a; color: white; }
 html[data-winter="on"] :is(.urban-eyebrow, .section-kicker, .menu-hero-kicker, .product-detail-copy .eyebrow, .production-eyebrow) { color: #a9273a; }
-html[data-winter="on"] :is(.urban-home, .menu-shell, .commerce-shell, .home-shell) :is(h1,h2,h3,h4,strong) { color: #153f39; }
-html[data-winter="on"] :is(.urban-home, .menu-shell, .commerce-shell, .home-shell) :is(p,small,label) { color: #476963; }
-html[data-winter="on"] :is(.urban-home, .menu-shell, .commerce-shell, .home-shell) a:not(.urban-nav a):not(.urban-link-button):not(.button) { color: #8f2939; }
+html[data-winter="on"] :is(.urban-home, .menu-shell, .commerce-shell, .home-shell) :is(h1,h2,h3,h4,strong):not(:where([data-grill-header] *, [data-grill-hero] *)) { color: #153f39; }
+html[data-winter="on"] :is(.urban-home, .menu-shell, .commerce-shell, .home-shell) :is(p,small,label):not(:where([data-grill-header] *, [data-grill-hero] *)) { color: #476963; }
+html[data-winter="on"] :is(.urban-home, .menu-shell, .commerce-shell, .home-shell) a:not(.urban-nav a):not(.urban-link-button):not(.button):not(:where([data-grill-header] *, [data-grill-hero] *)) { color: #8f2939; }
 html[data-winter="on"] :is(.urban-link-button--primary, .button.primary, .menu-product-buy > button, .urban-product-add, .checkout-submit, .cart-checkout) { background: #a9273a; border-color: #a9273a; color: white; }
 html[data-winter="on"] :is(.urban-link-button--primary, .button.primary, .menu-product-buy > button, .urban-product-add, .checkout-submit, .cart-checkout) :is(span,strong,svg) { color: white; }
 html[data-winter="on"] :is(.urban-link-button--secondary, .menu-product-card, .product-suggested-grid article, .product-feature-strip, .checkout-form-card, .summary-panel, .cart-page-panel, .urban-category, .urban-reasons-grid > div, .cart-row, .cross-sell) { background-color: #fffdfa; border-color: #bdd4cd; }
@@ -153,18 +153,18 @@ html[data-winter="on"] :is(.checkout-page .summary-panel .cross-sell-list button
 html[data-winter="on"] :is(.checkout-page .summary-panel .cross-sell-list .cross-sell-add, .cart-page .cross-sell-add, .checkout-page .checkout-payment-check, .checkout-page .checkout-option-check) { background: var(--christmas-red); color: white; }
 html[data-winter="on"] :is(.home-shell, .menu-shell, .commerce-shell, .urban-home, .drawer-shell) :is(.button.primary, .home-button-primary, .secondary-hero-cta, .checkout-submit, .cart-checkout) { background: var(--christmas-red) !important; border-color: var(--christmas-red) !important; color: white !important; box-shadow: 0 12px 24px #7f263027; }
 html[data-winter="on"] :is(.home-shell, .menu-shell, .commerce-shell, .urban-home, .drawer-shell) :is(.button.primary, .home-button-primary, .secondary-hero-cta, .checkout-submit, .cart-checkout):hover:not(:disabled) { background: #862033 !important; border-color: #862033 !important; }
-html[data-winter="on"] .drawer-shell .cart-drawer { background: var(--christmas-snow); color: var(--christmas-pine); }
-html[data-winter="on"] .drawer-shell .cart-drawer-header { background: linear-gradient(90deg,#edf6f2 4%,#edf6f2f0 51%,#edf6f233 88%),url('/assets/chicken-skewer-reference-v1.jpg') 100% 48% / auto 180% no-repeat; }
-html[data-winter="on"] :is(.drawer-shell .cart-drawer-header h2, .drawer-shell .cart-drawer .cart.compact .cart-row strong, .drawer-shell .cart-drawer .cross-sell-heading h2, .drawer-shell .cart-drawer .totals p strong) { color: var(--christmas-pine) !important; }
-html[data-winter="on"] :is(.drawer-shell .cart-drawer-header p, .drawer-shell .cart-drawer .cart.compact .cart-row small, .drawer-shell .cart-drawer .totals p) { color: var(--christmas-muted) !important; }
-html[data-winter="on"] :is(.drawer-shell .cart-drawer-heading > svg, .drawer-shell .cart-drawer .cross-sell-heading small, .drawer-shell .cart-drawer .cross-sell-list strong, .drawer-shell .cart-drawer .totals p:last-child strong) { color: var(--christmas-red) !important; }
-html[data-winter="on"] .drawer-shell .cart-drawer-heading > span { background: #f8eeeb; color: var(--christmas-red); }
-html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact :is(.cart-row,.totals) { background: var(--christmas-card); border-color: var(--christmas-border) !important; }
-html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact .quantity { background: #eef4ee !important; border-color: var(--christmas-border); }
-html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact .quantity button { color: var(--christmas-red) !important; }
-html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact .quantity span { color: var(--christmas-pine) !important; }
-html[data-winter="on"] .drawer-shell .cart-drawer .totals p:last-child { background: #e8eee4; color: var(--christmas-pine) !important; }
-html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact > .button.primary.full { background: var(--christmas-red) !important; box-shadow: 0 14px 26px #7f26302d; }
+html[data-winter="on"] .drawer-shell .cart-drawer { background: var(--background); color: var(--heading); }
+html[data-winter="on"] .drawer-shell .cart-drawer-header { background: var(--surface-secondary); }
+html[data-winter="on"] :is(.drawer-shell .cart-drawer-header h2, .drawer-shell .cart-drawer .cart.compact .cart-row strong, .drawer-shell .cart-drawer .cross-sell-heading h2, .drawer-shell .cart-drawer .totals p strong) { color: var(--heading) !important; }
+html[data-winter="on"] :is(.drawer-shell .cart-drawer-header p, .drawer-shell .cart-drawer .cart.compact .cart-row small, .drawer-shell .cart-drawer .totals p) { color: var(--text-secondary) !important; }
+html[data-winter="on"] :is(.drawer-shell .cart-drawer-heading > svg, .drawer-shell .cart-drawer .cross-sell-heading small, .drawer-shell .cart-drawer .cross-sell-list strong, .drawer-shell .cart-drawer .totals p:last-child strong) { color: var(--brand) !important; }
+html[data-winter="on"] .drawer-shell .cart-drawer-heading > span { background: #f8eeeb; color: var(--brand); }
+html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact :is(.cart-row,.totals) { background: var(--surface); border-color: var(--border) !important; }
+html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact .quantity { background: var(--surface-secondary) !important; border-color: var(--border); }
+html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact .quantity button { color: var(--brand) !important; }
+html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact .quantity span { color: var(--heading) !important; }
+html[data-winter="on"] .drawer-shell .cart-drawer .totals p:last-child { background: var(--surface-secondary); color: var(--heading) !important; }
+html[data-winter="on"] .drawer-shell .cart-drawer .cart.compact > .button.primary.full { background: var(--brand) !important; box-shadow: none; }
 html[data-winter="on"] .configurator-shell { --surface: var(--christmas-card); --surface-elevated: #eef5ef; --border: var(--christmas-border); --foreground: var(--christmas-pine); --accent: var(--christmas-red); }
 html[data-winter="on"] .configurator-shell .product-configurator,
 html[data-winter="on"] .configurator-shell .product-configurator footer { background: var(--christmas-card); border-color: var(--christmas-border); color: var(--christmas-pine); }
@@ -177,22 +177,13 @@ html[data-winter="on"] .configurator-shell .configurator-addons input { accent-c
 html[data-winter="on"] .configurator-shell .configurator-close { background: #edf4ef; border-color: var(--christmas-border); color: var(--christmas-pine); }
 html[data-winter="on"] .configurator-shell .configurator-total strong { color: var(--christmas-red); }
 html[data-winter="on"] .configurator-shell .button.primary { background: var(--christmas-red) !important; border-color: var(--christmas-red) !important; color: white; }
-html[data-winter="on"] :is(.urban-footer, .home-footer, .site-footer) { background: #153f39; border-color: #356f61; }
+html[data-winter="on"] :is(.urban-footer, .home-footer, .site-footer) { background: var(--heading, #244536); border-color: var(--heading, #244536); }
 html[data-winter="on"] :is(.urban-footer, .home-footer, .site-footer) :is(h2,h3,h4,strong,a) { color: #fffdfa !important; }
 html[data-winter="on"] :is(.urban-footer, .home-footer, .site-footer) :is(p,small,span) { color: #d8e8dc; }
-html[data-winter="on"] body::before,
-html[data-winter="on"] body::after { z-index: 200; opacity: .85; mask-image: none; will-change: transform; }
-html[data-winter="on"] body::before { background-image: radial-gradient(circle, #ffffff 0 2px, #9eb9be 2.5px, transparent 3.5px), radial-gradient(circle, #ffffff 0 1.5px, transparent 2.5px); background-size: 145px 160px, 230px 270px; animation: christmas-snow-fall 17s linear infinite; }
-html[data-winter="on"] body::after { background-image: radial-gradient(circle, #ffffff 0 3px, #9eb9be 3.4px, transparent 4.2px), radial-gradient(circle, #ffffff 0 2px, transparent 3px); background-size: 260px 280px, 185px 220px; animation: christmas-snow-fall 26s linear infinite reverse; }
-@keyframes christmas-snow-fall { from { transform: translate3d(0,-100vh,0); } to { transform: translate3d(24px,100vh,0); } }
 @media (max-width: 760px) {
   html[data-winter="on"] .urban-nav { background: #f4faf8; }
   html[data-winter="on"] .product-shell .product-page { padding-inline: 18px; }
 }
 @media (max-width: 640px) {
   html[data-winter="on"] .urban-home .urban-hero-visual::after { background: linear-gradient(180deg,#e9f3ee 0%,#e9f3ee 24%,#e9f3eee9 37%,#e9f3eeb8 49%,#e9f3ee12 70%,#e9f3ee 100%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-winter="on"] body::before { animation: christmas-snow-fall 30s linear infinite; opacity: .52; }
-  html[data-winter="on"] body::after { animation: christmas-snow-fall 42s linear infinite reverse; opacity: .52; }
 }

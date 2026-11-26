@@ -12,7 +12,7 @@
 .secondary:hover, .text:hover, .quantity button:hover { background: var(--surface-secondary); }
 .secondary:active, .text:active, .quantity button:active { color: var(--brand-active); border-color: currentColor; }
 .iconButton { padding: var(--s2); }
-.button:disabled, .quantity button:disabled, .field :disabled {
+.button:disabled, .quantity button:disabled {
   background: var(--surface-secondary); color: var(--disabled); border-color: var(--border); cursor: default;
 }
 .spinner { width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
@@ -24,37 +24,96 @@
 .field label { font: var(--label); }
 .field small { font: var(--caption); color: var(--text-secondary); }
 .field small.error { color: var(--error); }
-.field :is(input, textarea, select) {
-  box-sizing: border-box; min-height: var(--touch); width: 100%; padding: var(--s3);
-  border: var(--rule) solid var(--control-border); border-radius: var(--radius);
-  background: var(--surface); color: var(--text); font: var(--body);
+.fieldBox {
+  position:relative; display:flex; align-items:center; gap:var(--s2); padding-inline:14px;
+  border:1px solid var(--control-border); border-radius:var(--field-radius);
+  background:var(--surface); color:var(--text); transition:border-color var(--duration),background-color var(--duration);
 }
-.field :is(input, textarea, select):hover:enabled { border-color: var(--text); }
-.field textarea { resize: vertical; }
-.field [aria-invalid=true] { border-color: var(--error); }
-.choice { min-height: var(--touch); display: flex; align-items: center; gap: var(--s2); cursor: pointer; font: var(--button); }
-.choice input { margin: 0; width: 20px; height: 20px; accent-color: var(--brand); }
-.choice:has(:disabled) { color: var(--disabled); cursor: default; }
-.option { min-width: 0; }
-.option .choice { border: var(--rule) solid var(--control-border); padding: 0 var(--s3); border-radius: var(--radius); }
-.option .choice:hover, .option .choice:has(:checked) { background: var(--surface-secondary); }
-.option .choice:has(:checked) { border-color: var(--brand); }
-.category[aria-pressed=true] { background: var(--text); color: var(--inverse); border-color: var(--text); }
-.badge { display: inline-block; font: var(--label); color: var(--brand-hover); }
-.heading { font: var(--h2); letter-spacing: -.025em; margin: 0; }
+.fieldBox > span { display:flex; color:var(--text-secondary); pointer-events:none; }
+.fieldBox :is(input,textarea,select) {
+  min-width:0; flex:1; width:100%; min-height:var(--field-height); padding:12px 0;
+  border:0; border-radius:0; background:transparent; color:inherit; font:var(--body); font-size:max(16px,1rem);
+}
+.fieldBox textarea { resize:vertical; }
+.fieldBox select { appearance:none; padding-inline-end:32px; }
+.fieldBox:has(select) > span:last-child { position:absolute; right:14px; }
+.fieldBox ::placeholder { color:var(--text-secondary); opacity:1; }
+.fieldBox:hover { border-color:var(--text); }
+.fieldBox:focus-within { outline:2px solid var(--focus); outline-offset:2px; border-color:var(--focus); }
+.fieldBox :is(input,select,textarea):focus-visible { outline:0; }
+.fieldBox[data-state=valid], .fieldBox[data-state=valid] > span { border-color:var(--success); color:var(--success); }
+.fieldBox[data-state=error] { border-color:var(--error); }
+.fieldBox:has(:disabled), .fieldBox:has([readonly]) { background:var(--surface-secondary); color:var(--disabled); }
+.fieldBox input:autofill { border-radius:5px; }
+.choice, .segmented label { position:relative; display:flex; align-items:center; gap:12px; min-height:var(--touch); font:var(--button); cursor:pointer; }
+.choice input, .segmented input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
+.choiceCopy { min-width:0; overflow-wrap:anywhere; }
+.choiceCopy small { display:block; margin-top:3px; font:var(--caption); color:var(--text-secondary); }
+.choice .mark {
+  box-sizing:border-box; display:grid; place-items:center; flex:none; width:24px; height:24px;
+  border:1.5px solid var(--control-border); border-radius:6px; color:var(--inverse); background:var(--surface);
+  transition:background-color var(--duration),border-color var(--duration);
+}
+.mark svg { opacity:0; transition:opacity var(--duration); }
+.choice input:is(:checked,:indeterminate) + .mark { background:var(--brand); border-color:var(--brand); }
+.choice input:is(:checked,:indeterminate) + .mark svg { opacity:1; }
+.choice:hover .mark { border-color:var(--brand); }
+.choice input:focus-visible + .mark, .segmented input:focus-visible + span { outline:var(--outline) solid var(--focus); outline-offset:2px; }
+.choice[data-kind=radio] .mark { border-radius:50%; }
+.choice[data-kind=radio] input:checked + .mark::after { content:""; width:8px; height:8px; background:var(--inverse); border-radius:50%; }
+.choice[data-kind=switch] .mark { display:flex; width:42px; border-radius:20px; padding:3px; }
+.choice[data-kind=switch] .mark::after { content:""; height:16px; width:16px; background:var(--control-border); border-radius:50%; transition:transform var(--duration); }
+.choice[data-kind=switch] input:checked + .mark::after { transform:translateX(17px); background:var(--inverse); }
+.choice:has(:disabled) { color:var(--disabled); cursor:default; }
+.choice input:disabled + .mark { background:var(--surface-secondary); border-color:var(--control-border); color:var(--disabled); }
+.choice input[aria-invalid=true] + .mark { border-color:var(--error); }
+.option .choice { padding:10px 14px; border:1px solid var(--control-border); background:var(--surface); border-radius:var(--radius); transition:background-color var(--duration); }
+.option .choice:has(:checked) { background:var(--selection); border-color:var(--brand); }
+.option .choice strong { margin-inline-start:auto; font:var(--label); white-space:nowrap; }
+.segmented { display:flex; flex-wrap:wrap; gap:4px; padding:4px; background:var(--surface-secondary); border-radius:var(--radius); }
+.segmented label { flex:1; }
+.segmented span { width:100%; padding:12px; text-align:center; border-radius:5px; }
+.segmented input:checked + span { background:var(--heading); color:var(--inverse); }
+.promoInput { display:flex; gap:8px; flex-wrap:wrap; align-items:baseline; }
+.promoInput > div { flex:1 1 150px; }
+.promoInput > button { align-self:center; margin-top:18px; }
+.category[aria-pressed=true] { background: var(--heading); color: var(--inverse); border-color: var(--heading); }
+.badge { display: inline-block; background:var(--selection); padding:4px 8px; border-radius:4px; font: var(--label); color: var(--brand-hover); }
+.heading { color:var(--heading); font: var(--h2); letter-spacing: -.025em; margin: 0; }
 .quantity { display: inline-flex; align-items: center; border: var(--rule) solid var(--control-border); border-radius: var(--radius); background: var(--surface); }
 .quantity button { background: transparent; color: var(--text); padding: 0; }
 .quantity span { text-align: center; min-width: 5ch; font: var(--label); font-variant-numeric: tabular-nums; }
-.price { font: var(--price); font-variant-numeric: tabular-nums; }
-.modal, .sheet { box-sizing: border-box; width: min(440px, calc(100% - 2 * var(--s4))); max-height: 85dvh; overflow: auto; color: var(--text); background: var(--surface); padding: var(--s6); border: 0; border-radius: var(--radius-media); }
+.price { color:var(--brand); font: var(--price); font-variant-numeric: tabular-nums; }
+.modal, .sheet { box-sizing: border-box; width: min(440px, calc(100% - 2 * var(--s4))); max-height: 85dvh; overflow: auto; color: var(--text); background: var(--surface); padding: var(--s6); border: 1px solid var(--border); border-radius: var(--radius-media); }
 .sheet { margin: auto auto 0; width: min(100%, 520px); border-radius: var(--radius-media) var(--radius-media) 0 0; padding-bottom: max(var(--s6), env(safe-area-inset-bottom)); }
 .modal::backdrop, .sheet::backdrop { background: var(--scrim); }
 .modal header, .sheet header { display: flex; gap: var(--s4); align-items: center; justify-content: space-between; margin-bottom: var(--s4); }
 .modal h2, .sheet h2, .empty h3 { font: var(--h3); margin: 0; }
-.toast { border-inline-start: 3px solid var(--success); padding: var(--s3); background: var(--surface); color: var(--success); font: var(--label); }
+.toast { border:1px solid var(--border); border-inline-start: 3px solid var(--success); padding: var(--s3); background: var(--surface); color: var(--success); font: var(--label); }
 .toast[data-error=true] { color: var(--error); border-color: var(--error); }
 .skeleton { display: grid; gap: var(--s2); }
 .skeleton span { background: var(--border); height: var(--s3); width: 80%; }
 .skeleton span:last-child { width: 55%; }
 .empty { padding: var(--s4) 0; color: var(--text-secondary); }
 .empty h3 { color: var(--text); }
+
+.button:enabled:active,.quantity button:enabled:active { transform:translateY(1px); }
+.modal > button:last-child,.sheet > button:last-child { width:100%; margin-block-start:var(--s4); }
+.sheet { overscroll-behavior:contain; }
+@media(prefers-reduced-motion:no-preference) {
+  .sheet[open],.modal[open] { animation:enter var(--duration) ease-out; }
+  @keyframes enter { from { transform:translateY(8px); opacity:.4; } }
+}
+@media(forced-colors:active) {
+  .choice .mark,.segmented input:checked + span { forced-color-adjust:none; color:CanvasText; background:Canvas; border-color:ButtonText; }
+  .choice input:is(:checked,:indeterminate) + .mark { color:HighlightText; background:Highlight; }
+}
+
+.disclosure { position:relative; }
+.disclosure > button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; min-width:46px; padding:0 10px; border:0; border-radius:var(--radius); background:transparent; color:var(--text); font:var(--button); cursor:pointer; }
+.disclosure > button:hover,.disclosure > button[aria-expanded=true] { background:var(--selection); color:var(--brand); }
+.popover { position:absolute; top:100%; left:0; z-index:var(--layer-feedback); width:max-content; max-width:80vw; padding:12px; background:var(--surface); border:1px solid var(--control-border); border-radius:var(--radius); }
+.disclosure[data-align=end] .popover { right:0; left:auto; }
+.popover a { display:flex; align-items:center; min-height:44px; padding:5px 10px; color:var(--text); font:var(--button); }
+.popover a:hover { background:var(--selection); }
+@media(prefers-reduced-motion:no-preference) { .popover { animation:enter var(--duration) ease-out; } }

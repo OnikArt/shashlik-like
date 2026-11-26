@@ -1,0 +1,62 @@
+[
+  {
+    "width": 390,
+    "mode": "off",
+    "logo": "shashlik-like-new-logo.png",
+    "image": "grill-pork-480.jpg",
+    "title": 1,
+    "actionColor": "rgb(255, 255, 255)",
+    "actionBackground": "rgb(197, 27, 41)",
+    "promoColor": "rgb(251, 247, 240)",
+    "promoBackground": "rgb(36, 25, 22)",
+    "font": true,
+    "cls": 0.00037868512110726644,
+    "lcp": 248,
+    "element": "IMG"
+  },
+  {
+    "width": 390,
+    "mode": "on",
+    "logo": "shashlik-like-new-logo-christmas.png",
+    "image": "grill-pork-480.jpg",
+    "title": 1,
+    "actionColor": "rgb(255, 255, 255)",
+    "actionBackground": "rgb(120, 18, 27)",
+    "promoColor": "rgb(251, 247, 240)",
+    "promoBackground": "rgb(120, 18, 27)",
+    "font": true,
+    "cls": 0.00037868512110726644,
+    "lcp": 212,
+    "element": "IMG"
+  },
+  {
+    "width": 1440,
+    "mode": "off",
+    "logo": "shashlik-like-new-logo.png",
+    "image": "grill-pork-900.jpg",
+    "title": 1,
+    "actionColor": "rgb(255, 255, 255)",
+    "actionBackground": "rgb(197, 27, 41)",
+    "promoColor": "rgb(251, 247, 240)",
+    "promoBackground": "rgb(36, 25, 22)",
+    "font": true,
+    "cls": 0,
+    "lcp": 348,
+    "element": "IMG"
+  },
+  {
+    "width": 1440,
+    "mode": "on",
+    "logo": "shashlik-like-new-logo-christmas.png",
+    "image": "grill-pork-900.jpg",
+    "title": 1,
+    "actionColor": "rgb(255, 255, 255)",
+    "actionBackground": "rgb(120, 18, 27)",
+    "promoColor": "rgb(251, 247, 240)",
+    "promoBackground": "rgb(120, 18, 27)",
+    "font": true,
+    "cls": 0,
+    "lcp": 268,
+    "element": "IMG"
+  }
+]

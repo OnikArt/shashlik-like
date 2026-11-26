@@ -1,6 +1,9 @@
 import { useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowRight, Check, Snowflake } from "lucide-react";
-import { BottomSheet, Button, CategoryTab, Checkbox, EmptyState, IconButton, Input, Modal, ProductBadge, ProductOption, Radio, SectionHeading, Select, Skeleton, Textarea, Toast } from "./Controls";
+import { EditionLogo } from "../components/BrandLogo";
+import { CheckoutSample } from "./CheckoutSample";
+import { WinterSnow, useSnowPreference } from "./WinterSnow";
+import { Switch, BottomSheet, Button, CategoryTab, Checkbox, EmptyState, IconButton, Input, Modal, ProductBadge, ProductOption, Radio, SectionHeading, Select, Skeleton, Textarea, Toast } from "./Controls";
 import { QuantityStepper, PriceDisplay } from "./Commerce";
 import { formatQuantity, lineItemTotal, money } from "./pricing";
 import { useWinterMode } from "./useWinterMode";
@@ -70,6 +73,7 @@ function ControlSamples() {
 }
 
 export function Preview({ photo }: { photo: string }) {
+  const [snow, setSnow] = useSnowPreference();
   const [winter, setWinter] = useWinterMode();
   const [quantity, setQuantity] = useState(product.step);
   const [onion, setOnion] = useState(false);
@@ -81,14 +85,16 @@ export function Preview({ photo }: { photo: string }) {
   const Panel = overlay === "sheet" ? BottomSheet : Modal;
   return <div className={tokens.scope + " " + s.page}>
     <header className={s.mast}><div className={s.wrap}>
-      <a className={s.brand} href="#product"><img src="/assets/shashlik-like-approved-logo.png" alt="Шашлык Лайк" width="48" height="48" /><span>Шашлык Лайк</span></a>
+      <a className={s.brand} href="#product"><EditionLogo winter={winter} /><span>Шашлык Лайк</span></a>
       <span className={s.edition}>Дизайн-система</span>
       <div className={s.theme}><span>{winter ? "Зимний режим" : "Обычный режим"}</span><IconButton label="Зимний режим" aria-pressed={winter} onClick={toggle}><Snowflake size={21} /></IconButton></div>
     </div></header>
     <main className={s.wrap}>
       <div className={s.title}><h1>Дизайн-система<span>.</span></h1><nav aria-label="Разделы примеров"><a href="#foundation">Основы <ArrowDown /></a><a href="#controls">Компоненты <ArrowDown /></a></nav></div>
+      <aside className={s.promoBand}><strong>{winter ? "Принимаем заказы на Новый год" : "Скидка 10% по промокоду САЙТ"}</strong>
+        {winter && <Switch label="Снег" checked={snow} onChange={e => setSnow(e.target.checked)} />}</aside>
       <article id="product" className={s.feature}>
-        <figure><img src={photo} width="1080" height="720" alt="Кусочки свиной шеи с румяной корочкой на лаваше с луком" /></figure>
+        <figure><img src={photo} width="1080" height="720" alt="Кусочки свиной шеи с румяной корочкой на лаваше с луком" /><WinterSnow winter={winter} /></figure>
         <div className={s.product}><div className={s.meta}>Шашлыки <span>/</span> Весовой товар</div>
           <h2>{product.name}</h2><p>{product.description}</p><ProductBadge>{product.badge}</ProductBadge>
           <div className={s.commerce}><div><small>Цена</small><PriceDisplay product={product} className={c.price} /></div>
@@ -98,7 +104,7 @@ export function Preview({ photo }: { photo: string }) {
           <Button variant="text" onClick={() => open("modal")}>{onion ? "С луком" : "Без лука"} · изменить</Button><Toast message={notice} />
         </div>
       </article>
-      <Foundations /><ControlSamples />
+      <Foundations /><ControlSamples /><CheckoutSample />
     </main>
     {overlay && <Panel title={overlay === "sheet" ? "Ваша порция" : "Добавить лук?"} onClose={() => setOverlay(null)}>
       <p>{product.name} · {formatQuantity(product, quantity)} · {money(lineItemTotal(product, quantity))}</p>
