@@ -1,0 +1,3302 @@
+[
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Настоящий вкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Настоящий вкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Настоящий вкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Настоящий вкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Настоящий вкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Настоящий\nвкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Настоящий\nвкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Настоящий\nвкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Настоящий\nвкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Настоящий\nвкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Настоящий\nвкус.\nНа углях.",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/menu?category=shawarma",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/product/svinaya-sheya",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/delivery",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/pickup",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/about",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/contacts",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 768,
+    "doc": 768,
+    "view": 768,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/promotions",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/favorites",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/cart",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/checkout",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 320,
+    "doc": 320,
+    "view": 320,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 360,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 375,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 390,
+    "doc": 390,
+    "view": 390,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 430,
+    "doc": 430,
+    "view": 430,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 768,
+    "doc": 768,
+    "view": 768,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 1024,
+    "doc": 1024,
+    "view": 1024,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 1280,
+    "doc": 1280,
+    "view": 1280,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 1440,
+    "doc": 1440,
+    "view": 1440,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 1920,
+    "doc": 1920,
+    "view": 1920,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order-success",
+    "w": 2560,
+    "doc": 2560,
+    "view": 2560,
+    "theme": "off",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 320,
+    "doc": 320,
+    "view": 320,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 360,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 375,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 390,
+    "doc": 390,
+    "view": 390,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 430,
+    "doc": 430,
+    "view": 430,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 768,
+    "doc": 768,
+    "view": 768,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 1024,
+    "doc": 1024,
+    "view": 1024,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 1280,
+    "doc": 1280,
+    "view": 1280,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 1440,
+    "doc": 1440,
+    "view": 1440,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 1920,
+    "doc": 1920,
+    "view": 1920,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/order/invalid",
+    "w": 2560,
+    "doc": 2560,
+    "view": 2560,
+    "theme": "off",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "off",
+    "route": "/missing-page",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "off",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Новый год со вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Новый год со вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Новый год со вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Новый год со вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Новый год со вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Новый год\nсо вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Новый год\nсо вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Новый год\nсо вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Новый год\nсо вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Новый год\nсо вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Новый год\nсо вкусом\nшашлыка.",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/menu?category=shawarma",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Меню",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/product/svinaya-sheya",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Свиная шея",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/delivery",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/pickup",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Доставка и оплата",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/about",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "О «Шашлык Лайк»",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/contacts",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Контакты",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 768,
+    "doc": 768,
+    "view": 768,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/promotions",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Акции",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/favorites",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Ваше\nизбранное",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/cart",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/checkout",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Вкус начинается здесь",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 320,
+    "doc": 320,
+    "view": 320,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 360,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 375,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 390,
+    "doc": 390,
+    "view": 390,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 430,
+    "doc": 430,
+    "view": 430,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 768,
+    "doc": 768,
+    "view": 768,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 1024,
+    "doc": 1024,
+    "view": 1024,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 1280,
+    "doc": 1280,
+    "view": 1280,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 1440,
+    "doc": 1440,
+    "view": 1440,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 1920,
+    "doc": 1920,
+    "view": 1920,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order-success",
+    "w": 2560,
+    "doc": 2560,
+    "view": 2560,
+    "theme": "on",
+    "title": "Нет активного заказа",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 320,
+    "doc": 320,
+    "view": 320,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 360,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 375,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 390,
+    "doc": 390,
+    "view": 390,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 430,
+    "doc": 430,
+    "view": 430,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 768,
+    "doc": 768,
+    "view": 768,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 1024,
+    "doc": 1024,
+    "view": 1024,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 1280,
+    "doc": 1280,
+    "view": 1280,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 1440,
+    "doc": 1440,
+    "view": 1440,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 1920,
+    "doc": 1920,
+    "view": 1920,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/order/invalid",
+    "w": 2560,
+    "doc": 2560,
+    "view": 2560,
+    "theme": "on",
+    "title": "Заказ не найден",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 320,
+    "doc": 305,
+    "view": 305,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 360,
+    "doc": 345,
+    "view": 345,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 375,
+    "doc": 360,
+    "view": 360,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 390,
+    "doc": 375,
+    "view": 375,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 430,
+    "doc": 415,
+    "view": 415,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 768,
+    "doc": 753,
+    "view": 753,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 1024,
+    "doc": 1009,
+    "view": 1009,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 1280,
+    "doc": 1265,
+    "view": 1265,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 1440,
+    "doc": 1425,
+    "view": 1425,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 1920,
+    "doc": 1905,
+    "view": 1905,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  },
+  {
+    "mode": "on",
+    "route": "/missing-page",
+    "w": 2560,
+    "doc": 2545,
+    "view": 2545,
+    "theme": "on",
+    "title": "Страница не найдена",
+    "offenders": []
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "quantity": 1100,
+      "deliveryType": "delivery",
+      "subtotal": 1870,
+      "discount": 187,
+      "deliveryPrice": 500,
+      "total": 2183
+    },
+    {
+      "quantity": 1200,
+      "deliveryType": "delivery",
+      "subtotal": 2040,
+      "discount": 204,
+      "deliveryPrice": 0,
+      "total": 1836
+    },
+    {
+      "quantity": 200,
+      "deliveryType": "pickup",
+      "subtotal": 340,
+      "discount": 34,
+      "deliveryPrice": 0,
+      "total": 306
+    }
+  ],
+  "analytics": {
+    "status": 202,
+    "privatePathRedacted": true
+  }
+}

@@ -3553,7 +3553,7 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
       setActiveOrderToken(json.order.trackingToken);
       pendingOrder.current = null;
       cart.clear();
-      navigate(`/order/${json.order.trackingToken}`);
+      navigate("/order-success");
     } catch {
       setError(
         "Нет связи с сервером. Проверьте интернет: корзина сохранена, можно повторить отправку.",
@@ -3834,18 +3834,15 @@ function Success({
   onCartOpen: () => void;
   activeOrder: TrackingOrder | null;
 }) {
-  const [params] = useSearchParams();
-  const orderNumber =
-    params.get("order") ||
-    (() => {
-      try {
-        return (JSON.parse(localStorage.getItem("last-order") || "{}") as Order)
-          .orderNumber;
-      } catch {
-        return "";
-      }
-    })();
-  const token = localStorage.getItem("activeOrderTrackingToken") || "";
+  const lastOrder = (() => {
+    try {
+      return JSON.parse(localStorage.getItem("last-order") || "null") as { orderNumber: string; trackingToken: string } | null;
+    } catch {
+      return null;
+    }
+  })();
+  const orderNumber = lastOrder?.orderNumber;
+  const token = lastOrder?.trackingToken;
   if (!orderNumber || !token) return <SystemState title="Нет активного заказа" text="Выберите блюда в меню, чтобы оформить заказ."/>;
   return (
     <div className="home-shell success-shell">

@@ -86,3 +86,11 @@
  :global(body):has(.dock) :global(.toast) { bottom:calc(66px + env(safe-area-inset-bottom)); }
  .offer > div { gap:2px; }
 }
+
+@media (max-width:959px) {
+  .bar { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .brand { min-width:0; }
+  .brand img { flex:none; }
+  .brand span { min-width:0; overflow-wrap:anywhere; }
+  .actions { margin-left:0; }
+}

@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "theme": "off",
+      "fg": "--text",
+      "bg": "--background",
+      "ratio": 15.74,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--text-secondary",
+      "bg": "--background",
+      "ratio": 5.29,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--heading",
+      "bg": "--selection",
+      "ratio": 15.05,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--inverse",
+      "bg": "--brand",
+      "ratio": 5.89,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--brand-hover",
+      "bg": "--selection",
+      "ratio": 7.49,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--success",
+      "bg": "--surface",
+      "ratio": 7.05,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--error",
+      "bg": "--surface",
+      "ratio": 7.7,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--disabled",
+      "bg": "--surface-secondary",
+      "ratio": 5.62,
+      "minimum": 4.5
+    },
+    {
+      "theme": "off",
+      "fg": "--focus",
+      "bg": "--surface",
+      "ratio": 7.63,
+      "minimum": 3
+    },
+    {
+      "theme": "on",
+      "fg": "--text",
+      "bg": "--background",
+      "ratio": 12.05,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--text-secondary",
+      "bg": "--background",
+      "ratio": 5.83,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--heading",
+      "bg": "--selection",
+      "ratio": 8.72,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--inverse",
+      "bg": "--brand",
+      "ratio": 11.05,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--brand-hover",
+      "bg": "--selection",
+      "ratio": 10.67,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--success",
+      "bg": "--surface",
+      "ratio": 7.05,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--error",
+      "bg": "--surface",
+      "ratio": 7.7,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--disabled",
+      "bg": "--surface-secondary",
+      "ratio": 5.37,
+      "minimum": 4.5
+    },
+    {
+      "theme": "on",
+      "fg": "--focus",
+      "bg": "--surface",
+      "ratio": 7.49,
+      "minimum": 3
+    }
+  ],
+  "checks": [
+    "Контраст общих пар токенов"
+  ]
+}

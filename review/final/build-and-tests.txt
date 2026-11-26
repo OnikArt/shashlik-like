@@ -1,0 +1,36 @@
+TypeScript и production build
+dist/assets/996993e6-dab3-4bc2-883f-7de58f6f58cf-960-BCtRPL9a.jpg  326.38 kB
+dist/assets/index-D897A-dN.css                                     568.63 kB │ gzip: 101.45 kB
+dist/assets/index-BkKutjn7.js                                      439.33 kB │ gzip: 129.51 kB
+✓ built in 4.30s
+
+Существующий набор
+ℹ tests 34
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 6454.375553
+
+PostgreSQL на новой локальной схеме
+✔ PostgreSQL idempotency survives retries, concurrency and interruption (1344.597104ms)
+ℹ Two processes initialized an empty application store exactly once
+ℹ sequential replay and conflict passed
+ℹ legacy checkout and admin status update passed
+ℹ same-process and cross-process concurrency passed
+ℹ network timeout retry passed
+ℹ crash order committed and mock notification entered
+ℹ first process killed
+ℹ mock notification released
+ℹ replay after process kill returned
+ℹ process interruption retry passed
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2534.62505

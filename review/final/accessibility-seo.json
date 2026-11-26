@@ -1,0 +1,100 @@
+{
+  "checks": [
+    "Контур клавиатурного фокуса",
+    "Escape закрывает окно и возвращает фокус",
+    "Снег выключен в reduced motion",
+    "/ H1, alt и canonical",
+    "/menu H1, alt и canonical",
+    "/product/svinaya-sheya H1, alt и canonical",
+    "/delivery H1, alt и canonical",
+    "/promotions H1, alt и canonical",
+    "/contacts H1, alt и canonical",
+    "/about H1, alt и canonical",
+    "/cart H1, alt и canonical",
+    "/checkout H1, alt и canonical",
+    "/missing-page H1, alt и canonical"
+  ],
+  "rows": [
+    {
+      "route": "/",
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/",
+      "robots": "index,follow,max-image-preview:large",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/menu",
+      "title": "Меню и цены | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/menu",
+      "robots": "index,follow,max-image-preview:large",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/product/svinaya-sheya",
+      "title": "Свиная шея — 170 ₽ / 100 г | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/product/svinaya-sheya",
+      "robots": "index,follow,max-image-preview:large",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/delivery",
+      "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/delivery",
+      "robots": "index,follow,max-image-preview:large",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/promotions",
+      "title": "Акции | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/promotions",
+      "robots": "index,follow,max-image-preview:large",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/contacts",
+      "title": "Контакты | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/contacts",
+      "robots": "index,follow,max-image-preview:large",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/about",
+      "title": "О Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/about",
+      "robots": "index,follow,max-image-preview:large",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/cart",
+      "title": "Корзина | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/",
+      "robots": "noindex,nofollow,noarchive",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/checkout",
+      "title": "Оформление заказа | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/",
+      "robots": "noindex,nofollow,noarchive",
+      "imagesWithoutAlt": 0
+    },
+    {
+      "route": "/missing-page",
+      "title": "Страница не найдена | Шашлык Лайк",
+      "h1": 1,
+      "canonical": "https://shashlik-like.ru/missing-page",
+      "robots": "noindex,nofollow,noarchive",
+      "imagesWithoutAlt": 0
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,9 @@
+M	index.html
+M	server/server.js
+M	src/App.tsx
+M	src/catalog/ProductOrder.tsx
+M	src/catalog/catalog.module.css
+M	src/components/grill.module.css
+A	src/components/storefront.module.css
+M	src/main.tsx
+M	tests/idempotency-postgres.test.js
