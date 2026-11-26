@@ -46,3 +46,10 @@
 .commerce :global(:is(.form-error,.cart-promo-error)) { color:var(--error) !important; }
 .commerce :global(.checkout-input-wrap:focus-within) { outline:2px solid var(--focus); outline-offset:2px; }
 .commerce :global(.checkout-submit:disabled) { opacity:.65; }
+
+.infoHead { margin-bottom:var(--s8); }
+.infoHead h1 { margin:12px 0 0; font:var(--h1); color:var(--heading); letter-spacing:-.04em; text-transform:none; }
+.wrap > section + a { display:inline-flex; align-items:center; gap:8px; min-height:48px; margin-top:16px; }
+.locations { scroll-margin-top:90px; }
+.locations p { white-space:pre-line; }
+.locations a { overflow-wrap:anywhere; }

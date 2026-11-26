@@ -1114,7 +1114,7 @@ function App() {
             path="/about"
             element={
               <About
-                settings={data.settings}
+                data={data}
                 cartCount={cart.count}
                 cartTotal={cart.subtotal}
                 onCartOpen={() => {
@@ -2558,29 +2558,20 @@ type ProductionPageProps = {
   activeOrder: TrackingOrder | null;
 };
 
-function PromotionsPage({
-  data,
-  cartCount,
-  cartTotal,
-  onCartOpen,
-  activeOrder,
-}: ProductionPageProps) {
-  return (
-    <div className="home-shell production-standalone">
-      <HomeHeader
-        settings={data.settings}
-        cartCount={cartCount}
-        cartTotal={cartTotal}
-        onCartOpen={onCartOpen}
-        activePath="/promotions"
-        activeOrder={activeOrder}
-      />
-      <main>
-        <PromotionsShowcase data={data} standalone />
-      </main>
-      <HomeFooter settings={data.settings} />
-    </div>
-  );
+function PromotionsPage(props: ProductionPageProps) {
+  const promo = props.data.promotions?.find(item => item.code === "САЙТ" && item.type === "percent");
+  const [copied, setCopied] = useState(false);
+  return <InformationPage {...props} title="Акции">
+    {promo ? <section className={storefront.band}>
+      <div><h2>Скидка {promo.amount}%</h2><p>Введите промокод <strong>{promo.code}</strong> в корзине.</p></div>
+      <div><CatalogButton variant="secondary" onClick={async () => {
+        try { await navigator.clipboard.writeText(promo.code); setCopied(true); }
+        catch { setCopied(false); }
+      }}>Скопировать {promo.code}</CatalogButton>
+      {copied && <p role="status">Промокод скопирован</p>}</div>
+    </section> : <p>Сейчас действующих предложений для заказа на сайте нет.</p>}
+    <Link to="/menu">Выбрать блюда <ArrowRight size={16}/></Link>
+  </InformationPage>;
 }
 
 function FavoritesPage({
@@ -4471,822 +4462,85 @@ function OrderTracking({
   );
 }
 
-type DeliveryProps = {
-  data: Bootstrap;
-  cartCount: number;
-  cartTotal: number;
-  onCartOpen: () => void;
-  activeOrder: TrackingOrder | null;
-};
 
-function Delivery({
-  data,
-  cartCount,
-  cartTotal,
-  onCartOpen,
-  activeOrder,
-}: DeliveryProps) {
-  const { settings } = data;
-  const location = useLocation();
-  const kioskRailRef = useRef<HTMLDivElement>(null);
-  const [activeKiosk, setActiveKiosk] = useState(0);
-  const [canScrollKiosks, setCanScrollKiosks] = useState({
-    previous: false,
-    next: true,
-  });
-  const points = data.pickupPoints.filter((point) => point.isActive);
-  const pickupPoint =
-    points.find((point) =>
-      point.address.toLocaleLowerCase("ru-RU").includes("бульвар победы"),
-    ) || points[0];
-  const regionNames = settings.deliveryRegions
-    .split(/\r?\n/)
-    .map((region) => region.trim().replace(/\s+Воронежа$/i, ""))
-    .filter(Boolean);
-  const deliveryZone =
-    regionNames.join(" и ") || "Правый берег и Центральный район";
-  const aggregatorLinks = [
-    { name: "Яндекс Еда", url: settings.yandexFoodUrl, className: "yandex" },
-    {
-      name: "Delivery Club",
-      url: settings.deliveryUrl,
-      className: "delivery-club",
-    },
-  ];
 
-  useEffect(() => {
-    if (location.hash === "#kiosks") {
-      window.requestAnimationFrame(() =>
-        document
-          .getElementById("kiosks")
-          ?.scrollIntoView({ behavior: "smooth" }),
-      );
-    }
-  }, [location.hash]);
-
-  useEffect(() => {
-    const update = () => updateActiveKiosk();
-    const frame = window.requestAnimationFrame(update);
-    window.addEventListener("resize", update);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("resize", update);
-    };
-  }, [points.length]);
-
-  const scrollKiosks = (direction: -1 | 1) => {
-    const rail = kioskRailRef.current;
-    if (!rail) return;
-    const maxScroll = Math.max(rail.scrollWidth - rail.clientWidth, 0);
-    const step =
-      points.length > 1 ? maxScroll / (points.length - 1) : maxScroll;
-    rail.scrollBy({
-      left: direction * Math.max(step, 280),
-      behavior: "smooth",
-    });
-  };
-
-  const selectKiosk = (index: number) => {
-    const rail = kioskRailRef.current;
-    if (!rail) return;
-    const maxScroll = Math.max(rail.scrollWidth - rail.clientWidth, 0);
-    rail.scrollTo({
-      left: points.length > 1 ? (maxScroll * index) / (points.length - 1) : 0,
-      behavior: "smooth",
-    });
-  };
-
-  const updateActiveKiosk = () => {
-    const rail = kioskRailRef.current;
-    if (!rail || !rail.children.length) return;
-    const maxScroll = Math.max(rail.scrollWidth - rail.clientWidth, 0);
-    const progress = maxScroll > 0 ? rail.scrollLeft / maxScroll : 0;
-    setActiveKiosk(Math.round(progress * Math.max(points.length - 1, 0)));
-    setCanScrollKiosks({
-      previous: rail.scrollLeft > 2,
-      next: rail.scrollLeft < maxScroll - 2,
-    });
-  };
-
-  return (
-    <div className="delivery-page">
-      <HomeHeader
-        settings={settings}
-        cartCount={cartCount}
-        cartTotal={cartTotal}
-        onCartOpen={onCartOpen}
-        activePath="/delivery"
-        activeOrder={activeOrder}
-      />
-      <main>
-        <section
-          className="delivery-cinematic"
-          aria-labelledby="delivery-title"
-        >
-          <div className="delivery-cinematic-media" aria-hidden="true">
-            <img
-              src="/assets/home-hero-cinematic.webp"
-              alt=""
-              width="1792"
-              height="1024"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-          <div className="delivery-cinematic-inner home-container">
-            <div className="delivery-copy">
-              <p className="delivery-eyebrow">Доставка</p>
-              <h1 id="delivery-title">
-                Доставка{" "}
-                <span>
-                  и <strong>самовывоз</strong>
-                </span>
-              </h1>
-              <p className="delivery-lead">
-                Быстро, горячо, с любовью! Доставляем ваш любимый шашлык по
-                Правому берегу и Центральному району Воронежа.
-              </p>
-              <Link className="urban-link-button urban-link-button--primary secondary-hero-cta" to="/menu">Выбрать блюда <ArrowRight size={18} aria-hidden="true" /></Link>
-            </div>
-            <p className="delivery-handwrite" aria-hidden="true">
-              Доставим
-              <br />
-              горячим!
-            </p>
-            <div className="delivery-info-grid">
-              <article>
-                <span className="delivery-info-icon">
-                  <Bike />
-                </span>
-                <div>
-                  <h2>Доставка курьером</h2>
-                  <strong>{settings.workHours}</strong>
-                  <p>
-                    При заказе до {money(settings.freeDeliveryFrom)}{" "}
-                    <b>{money(settings.deliveryPrice)}</b>
-                    <br />
-                    При заказе от {money(settings.freeDeliveryFrom)}{" "}
-                    <b>бесплатно</b>
-                  </p>
-                </div>
-              </article>
-              <article>
-                <span className="delivery-info-icon">
-                  <ShoppingBag />
-                </span>
-                <div>
-                  <h2>Самовывоз</h2>
-                  <strong>{pickupPoint?.address || "Адрес уточняется"}</strong>
-                  {pickupPoint?.comment && (
-                    <p>
-                      {pickupPoint.comment}
-                      <br />
-                      <b>{pickupPoint.hours || settings.workHours}</b>
-                    </p>
-                  )}
-                </div>
-              </article>
-              <article>
-                <span className="delivery-info-icon">
-                  <Target />
-                </span>
-                <div>
-                  <h2>Зона доставки</h2>
-                  <strong>{deliveryZone}</strong>
-                  <p>Доставляем только по указанным районам Воронежа.</p>
-                </div>
-              </article>
-            </div>
-            <div className="delivery-services">
-              <p>
-                Также вы можете
-                <br />
-                заказать через
-              </p>
-              {aggregatorLinks.map((service) =>
-                service.url ? (
-                  <a
-                    className={service.className}
-                    href={service.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    key={service.name}
-                  >
-                    <i />
-                    {service.name}
-                  </a>
-                ) : (
-                  <span className={service.className} key={service.name}>
-                    <i />
-                    {service.name}
-                  </span>
-                ),
-              )}
-              {aggregatorLinks.some((service) => service.url) && (
-                <a
-                  className="delivery-services-action"
-                  href={aggregatorLinks.find((service) => service.url)?.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Открыть сервис доставки"
-                >
-                  <ArrowRight />
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="delivery-kiosks"
-          id="kiosks"
-          aria-labelledby="kiosks-title"
-        >
-          <div className="home-container">
-            <div className="delivery-kiosks-head">
-              <div>
-                <p>Наши киоски</p>
-                <h2 id="kiosks-title">
-                  Наши точки <strong>в Воронеже</strong>
-                </h2>
-                <span>
-                  Всегда рядом, чтобы радовать вас настоящим шашлыком на углях.
-                </span>
-              </div>
-              {points[0] && (
-                <a
-                  href={
-                    points[0].mapUrl ||
-                    `https://yandex.ru/maps/?text=${encodeURIComponent(`Воронеж, ${points[0].address}`)}`
-                  }
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <MapPin /> Смотреть на карте <ArrowRight />
-                </a>
-              )}
-            </div>
-            {points.length ? (
-              <>
-                <div className="delivery-kiosk-carousel">
-                  <button
-                    className="delivery-carousel-arrow previous"
-                    type="button"
-                    onClick={() => scrollKiosks(-1)}
-                    disabled={!canScrollKiosks.previous}
-                    aria-label="Предыдущая точка"
-                  >
-                    <ChevronLeft />
-                  </button>
-                  <div
-                    className="delivery-kiosk-track"
-                    ref={kioskRailRef}
-                    onScroll={updateActiveKiosk}
-                  >
-                    {points.map((point, index) => {
-                      const routeUrl =
-                        point.mapUrl ||
-                        `https://yandex.ru/maps/?text=${encodeURIComponent(`Воронеж, ${point.address}`)}`;
-                      const isRoundTheClock = /круглосуточ|24\s*\/\s*7/i.test(
-                        point.hours,
-                      );
-                      return (
-                        <article
-                          className={
-                            index === 0
-                              ? "delivery-kiosk-card featured"
-                              : "delivery-kiosk-card"
-                          }
-                          key={point.id}
-                        >
-                          <div className="delivery-kiosk-photo">
-                            <img
-                              src="/assets/home-kiosk-evening.webp"
-                              alt="Фирменный киоск Шашлык Лайк вечером"
-                              width="1792"
-                              height="1024"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                            {isRoundTheClock && <span>24/7</span>}
-                          </div>
-                          <div className="delivery-kiosk-body">
-                            <div>
-                              <h3>{point.address}</h3>
-                              {point.comment && (
-                                <p>
-                                  {point.comment}
-                                  {point.name === "ШашлычОК" ? (
-                                    <>
-                                      <br />({point.name})
-                                    </>
-                                  ) : null}
-                                </p>
-                              )}
-                            </div>
-                            <div className="delivery-kiosk-bottom">
-                              <span>
-                                <Clock3 />{" "}
-                                {isRoundTheClock
-                                  ? "Круглосуточно"
-                                  : point.hours || settings.workHours}
-                              </span>
-                              <a
-                                href={routeUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                              >
-                                Построить маршрут <ArrowRight />
-                              </a>
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                  <button
-                    className="delivery-carousel-arrow next"
-                    type="button"
-                    onClick={() => scrollKiosks(1)}
-                    disabled={!canScrollKiosks.next}
-                    aria-label="Следующая точка"
-                  >
-                    <ChevronRight />
-                  </button>
-                </div>
-                <div
-                  className="delivery-carousel-dots"
-                  aria-label="Навигация по точкам"
-                >
-                  {points.map((point, index) => (
-                    <button
-                      type="button"
-                      className={activeKiosk === index ? "active" : ""}
-                      aria-label={`Показать точку ${point.address}`}
-                      onClick={() => selectKiosk(index)}
-                      key={point.id}
-                    />
-                  ))}
-                </div>
-              </>
-            ) : (
-              <div className="delivery-kiosks-empty">
-                <MapPin />
-                <h3>Адреса уточняются</h3>
-                <p>Активные точки появятся здесь после добавления в админке.</p>
-              </div>
-            )}
-          </div>
-        </section>
-      </main>
-      <HomeFooter settings={settings} />
-    </div>
-  );
+function InformationPage({ data, cartCount, cartTotal, onCartOpen, activeOrder, title, children }: ProductionPageProps & {
+  title: string; children: ReactNode;
+}) {
+  return <div>
+    <HomeHeader settings={data.settings} cartCount={cartCount} cartTotal={cartTotal} onCartOpen={onCartOpen} activeOrder={activeOrder}/>
+    <main className={editionTokens.scope + " " + storefront.flow}><div className={storefront.wrap}>
+      <header className={storefront.infoHead}><Link to="/">Главная</Link><h1>{title}</h1></header>
+      {children}
+    </div></main>
+    <HomeFooter settings={data.settings}/>
+  </div>;
 }
 
-type AboutProps = {
-  settings: Settings;
-  cartCount: number;
-  cartTotal: number;
-  onCartOpen: () => void;
-  activeOrder: TrackingOrder | null;
-};
-
-function About({
-  settings,
-  cartCount,
-  cartTotal,
-  onCartOpen,
-  activeOrder,
-}: AboutProps) {
-  const benefits = [
-    {
-      title: "Качество",
-      text: "Вкус, который хочется повторить.",
-      icon: <Beef />,
-      position: "left",
-    },
-    {
-      title: "Натуральные продукты",
-      text: "Свежие продукты и ингредиенты для любимых блюд.",
-      icon: <Leaf />,
-      position: "center",
-    },
-    {
-      title: "Опыт",
-      text: "Знаем, каким должен быть настоящий вкус блюд на углях.",
-      icon: <ChefHat />,
-      position: "experience",
-    },
-    {
-      title: "Команда",
-      text: "Готовим для вас с вниманием к вкусу и качеству.",
-      icon: <Users />,
-      position: "right",
-    },
-  ];
-
-  return (
-    <div className="about-page">
-      <HomeHeader
-        settings={settings}
-        cartCount={cartCount}
-        cartTotal={cartTotal}
-        onCartOpen={onCartOpen}
-        activePath="/about"
-        activeOrder={activeOrder}
-      />
-      <div className="about-content">
-        <section className="about-cinematic" aria-labelledby="about-title">
-          <div className="about-cinematic-media" aria-hidden="true">
-            <img
-              src="/assets/home-hero-cinematic.webp"
-              alt=""
-              width="1792"
-              height="1024"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-          <div className="about-hero-inner home-container">
-            <div className="about-copy">
-              <p className="about-eyebrow">О нас</p>
-              <h1 id="about-title">
-                Больше чем <strong>шашлык</strong>
-              </h1>
-              <p className="about-lead">
-                Шашлык Лайк × ШашлычОК — две сети, которые объединяет любовь к
-                настоящему шашлыку, качественным продуктам и вкусу блюд,
-                приготовленных на углях.
-              </p>
-              <Link className="urban-link-button urban-link-button--primary secondary-hero-cta" to="/menu">Смотреть меню <ArrowRight size={18} aria-hidden="true" /></Link>
-            </div>
-            <p className="about-handwrite" aria-hidden="true">
-              Настоящий
-              <br />
-              вкус на углях!
-            </p>
-            <div className="about-promises" aria-label="Наши принципы">
-              <div>
-                <Leaf />
-                <span>
-                  <strong>Свежее</strong>
-                  <small>любимые продукты</small>
-                </span>
-              </div>
-              <div>
-                <Flame />
-                <span>
-                  <strong>На углях</strong>
-                  <small>настоящий вкус</small>
-                </span>
-              </div>
-              <div>
-                <Heart />
-                <span>
-                  <strong>С любовью</strong>
-                  <small>готовим для вас</small>
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="about-values home-container"
-          aria-label="Ценности бренда"
-        >
-          {benefits.map((benefit, index) => (
-            <article
-              className={`about-value-card ${benefit.position}`}
-              key={benefit.title}
-            >
-              <span className="about-value-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <span className="about-value-icon">{benefit.icon}</span>
-                <h2>{benefit.title}</h2>
-                <p>{benefit.text}</p>
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <figure className="about-brand-photo">
-          <div className="about-photo-frame">
-            <BrandLogo className="about-official-logo" />
-            <i aria-hidden="true" />
-            <b aria-hidden="true" />
-          </div>
-          <figcaption>Фирменный знак</figcaption>
-          <p aria-hidden="true">
-            Всегда рады
-            <br />
-            вас видеть!
-          </p>
-          <div
-            className="about-stamp"
-            aria-label="Шашлык Лайк и ШашлычОК, Воронеж"
-          >
-            <svg viewBox="0 0 180 180" aria-hidden="true">
-              <defs>
-                <path
-                  id="about-stamp-path"
-                  d="M 24 90 A 66 66 0 1 1 156 90 A 66 66 0 1 1 24 90"
-                />
-              </defs>
-              <circle cx="90" cy="90" r="73" />
-              <text>
-                <textPath href="#about-stamp-path" startOffset="2%">
-                  ШАШЛЫК ЛАЙК × ШАШЛЫЧОК • ВОРОНЕЖ •{" "}
-                </textPath>
-              </text>
-            </svg>
-            <Flame aria-hidden="true" />
-          </div>
-        </figure>
-      </div>
-      <HomeFooter settings={settings} />
-    </div>
-  );
+function PickupLocations({ points }: { points: PickupPoint[] }) {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash !== "#kiosks") return;
+    const frame = requestAnimationFrame(() => document.getElementById("kiosks")?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+  const activePoints = points.filter(point => point.isActive);
+  return <section id="kiosks" className={storefront.locations} aria-labelledby="pickup-title">
+    <div className={storefront.head}><h2 id="pickup-title">Точки самовывоза</h2></div>
+    {!activePoints.length && <p>Сейчас самовывоз недоступен.</p>}
+    <div className={storefront.points}>{activePoints.map(point => <article key={point.id}>
+      <h3>{point.address || point.name}</h3>
+      {point.hours && <p>{point.hours}</p>}
+      {point.phone && <a href={phoneHref(point.phone)}>{point.phone}</a>}
+      {point.mapUrl && <a href={point.mapUrl} target="_blank" rel="noreferrer">Маршрут</a>}
+      {point.yandexFoodUrl && <a href={point.yandexFoodUrl} target="_blank" rel="noreferrer">Яндекс Еда</a>}
+      {point.deliveryClubUrl && <a href={point.deliveryClubUrl} target="_blank" rel="noreferrer">Delivery Club</a>}
+      {(point.description || point.comment) && <details><summary>Подробнее</summary><p>{point.description || point.comment}</p></details>}
+    </article>)}</div>
+  </section>;
 }
 
-type ContactsProps = {
-  data: Bootstrap;
-  cartCount: number;
-  cartTotal: number;
-  onCartOpen: () => void;
-  activeOrder: TrackingOrder | null;
-};
+function Delivery(props: ProductionPageProps) {
+  const { settings, pickupPoints } = props.data;
+  return <InformationPage {...props} title="Доставка и оплата">
+    <section className={storefront.band}>
+      <div><h2>Доставка по Воронежу</h2><p>{settings.deliveryRegions}</p>
+        <p>Бесплатно от {money(settings.freeDeliveryFrom)} до скидки. При меньшей сумме доставка стоит {money(settings.deliveryPrice)}.</p></div>
+      <div><h2>Оплата при получении</h2><p>Картой, переводом или наличными. Способ оплаты можно выбрать при оформлении.</p>
+        <Link to="/menu">Перейти к меню <ArrowRight size={16}/></Link></div>
+    </section>
+    <PickupLocations points={pickupPoints}/>
+    {(settings.yandexFoodUrl || settings.deliveryUrl) && <section className={storefront.points}>
+      {settings.yandexFoodUrl && <a href={settings.yandexFoodUrl} target="_blank" rel="noreferrer">Яндекс Еда</a>}
+      {settings.deliveryUrl && <a href={settings.deliveryUrl} target="_blank" rel="noreferrer">Delivery Club</a>}
+    </section>}
+  </InformationPage>;
+}
 
-function Contacts({
-  data,
-  cartCount,
-  cartTotal,
-  onCartOpen,
-  activeOrder,
-}: ContactsProps) {
-  const { settings } = data;
-  const points = data.pickupPoints.filter((point) => point.isActive);
-  const pickupPoint =
-    points.find((point) =>
-      point.address.toLocaleLowerCase("ru-RU").includes("бульвар победы"),
-    ) || points[0];
-  const deliveryZone =
-    settings.deliveryRegions
-      .split(/\r?\n/)
-      .map((region) => region.trim().replace(/\s+Воронежа$/i, ""))
-      .filter(Boolean)
-      .join(" и ") || "Правый берег и Центральный район";
-  const secondaryPhone = formatRussianPhone(settings.phone);
-  const telegramChannel = settings.telegramBrand.toLowerCase();
-  const telegramSupport = settings.telegramOrders.toLowerCase();
-  const mapHref =
-    points[0]?.mapUrl ||
-    `https://yandex.ru/maps/?text=${encodeURIComponent("Шашлык Лайк ШашлычОК Воронеж")}`;
+function About(props: ProductionPageProps) {
+  const product = props.data.products.find(item => item.id === "pork-neck" && item.isActive);
+  return <InformationPage {...props} title="О «Шашлык Лайк»">
+    <section className={storefront.story}>
+      {product && <ProductPhoto src={productDisplayImage(product)} sizes="(max-width:690px) 90vw, 48vw" width={960} height={640} alt={product.name}/>}
+      <div><h2>Готовим на углях в Воронеже</h2>
+        <p>В меню шашлык, шаурма, люля-кебаб и блюда к ним. Заказ можно оформить с доставкой или забрать в одной из наших точек.</p>
+        <Link to="/menu">Посмотреть меню <ArrowRight size={16}/></Link></div>
+    </section>
+  </InformationPage>;
+}
 
-  return (
-    <div className="contacts-page">
-      <HomeHeader
-        settings={settings}
-        cartCount={cartCount}
-        cartTotal={cartTotal}
-        onCartOpen={onCartOpen}
-        activePath="/contacts"
-        activeOrder={activeOrder}
-      />
-      <main>
-        <section className="contacts-hero" aria-labelledby="contacts-title">
-          <div className="contacts-hero-inner home-container">
-            <div className="contacts-intro">
-              <p className="contacts-eyebrow">Контакты</p>
-              <h1 id="contacts-title">
-                Всегда <strong>на связи</strong>
-              </h1>
-              <p>
-                Отвечаем на вопросы, принимаем заказы и ждём вас в наших киосках
-                в Воронеже.
-              </p>
-              <Link className="urban-link-button urban-link-button--primary secondary-hero-cta" to="/menu">Перейти в меню <ArrowRight size={18} aria-hidden="true" /></Link>
-            </div>
-            <p className="contacts-handwrite" aria-hidden="true">
-              Ждём вас в наших
-              <br />
-              киосках!
-            </p>
-            <div className="contacts-actions" aria-label="Способы связи">
-              <a href={phoneHref(homePrimaryPhone)}>
-                <span className="contacts-action-icon">
-                  <Phone />
-                </span>
-                <span>
-                  <small>Заказы и доставка</small>
-                  <strong>{homePrimaryPhone}</strong>
-                </span>
-                <ArrowRight />
-              </a>
-              <a href={phoneHref(secondaryPhone)}>
-                <span className="contacts-action-icon">
-                  <Phone />
-                </span>
-                <span>
-                  <small>Вопросы и поддержка</small>
-                  <strong>{secondaryPhone}</strong>
-                </span>
-                <ArrowRight />
-              </a>
-              <a
-                className="telegram"
-                href={`https://t.me/${telegramChannel.replace("@", "")}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="contacts-action-icon">
-                  <Send />
-                </span>
-                <span>
-                  <small>Наш канал в Telegram</small>
-                  <strong>{telegramChannel}</strong>
-                </span>
-                <ArrowRight />
-              </a>
-              <a
-                className="telegram"
-                href={`https://t.me/${telegramSupport.replace("@", "")}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="contacts-action-icon">
-                  <MessageCircle />
-                </span>
-                <span>
-                  <small>Поддержка в Telegram</small>
-                  <strong>{telegramSupport}</strong>
-                </span>
-                <ArrowRight />
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="contacts-logistics home-container"
-          aria-label="Доставка, самовывоз и карта"
-        >
-          <div className="contacts-delivery-grid">
-            <article>
-              <span className="contacts-info-icon">
-                <Clock3 />
-              </span>
-              <div>
-                <h2>Доставка курьером</h2>
-                <strong>{settings.workHours}</strong>
-                <p>
-                  При заказе до {money(settings.freeDeliveryFrom)}{" "}
-                  <b>{money(settings.deliveryPrice)}</b>
-                  <br />
-                  При заказе от {money(settings.freeDeliveryFrom)}{" "}
-                  <b>бесплатно</b>
-                </p>
-              </div>
-            </article>
-            <article>
-              <span className="contacts-info-icon">
-                <ShoppingBag />
-              </span>
-              <div>
-                <h2>Самовывоз</h2>
-                <strong>{pickupPoint?.address || "Адрес уточняется"}</strong>
-                <p>
-                  {pickupPoint?.comment || "Комментарий к адресу уточняется"}
-                  {pickupPoint?.name === "ШашлычОК" ? (
-                    <>
-                      <br />({pickupPoint.name})
-                    </>
-                  ) : null}
-                  <br />
-                  <b>{pickupPoint?.hours || settings.workHours}</b>
-                </p>
-              </div>
-            </article>
-            <article>
-              <span className="contacts-info-icon">
-                <Target />
-              </span>
-              <div>
-                <h2>Зона доставки</h2>
-                <strong>{deliveryZone}</strong>
-                <p>Доставляем только по указанным районам Воронежа.</p>
-              </div>
-            </article>
-          </div>
-          <a
-            className="contacts-map"
-            href={mapHref}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Открыть подтверждённые адреса киосков в Яндекс Картах"
-          >
-            <div className="contacts-map-top">
-              <span>
-                <MapPin /> Наши киоски на карте
-              </span>
-              <ArrowRight />
-            </div>
-            <div className="contacts-map-lines" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-              <b />
-              <b />
-              <b />
-              <b />
-            </div>
-            <div className="contacts-map-copy">
-              <strong>Воронеж</strong>
-              <span>Открыть подтверждённые адреса в Яндекс Картах</span>
-            </div>
-          </a>
-        </section>
-
-        <section
-          className="contacts-kiosks"
-          aria-labelledby="contacts-kiosks-title"
-        >
-          <div className="home-container">
-            <div className="contacts-kiosks-head">
-              <div>
-                <p>Наши киоски</p>
-                <h2 id="contacts-kiosks-title">Наши киоски</h2>
-                <span>Выберите ближайшую точку и постройте маршрут.</span>
-              </div>
-              <a href={mapHref} target="_blank" rel="noreferrer">
-                Смотреть все <ArrowRight />
-              </a>
-            </div>
-            <div className="contacts-kiosk-grid">
-              {points.map((point, index) => {
-                const routeUrl =
-                  point.mapUrl ||
-                  `https://yandex.ru/maps/?text=${encodeURIComponent(`Воронеж, ${point.address}`)}`;
-                const isRoundTheClock = /круглосуточ|24\s*\/\s*7/i.test(
-                  point.hours,
-                );
-                return (
-                  <article
-                    className={
-                      index === 0
-                        ? "contacts-kiosk-card featured"
-                        : "contacts-kiosk-card"
-                    }
-                    key={point.id}
-                  >
-                    <div className="contacts-kiosk-photo">
-                      <img
-                        src="/assets/home-kiosk-evening.webp"
-                        alt="Брендированная визуализация фирменной точки"
-                        width="1792"
-                        height="1024"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <small>Фирменная визуализация</small>
-                      {isRoundTheClock && <span>24/7</span>}
-                    </div>
-                    <div className="contacts-kiosk-body">
-                      <h3>{point.address}</h3>
-                      {point.comment && (
-                        <p>
-                          {point.comment}
-                          {point.name === "ШашлычОК" ? (
-                            <>
-                              <br />({point.name})
-                            </>
-                          ) : null}
-                        </p>
-                      )}
-                      <div>
-                        <span>
-                          <Clock3 />{" "}
-                          {isRoundTheClock
-                            ? "Круглосуточно"
-                            : point.hours || settings.workHours}
-                        </span>
-                        <a href={routeUrl} target="_blank" rel="noreferrer">
-                          Построить маршрут <ArrowRight />
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      </main>
-      <HomeFooter settings={settings} />
-    </div>
-  );
+function Contacts(props: ProductionPageProps) {
+  const { settings, pickupPoints } = props.data;
+  const phones = [...new Set([homePrimaryPhone, formatRussianPhone(settings.phone)].filter(Boolean))];
+  return <InformationPage {...props} title="Контакты">
+    <section className={storefront.band}><div><h2>Вопросы о заказе</h2>
+      <ul>{phones.map(phone => <li key={phone}><a href={phoneHref(phone)}>{phone}</a></li>)}</ul>
+      {settings.workHours && <p>{settings.workHours}</p>}</div>
+      {settings.telegramOrders && <div><h2>Написать нам</h2>
+        <a href={`https://t.me/${settings.telegramOrders.replace(/^@/, "")}`}>Поддержка в Telegram</a></div>}
+    </section>
+    <PickupLocations points={pickupPoints}/>
+  </InformationPage>;
 }
 
 function AggregatorBlock({ settings }: { settings: Settings }) {
