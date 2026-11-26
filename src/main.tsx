@@ -16,7 +16,6 @@ import "./urban-home.css";
 import "./urban-commerce.css";
 import "./urban-secondary.css";
 import "./interface-polish.css";
-import "./menu-product-reference.css";
 import "./cart-drawer-modern.css";
 import "./checkout-reference.css";
 import "./checkout-polish.css";

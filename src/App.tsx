@@ -447,9 +447,8 @@ function captureAttribution() {
       utm_campaign: params.get("utm_campaign") || "",
       utm_content: params.get("utm_content") || "",
       utm_term: params.get("utm_term") || "",
-      referrer: document.referrer.slice(0, 300),
-      landing_page:
-        `${window.location.pathname}${window.location.search}`.slice(0, 300),
+      referrer: document.referrer ? new URL(document.referrer).origin : "",
+      landing_page: analyticsPath(window.location.pathname),
     };
     sessionStorage.setItem("shashlik-attribution", JSON.stringify(attribution));
     return attribution;
@@ -470,20 +469,19 @@ function analyticsSessionId() {
   }
 }
 
+function analyticsPath(pathname: string) {
+  return pathname.startsWith("/order/") ? "/order/:trackingToken" : pathname.slice(0, 160);
+}
+
 function trackEvent(name: string, data: Record<string, string | number> = {}) {
   const body = JSON.stringify({
     name,
     data,
     sessionId: analyticsSessionId(),
-    pathname: window.location.pathname,
+    pathname: analyticsPath(window.location.pathname),
     attribution: captureAttribution(),
   });
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon(
-      apiUrl("/api/analytics"),
-      new Blob([body], { type: "application/json" }),
-    );
-  } else {
+  if (!navigator.sendBeacon?.(apiUrl("/api/analytics"), new Blob([body], { type: "application/json" }))) {
     void apiFetch("/api/analytics", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -618,7 +616,7 @@ function useActiveOrder(enabled = true) {
 
 function useCart(data: Bootstrap | null) {
   const [promoCode, setPromoCode] = useState(() => sessionStorage.getItem("shashlik-promo") || "");
-  const [promoQuote, setPromoQuote] = useState<{ code: string; discount: number; total: number } | null>(null);
+  const [promoQuote, setPromoQuote] = useState<{ code: string; discount: number; total: number; deliveryPrice: number } | null>(null);
   const [promoError, setPromoError] = useState("");
   useEffect(() => {
     const syncPromo = () => setPromoCode(sessionStorage.getItem("shashlik-promo") || "");
@@ -711,6 +709,14 @@ function useCart(data: Bootstrap | null) {
       ? settings.deliveryPrice
       : 0;
   const total = subtotal + deliveryPrice;
+  const trackedPromo = useRef("");
+  useEffect(() => {
+    if (!promoCode) trackedPromo.current = "";
+    if (promoQuote && promoQuote.code !== trackedPromo.current) {
+      trackedPromo.current = promoQuote.code;
+      trackEvent("promo_applied", { value: promoQuote.discount });
+    }
+  }, [promoCode, promoQuote]);
   useEffect(() => {
     if (!promoCode || !items.length || !data) { setPromoQuote(null); return; }
     setPromoQuote(null);
@@ -729,6 +735,7 @@ function useCart(data: Bootstrap | null) {
   }, [promoCode, items, data]);
   function applyPromoCode(code: string) {
     const normalized = code.trim().toLocaleUpperCase("ru-RU");
+    if (normalized === promoCode) return;
     sessionStorage.setItem("shashlik-promo", normalized);
     setPromoQuote(null);
     setPromoError("");
@@ -919,7 +926,10 @@ function App() {
     localStorage.setItem("theme-mode", themeMode);
   }, [activeTheme, themeMode]);
 
+  const reportedPath = useRef("");
   useEffect(() => {
+    if (reportedPath.current === location.pathname) return;
+    reportedPath.current = location.pathname;
     captureAttribution();
     trackEvent("page_view");
     if (location.pathname === "/menu") trackEvent("menu_view");
@@ -1282,9 +1292,11 @@ function useRouteMetadata(pathname: string, data: Bootstrap | null) {
         "Подтверждение заказа Шашлык Лайк.",
       ],
     };
-    const productSlug = pathname.startsWith("/product/")
-      ? decodeURIComponent(pathname.slice("/product/".length))
-      : "";
+    let productSlug = "";
+    if (pathname.startsWith("/product/")) {
+      try { productSlug = decodeURIComponent(pathname.slice("/product/".length)); }
+      catch { /* An invalid URL is handled as a missing product. */ }
+    }
     const product = productSlug
       ? data?.products.find(
           (item) => item.slug === productSlug && item.isActive,
@@ -1292,7 +1304,7 @@ function useRouteMetadata(pathname: string, data: Bootstrap | null) {
       : undefined;
     const productMetadata: [string, string] | undefined = product
       ? [
-          `${product.name} — ${product.price} ₽ | Шашлык Лайк`,
+          `${product.name} — ${unitPriceLabel(product)} | Шашлык Лайк`,
           product.description ||
             `${product.name} с заказом онлайн в Шашлык Лайк.`,
         ]
@@ -1323,11 +1335,15 @@ function useRouteMetadata(pathname: string, data: Bootstrap | null) {
       }
       node.content = value;
     };
+    const noIndex = privateRoute || pathname === "/favorites" || !(metadata[pathname] || product);
+    const siteOrigin = "https://shashlik-like.ru";
+    const canonicalUrl = privateRoute ? siteOrigin + "/" : siteOrigin + pathname;
+    const shareImage = new URL(product ? productDisplayImage(product) : "/assets/grill-pork-900.jpg", siteOrigin).href;
     setMeta('meta[name="description"]', "name:description", description);
     setMeta(
       'meta[name="robots"]',
       "name:robots",
-      privateRoute
+      noIndex
         ? "noindex,nofollow,noarchive"
         : "index,follow,max-image-preview:large",
     );
@@ -1337,14 +1353,11 @@ function useRouteMetadata(pathname: string, data: Bootstrap | null) {
       "property:og:description",
       description,
     );
-    const canonicalUrl = privateRoute
-      ? window.location.origin
-      : `${window.location.origin}${pathname}`;
     setMeta('meta[property="og:url"]', "property:og:url", canonicalUrl);
     setMeta(
       'meta[property="og:image"]',
       "property:og:image",
-      `${window.location.origin}/assets/shashlik-hero-optimized.jpg`,
+      shareImage,
     );
     setMeta('meta[name="twitter:title"]', "name:twitter:title", title);
     setMeta(
@@ -3403,13 +3416,14 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
 
   useEffect(() => trackEvent("checkout_started", { value: cart.total }), []);
   useEffect(() => {
-    if (!cart.promoCode || !cart.items.length) { setCheckoutQuote(null); return; }
+    if (deliveryType === "delivery" || !cart.promoCode || !cart.items.length) { setCheckoutQuote(null); return; }
     setCheckoutQuote(null);
     let active = true;
-    apiFetch("/api/promotions/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: cart.items, deliveryType, promoCode: cart.promoCode }) })
+    const controller = new AbortController();
+    apiFetch("/api/promotions/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items: cart.items, deliveryType, promoCode: cart.promoCode }), signal: controller.signal })
       .then(async (response) => { const quote = await response.json(); if (active) setCheckoutQuote(response.ok ? quote : null); })
       .catch(() => { if (active) setCheckoutQuote(null); });
-    return () => { active = false; };
+    return () => { active = false; controller.abort(); };
   }, [cart.items, cart.promoCode, deliveryType]);
 
   async function validateAddress() {
@@ -3561,7 +3575,8 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
       />
     );
 
-  const visibleQuote = checkoutQuote ?? (deliveryType === "pickup"
+  const appliedQuote = deliveryType === "delivery" ? cart.promoQuote : checkoutQuote;
+  const visibleQuote = appliedQuote ?? (deliveryType === "pickup"
     ? { discount: 0, deliveryPrice: 0, total: cart.subtotal }
     : null);
 
@@ -3598,7 +3613,10 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
                   type="button"
                   className={deliveryType === "delivery" ? "active" : ""}
                   aria-pressed={deliveryType === "delivery"}
-                  onClick={() => setDeliveryType("delivery")}
+                  onClick={() => {
+                    if (deliveryType !== "delivery") trackEvent("fulfillment_selected", { fulfillmentType: "delivery" });
+                    setDeliveryType("delivery");
+                  }}
                 >
                   <Bike aria-hidden="true" /><span><strong>Доставка</strong><small>Привезём к вам домой</small></span><Check className="checkout-option-check" aria-hidden="true" />
                 </button>
@@ -3606,7 +3624,10 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
                   type="button"
                   className={deliveryType === "pickup" ? "active" : ""}
                   aria-pressed={deliveryType === "pickup"}
-                  onClick={() => setDeliveryType("pickup")}
+                  onClick={() => {
+                    if (deliveryType !== "pickup") trackEvent("fulfillment_selected", { fulfillmentType: "pickup" });
+                    setDeliveryType("pickup");
+                  }}
                 >
                   <Store aria-hidden="true" /><span><strong>Самовывоз</strong><small>Заберу в киоске</small></span><Check className="checkout-option-check" aria-hidden="true" />
                 </button>
@@ -3780,7 +3801,7 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
             <aside className="summary-panel">
               <div className="checkout-summary-head"><div><h2>Ваш заказ</h2><span>{cart.detailed.length} {new Intl.PluralRules("ru").select(cart.detailed.length) === "one" ? "позиция" : new Intl.PluralRules("ru").select(cart.detailed.length) === "few" ? "позиции" : "позиций"}</span></div><Link to="/cart" aria-label="Изменить состав заказа"><ArrowRight aria-hidden="true" /> Изменить</Link></div>
               <CartContent data={data} cart={cart} compact checkoutSummary checkoutQuote={visibleQuote} />
-              {cart.promoCode && <div className="checkout-promo-summary" role="status">{checkoutQuote ? <>Промокод {cart.promoCode}: скидка {money(checkoutQuote.discount)}. Итого {money(checkoutQuote.total)}.</> : <>Промокод {cart.promoCode} будет проверен при оформлении заказа.</>}</div>}
+              {cart.promoCode && <div className="checkout-promo-summary" role="status">{appliedQuote ? <>Промокод {cart.promoCode}: скидка {money(appliedQuote.discount)}. Итого {money(appliedQuote.total)}.</> : <>Промокод {cart.promoCode} будет проверен при оформлении заказа.</>}</div>}
               <button
                 className="button primary full checkout-submit"
                 disabled={busy}

@@ -1276,13 +1276,23 @@ function logEvent(level, event, details = {}) {
 const analyticsEventNames = new Set([
   "page_view", "menu_view", "category_view", "product_view", "add_to_cart", "remove_from_cart",
   "cart_opened", "checkout_started", "address_selected", "checkout_error", "order_created",
-  "order_tracking_opened", "order_completed"
+  "order_tracking_opened", "order_completed", "promo_applied", "fulfillment_selected"
 ]);
+
+function analyticsPathname(value) {
+  const pathname = String(value || "/").split(/[?#]/, 1)[0];
+  return pathname.startsWith("/order/") ? "/order/:trackingToken" : pathname.slice(0, 160);
+}
 
 function sanitizeAttribution(value = {}) {
   const safe = {};
   for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referrer", "landing_page"]) {
     safe[key] = String(value?.[key] || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 300);
+  }
+  safe.landing_page = analyticsPathname(safe.landing_page);
+  if (safe.referrer) {
+    try { safe.referrer = new URL(safe.referrer).origin; }
+    catch { safe.referrer = ""; }
   }
   return safe;
 }
@@ -1295,13 +1305,15 @@ function sanitizeAnalyticsEvent(payload = {}) {
     id: crypto.randomUUID(),
     name,
     sessionId: String(payload.sessionId || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80),
-    pathname: String(payload.pathname || "/").split("?")[0].slice(0, 160),
+    pathname: analyticsPathname(payload.pathname),
     data: {
       productId: String(data.productId || "").slice(0, 80),
       categoryId: String(data.categoryId || "").slice(0, 80),
       quantity: Math.max(0, Number(data.quantity || 0)),
       value: Math.max(0, Number(data.value || 0)),
-      errorCode: String(data.errorCode || "").slice(0, 80)
+      errorCode: String(data.errorCode || "").slice(0, 80),
+      ...(name === "fulfillment_selected" && ["delivery", "pickup"].includes(data.fulfillmentType)
+        ? { fulfillmentType: data.fulfillmentType } : {})
     },
     attribution: sanitizeAttribution(payload.attribution),
     createdAt: new Date().toISOString()
@@ -3199,7 +3211,7 @@ async function staticFile(req, res, url) {
   const requested = decodeURIComponent(url.pathname);
   if (requested === "/sitemap.xml") {
     const origin = publicSiteOrigin || `http://${req.headers.host || `localhost:${port}`}`;
-    const pages = ["/", "/menu", "/delivery", "/about", "/contacts"];
+    const pages = ["/", "/menu", "/delivery", "/about", "/contacts", "/promotions"];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>${origin}${page}</loc></url>`).join("\n")}\n</urlset>`;
     res.writeHead(200, { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" });
     res.end(xml);
