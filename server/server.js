@@ -666,34 +666,46 @@ let storeInitializationPromise = null;
 
 async function initializeStore() {
   if (databasePool) {
-    await databasePool.query(`
-      CREATE TABLE IF NOT EXISTS app_state (
-        id text PRIMARY KEY,
-        data jsonb NOT NULL,
-        updated_at timestamptz NOT NULL DEFAULT now()
-      )
-    `);
-    await databasePool.query(`
-      CREATE TABLE IF NOT EXISTS app_media (
-        id text PRIMARY KEY,
-        content_type text NOT NULL,
-        bytes bytea NOT NULL,
-        created_at timestamptz NOT NULL DEFAULT now()
-      )
-    `);
-    const idempotencySchema = await databasePool.query("SELECT to_regclass('order_idempotency') AS table_name");
-    if (!idempotencySchema.rows[0]?.table_name) {
-      throw new Error("Order idempotency schema is missing; apply the reviewed SQL migration before starting this version");
-    }
-    const existing = await databasePool.query("SELECT 1 FROM app_state WHERE id = 'primary'");
-    if (!existing.rowCount) {
-      if (isProduction && process.env.ALLOW_EMPTY_DATABASE_INITIALIZATION !== "true") {
-        throw new Error("PostgreSQL is empty. Import a verified backup first or explicitly set ALLOW_EMPTY_DATABASE_INITIALIZATION=true for a brand-new installation");
+    const client = await databasePool.connect();
+    try {
+      await client.query("BEGIN");
+      // Serialize schema creation across instances sharing this database.
+      await client.query("SELECT pg_advisory_xact_lock(748138500, 1)");
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS app_state (
+          id text PRIMARY KEY,
+          data jsonb NOT NULL,
+          updated_at timestamptz NOT NULL DEFAULT now()
+        )
+      `);
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS app_media (
+          id text PRIMARY KEY,
+          content_type text NOT NULL,
+          bytes bytea NOT NULL,
+          created_at timestamptz NOT NULL DEFAULT now()
+        )
+      `);
+      const idempotencySchema = await client.query("SELECT to_regclass('order_idempotency') AS table_name");
+      if (!idempotencySchema.rows[0]?.table_name) {
+        throw new Error("Order idempotency schema is missing; apply the reviewed SQL migration before starting this version");
       }
-      await databasePool.query(
-        "INSERT INTO app_state (id, data) VALUES ('primary', $1::jsonb) ON CONFLICT (id) DO NOTHING",
-        [JSON.stringify(seedStore)]
-      );
+      const existing = await client.query("SELECT 1 FROM app_state WHERE id = 'primary'");
+      if (!existing.rowCount) {
+        if (isProduction && process.env.ALLOW_EMPTY_DATABASE_INITIALIZATION !== "true") {
+          throw new Error("PostgreSQL is empty. Import a verified backup first or explicitly set ALLOW_EMPTY_DATABASE_INITIALIZATION=true for a brand-new installation");
+        }
+        await client.query(
+          "INSERT INTO app_state (id, data) VALUES ('primary', $1::jsonb) ON CONFLICT (id) DO NOTHING",
+          [JSON.stringify(seedStore)]
+        );
+      }
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => {});
+      throw error;
+    } finally {
+      client.release();
     }
     return;
   }

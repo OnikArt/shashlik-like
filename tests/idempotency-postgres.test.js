@@ -30,6 +30,11 @@ test("PostgreSQL idempotency survives retries, concurrency and interruption", { 
   assert.equal(identity.rows[0].socket_only, true);
   assert.equal(identity.rows[0].directory, expectedDataDir);
 
+  if (process.env.SHASHLIK_TEST_EXPECT_EMPTY === "true") {
+    const schema = await pool.query("SELECT to_regclass('app_state') AS state, to_regclass('app_media') AS media");
+    assert.deepEqual(schema.rows[0], { state: null, media: null });
+  }
+
   let notificationCount = 0;
   const notificationBodies = [];
   let holdNotification = false;
@@ -85,6 +90,11 @@ test("PostgreSQL idempotency survives retries, concurrency and interruption", { 
   };
   try {
     await Promise.all(urls.map(waitFor));
+    if (process.env.SHASHLIK_TEST_EXPECT_EMPTY === "true") {
+      const state = await pool.query("SELECT count(*)::int AS count FROM app_state WHERE id = 'primary'");
+      assert.equal(state.rows[0].count, 1);
+      t.diagnostic("Two processes initialized an empty application store exactly once");
+    }
     const bootstrap = await (await fetch(`${urls[0]}/api/bootstrap`)).json();
     const point = bootstrap.pickupPoints.find((entry) => entry.isActive);
     assert.ok(point);
