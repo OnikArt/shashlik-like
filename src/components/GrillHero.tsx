@@ -14,10 +14,10 @@ export function GrillHero({ winter, deliveryPrice, freeFrom, promo, productLink 
   return <section className={tokens.scope + " " + s.hero} data-grill-hero="" aria-labelledby="grill-title">
     <div className={s.spread}>
       <div className={s.copy}>
-        <p className={s.kicker}>{winter && <Snowflake size={16}/>} {winter ? "Принимаем заказы на Новый год" : "Мангал · Воронеж"}</p>
+        <p className={s.kicker}>{winter && <Snowflake size={16}/>} {winter ? "Зимнее меню · Воронеж" : "Мангал · Воронеж"}</p>
         <h1 id="grill-title">{winter ? <>Новый год <br/>со вкусом <em>шашлыка.</em></> : <>Настоящий <br/>вкус. <em>На углях.</em></>}</h1>
         <p className={s.lead}>Шашлык, шаурма и люля-кебаб. Готовим на углях в Воронеже.</p>
-        <div className={s.ctas}><Link className={controls.button + " " + controls.primary} to="/menu">{winter ? "Заказать к празднику" : "Выбрать блюда"}<ArrowRight size={18}/></Link><Link to="/delivery#kiosks">Наши адреса <ArrowUpRight size={16}/></Link></div>
+        <div className={s.ctas}><Link className={controls.button + " " + controls.primary} to="/menu">Выбрать блюда<ArrowRight size={18}/></Link><Link to="/delivery#kiosks">Наши адреса <ArrowUpRight size={16}/></Link></div>
       </div>
       <figure className={s.figure}>
         <div className={s.food}>
@@ -29,7 +29,7 @@ export function GrillHero({ winter, deliveryPrice, freeFrom, promo, productLink 
       </figure>
     </div>
     <div className={s.offer}><div>{promo && <Link to="/promotions"><strong>−{promo.amount}%</strong> по промокоду <b>{promo.code}</b></Link>}
-      <Link to="/delivery">Доставка от {money(freeFrom)} бесплатно <span>·</span> ниже порога {money(deliveryPrice)}</Link>
+      <Link to="/delivery">Бесплатная доставка от {money(freeFrom)} <span>·</span> до этой суммы {money(deliveryPrice)}</Link>
     </div></div>
   </section>;
 }

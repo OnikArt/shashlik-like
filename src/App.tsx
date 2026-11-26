@@ -1,7 +1,13 @@
+import { ProductCard as CatalogCard, ProductConfiguration } from "./catalog/ProductOrder";
+import { productDisplayImage, supportsOnionChoice } from "./catalog/productOptions";
+import { ProductPhoto } from "./catalog/ProductPhoto";
+import { CatalogStatus } from "./catalog/CatalogStatus";
+import { Button as CatalogButton, CategoryTab, Switch } from "./design-system/Controls";
+import { useSnowPreference, WinterSnow } from "./design-system/WinterSnow";
+import catalog from "./catalog/catalog.module.css";
 import editionTokens from "./design-system/tokens.module.css";
 import { GrillHeader } from "./components/GrillHeader";
 import { GrillHero } from "./components/GrillHero";
-import { WinterSnow } from "./design-system/WinterSnow";
 import { formatRussianPhone } from "./components/formatRussianPhone";
 import {
   CSSProperties,
@@ -39,8 +45,6 @@ import {
   ChevronRight,
   CircleAlert,
   Clock3,
-  CookingPot,
-  CupSoda,
   Flame,
   Gift,
   Grid2X2,
@@ -56,7 +60,6 @@ import {
   Plus,
   RefreshCw,
   Search,
-  Sandwich,
   Snowflake,
   Send,
   ShieldCheck,
@@ -72,7 +75,6 @@ import {
   Users,
   UtensilsCrossed,
   WalletCards,
-  Wheat,
   X,
 } from "lucide-react";
 import { QuantityStepper as Quantity, PriceDisplay } from "./design-system/Commerce";
@@ -110,8 +112,8 @@ type Addon = {
 };
 type ModifierOption = { id: string; name: string; price: number; isActive: boolean; defaultSelected?: boolean; sortOrder?: number };
 type ModifierGroup = { id: string; name: string; selection: "single" | "multiple"; required: boolean; minSelections: number; maxSelections: number; options: ModifierOption[]; isActive: boolean; sortOrder?: number };
-type ModifierSelection = { groupId: string; optionIds: string[] };
-type Product = {
+export type ModifierSelection = { groupId: string; optionIds: string[] };
+export type Product = {
   id: string;
   slug: string;
   name: string;
@@ -170,7 +172,7 @@ type Settings = {
   minOrderAmount: number;
   maxOrderAmount: number;
 };
-type Bootstrap = {
+export type Bootstrap = {
   categories: Category[];
   promotions?: Array<{ code: string; type: "percent" | "fixed"; amount: number }>;
   products: Product[];
@@ -372,19 +374,6 @@ function categoryPriceLabel(products: Product[]) {
   ].filter(Boolean).join(" · ");
 }
 
-const defaultModifierSelections = (product: Product, data: Bootstrap): ModifierSelection[] =>
-  (product.modifierGroupIds || []).flatMap((groupId) => {
-    const group = data.modifierGroups.find((item) => item.id === groupId && item.isActive);
-    if (!group) return [];
-    const defaults = group.options.filter((option) => option.isActive && option.defaultSelected).map((option) => option.id);
-    const firstAvailable = group.options.find((option) => option.isActive)?.id;
-    const optionIds = defaults.length ? defaults : group.required && firstAvailable ? [firstAvailable] : [];
-    return [{ groupId, optionIds }];
-  });
-const modifierSelectionTotal = (selections: ModifierSelection[], data: Bootstrap) => selections.reduce((sum, selection) => {
-  const group = data.modifierGroups.find((item) => item.id === selection.groupId);
-  return sum + selection.optionIds.reduce((optionSum, id) => optionSum + (group?.options.find((option) => option.id === id)?.price || 0), 0);
-}, 0);
 const roleLabel = (role: UserRole) =>
   ({
     EMPLOYEE: "Сотрудник",
@@ -993,6 +982,8 @@ function App() {
     window.setTimeout(() => setToast(""), 2400);
   };
 
+  if ((error || !data) && (location.pathname === "/menu" || location.pathname.startsWith("/product/")))
+    return <CatalogStatus error={error} retry={() => void reload()} />;
   if (error)
     return (
       <SystemState
@@ -2691,7 +2682,7 @@ function CategoryBand({ categories }: { categories: Category[] }) {
   );
 }
 
-type MenuProps = {
+export type MenuProps = {
   data: Bootstrap;
   onAdd: (
     product: Product,
@@ -2740,14 +2731,7 @@ function Menu({
     if (sort === "name") return a.name.localeCompare(b.name, "ru");
     return a.sortOrder - b.sortOrder;
   });
-  const categories = [
-    ...data.categories.filter((category) =>
-      category.id === "combo" || activeProducts.some((product) => product.categoryId === category.id),
-    ),
-    ...(data.categories.some((category) => category.id === "combo")
-      ? []
-      : [{ id: "combo", name: "Сеты", minPrice: "Скоро появятся", sortOrder: 999, isActive: true }]),
-  ];
+  const categories = data.categories.filter(category => category.isActive !== false);
   const visibleCategories =
     active === "all"
       ? categories
@@ -2757,554 +2741,67 @@ function Menu({
     if (active !== "all") trackEvent("category_view", { categoryId: active });
   }, [active]);
 
-  const chooseCategory = (categoryId: string) => {
-    setParams(categoryId === "all" ? {} : { category: categoryId }, { preventScrollReset: true });
-    window.requestAnimationFrame(() => {
-      document.querySelector(".menu-catalog")?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start",
-      });
-    });
-  };
-  const categoryImage = (categoryId: string) =>
-    activeProducts.find((product) => product.categoryId === categoryId)
-      ?.imageUrl || "/assets/placeholder.svg";
-  const categoryIcons: Record<string, ReactNode> = {
-    shashlik: <Beef aria-hidden="true" />,
-    shawarma: <Sandwich aria-hidden="true" />,
-    doner: <Sandwich aria-hidden="true" />,
-    lyulya: <UtensilsCrossed aria-hidden="true" />,
-    fajitas: <Flame aria-hidden="true" />,
-    sauces: <CookingPot aria-hidden="true" />,
-    bread: <Wheat aria-hidden="true" />,
-    drinks: <CupSoda aria-hidden="true" />,
-    combo: <Gift aria-hidden="true" />,
-  };
-
-  return (
-    <div className={`menu-shell${active !== "all" ? " category-filtered" : ""}`}>
-      <HomeHeader
-        settings={data.settings}
-        cartCount={cartCount}
-        cartTotal={cartTotal}
-        onCartOpen={onCartOpen}
-        activePath="/menu"
-        activeOrder={activeOrder}
-      />
-
-      <section className="menu-hero" aria-labelledby="menu-title">
-        <div className="menu-hero-media" aria-hidden="true">
-          <img
-            src="/assets/chicken-skewer-reference-v1.jpg"
-            alt=""
-            width="1792"
-            height="1024"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <WinterSnow winter={winter} quiet />
-        </div>
-        <div className="menu-hero-inner home-container">
-          <div className="menu-hero-copy">
-            <span className="menu-hero-kicker">Настоящий вкус на углях</span>
-            <h1 id="menu-title">
-              Меню
-            </h1>
-            <p>
-              Шашлыки, шаурма, донеры и многое другое — готовим на углях и доставляем по Воронежу.
-            </p>
-            <div className="menu-hero-benefits" aria-label="Преимущества">
-              <span>
-                <Flame />
-                <small>На углях</small>
-              </span>
-              <span>
-                <Bike />
-                <small>Быстрая доставка</small>
-              </span>
-              <span>
-                <Leaf />
-                <small>Свежие продукты</small>
-              </span>
-            </div>
-            <label className="menu-search menu-search-mobile">
-              <Search />
-              <span className="sr-only">Поиск блюда</span>
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Поиск блюда..."
-              />
-              <SlidersHorizontal />
-            </label>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="menu-mobile-categories home-container"
-        aria-labelledby="mobile-categories-title"
-      >
-        <h2 id="mobile-categories-title" className="sr-only">Категории меню</h2>
-        <div className="menu-mobile-category-list">
-          <button type="button" className={active === "all" ? "active" : ""} onClick={() => chooseCategory("all")} aria-pressed={active === "all"}>
-            <Grid2X2 aria-hidden="true" /><strong>Всё меню</strong>
-          </button>
-          {categories.map((category) => {
-            const count = activeProducts.filter(
-              (product) => product.categoryId === category.id,
-            ).length;
-            return (
-              <button
-                type="button"
-                className={active === category.id ? "active" : ""}
-                key={category.id}
-                onClick={() => chooseCategory(category.id)}
-                aria-pressed={active === category.id}
-              >
-                {categoryIcons[category.id] || <ChefHat aria-hidden="true" />}
-                <strong>{category.name}</strong>
-                <span className="sr-only">{category.id === "combo" && count === 0 ? "Скоро" : `${count} товаров`}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="menu-catalog home-container">
-        <aside className="menu-sidebar" aria-label="Категории меню">
-          <div className="menu-sidebar-head">
-            <h2>Категории</h2>
-            <button
-              type="button"
-              className={active === "all" ? "active" : ""}
-              onClick={() => chooseCategory("all")}
-            >
-              Все
-            </button>
-          </div>
-          {categories.map((category, index) => {
-            const count = activeProducts.filter(
-              (product) => product.categoryId === category.id,
-            ).length;
-            return (
-              <button
-                type="button"
-                className={
-                  active === category.id || (active === "all" && index === 0)
-                    ? "active"
-                    : ""
-                }
-                key={category.id}
-                onClick={() => chooseCategory(category.id)}
-              >
-                <img
-                  src={categoryImage(category.id)}
-                  alt=""
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                />
-                <strong>{category.name}</strong>
-                <span>{category.id === "combo" && count === 0 ? "Скоро" : count}</span>
-              </button>
-            );
-          })}
-          <Link className="menu-sidebar-promo" to="/cart">
-            <img
-              src="/assets/home-hero-cinematic.webp"
-              alt=""
-              width="640"
-              height="480"
-              loading="lazy"
-            />
-            <span>
-              <strong>Соберите любимый заказ</strong>
-              <small>Всё актуальное меню</small>
-            </span>
-            <ArrowRight />
-          </Link>
-        </aside>
-
-        <div className="menu-products-area">
-          <div className="menu-toolbar">
-            <label className="menu-search">
-              <Search />
-              <span className="sr-only">Поиск блюда</span>
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Поиск блюда..."
-              />
-            </label>
-            <label className="menu-sort">
-              <SlidersHorizontal />
-              <span className="sr-only">Сортировка</span>
-              <select
-                value={sort}
-                onChange={(event) => setSort(event.target.value as MenuSort)}
-              >
-                <option value="default">По умолчанию</option>
-                <option value="price-asc">Сначала дешевле</option>
-                <option value="price-desc">Сначала дороже</option>
-                <option value="name">По названию</option>
-              </select>
-              <ChevronDown />
-            </label>
-            <div className="menu-view-switch" aria-label="Вид каталога">
-              <button
-                type="button"
-                className={view === "grid" ? "active" : ""}
-                aria-pressed={view === "grid"}
-                aria-label="Показывать сеткой"
-                onClick={() => setView("grid")}
-              >
-                <Grid2X2 />
-              </button>
-              <button
-                type="button"
-                className={view === "list" ? "active" : ""}
-                aria-pressed={view === "list"}
-                aria-label="Показывать списком"
-                onClick={() => setView("list")}
-              >
-                <List />
-              </button>
-            </div>
-          </div>
-
-          {visibleCategories.map((category) => {
-            const categoryProducts = sortedProducts.filter(
-              (product) => product.categoryId === category.id,
-            );
-            if (!categoryProducts.length && (category.id !== "combo" || normalizedQuery)) return null;
-            return (
-              <section
-                className={`menu-products-section category-${category.id}`}
-                data-menu-section={category.id}
-                key={category.id}
-              >
-                <div className="menu-product-section-head">
-                  <div>
-                    <span>
-                      {category.id === "shashlik" ? "Наши хиты" : "В меню"}
-                    </span>
-                    <h2>{category.name}</h2>
-                  </div>
-                  <button type="button" className="menu-section-view-all" onClick={() => chooseCategory(category.id)}>Смотреть все <ArrowRight size={20} /></button>
-                </div>
-                {category.id === "combo" && !categoryProducts.length ? (
-                  <div className="combo-coming-soon" role="status">
-                    <div className="combo-coming-soon-copy"><span>Новая категория</span><h3>Сеты <em>скоро</em></h3><p>Готовим наборы для компании. Пока соберите свой заказ из любимых блюд.</p><button type="button" onClick={() => chooseCategory("all")}>Выбрать блюда <ArrowRight size={20} /></button></div>
-                    <div className="combo-coming-soon-art" aria-hidden="true"><Gift /><span>Шашлык<br />Лайк</span></div>
-                  </div>
-                ) : <div className={`menu-product-grid ${view}`}>
-                  {categoryProducts.map((product) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product}
-                      data={data}
-                      onAdd={onAdd}
-                      favorite={favorites.includes(product.id)}
-                      onFavorite={toggleFavorite}
-                    />
-                  ))}
-                </div>}
-              </section>
-            );
-          })}
-          {active !== "combo" && !visibleCategories.some((category) =>
-            sortedProducts.some(
-              (product) => product.categoryId === category.id,
-            ),
-          ) && <EmptyProducts />}
-        </div>
-      </div>
-
-      <section className="menu-footer-cta home-container">
-        <div>
-          <span>Готовим на углях</span>
-          <h2>Закажите сейчас и наслаждайтесь настоящим вкусом</h2>
-          <Link className="home-button home-button-primary" to="/cart">
-            Перейти в корзину <ArrowRight />
-          </Link>
-        </div>
-      </section>
-      <HomeFooter settings={data.settings} />
-    </div>
-  );
-}
-
-function productDisplayImage(product: Product) {
-  if (product.id === "garlic-sauce" && product.imageUrl === "/assets/sauce.svg") return "/assets/garlic-sauce-modern.svg";
-  if (product.id === "tomato-sauce" && product.imageUrl === "/assets/sauce.svg") return "/assets/tomato-sauce-modern.svg";
-  if (product.id === "flatbread" && product.imageUrl === "/assets/bread.svg") return "/assets/flatbread-modern.svg";
-  return product.id === "chicken-fillet" && product.imageUrl === "/assets/shashlik-hero-optimized.jpg"
-    ? "/assets/chicken-skewer-reference-v1.jpg"
-    : product.imageUrl || "/assets/placeholder.svg";
-}
-
-function supportsOnionChoice(product: Product) {
-  return Boolean(product.freeOnionEnabled || ["shashlik", "shawarma", "doner", "fajitas"].includes(product.categoryId));
-}
-
-function ProductCard({
-  product,
-  data,
-  onAdd,
-  favorite,
-  onFavorite,
-}: {
-  product: Product;
-  data: Bootstrap;
-  onAdd: (
-    product: Product,
-    quantity: number,
-    option?: string,
-    addons?: string[],
-    modifiers?: ModifierSelection[],
-    onionChoice?: "with" | "without" | "",
-  ) => void;
-  favorite: boolean;
-  onFavorite: (productId: string) => void;
-}) {
-  const [quantity, setQuantity] = useState(product.step || 1);
-  const [option, setOption] = useState(product.options?.[0] || "");
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-  const [selectedModifiers, setSelectedModifiers] = useState<ModifierSelection[]>(() => defaultModifierSelections(product, data));
-  const [onionChoice, setOnionChoice] = useState<"with" | "without">("without");
-  const [configuring, setConfiguring] = useState(false);
-  const configureButtonRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const addons = data.addons.filter(
-    (addon) =>
-      addon.isActive &&
-      (product.addonIds?.includes(addon.id) ||
-        (!product.addonIds?.length &&
-          product.addonGroup &&
-          addon.group === product.addonGroup)),
-  );
-  const modifierGroups = data.modifierGroups.filter((group) => group.isActive && product.modifierGroupIds?.includes(group.id));
-  const hasModifiers = Boolean(product.options?.length || addons.length || modifierGroups.length || supportsOnionChoice(product));
-  const addonTotal = selectedAddons.reduce(
-    (sum, id) =>
-      sum + (data.addons.find((addon) => addon.id === id)?.price || 0),
-    0,
-  );
-  const linePrice = lineItemTotal(product, quantity, addonTotal + modifierSelectionTotal(selectedModifiers, data));
-
+  const strip = useRef<HTMLDivElement>(null);
+  const [snow, setSnow] = useSnowPreference();
   useEffect(() => {
-    if (!configuring) return;
-    const closeOnEscape = (event: KeyboardEvent) =>
-      event.key === "Escape" && setConfiguring(false);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", closeOnEscape);
-    window.setTimeout(() => closeButtonRef.current?.focus(), 0);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", closeOnEscape);
-      configureButtonRef.current?.focus();
+    const row = strip.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !tab) return;
+    const reveal = () => {
+      const bounds = row.getBoundingClientRect();
+      const item = tab.getBoundingClientRect();
+      if (item.left < bounds.left || item.right > bounds.right)
+        row.scrollLeft += item.left - bounds.left - (row.clientWidth - tab.offsetWidth) / 2;
     };
-  }, [configuring]);
-
-  function addConfigured() {
-    onAdd(product, quantity, option, selectedAddons, selectedModifiers, supportsOnionChoice(product) ? onionChoice : "");
-    setConfiguring(false);
-  }
-
-  const handleAdd = () => {
-    if (!product.isAvailable) return;
-    if (hasModifiers || isWeightedProduct(product)) {
-      trackEvent("product_view", { productId: product.id });
-      setConfiguring(true);
-      return;
-    }
-    onAdd(product, product.step || 1);
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [active]);
+  const chooseCategory = (id: string) => {
+    setParams(id === "all" ? {} : {category: id}, {preventScrollReset:true});
+    if (strip.current && strip.current.getBoundingClientRect().top < 100)
+      window.requestAnimationFrame(() => document.getElementById("catalog-results")?.scrollIntoView({block:"start"}));
   };
+  const results = visibleCategories.map(category => ({category, items: sortedProducts.filter(p => p.categoryId === category.id)}))
+    .filter(group => group.items.length);
+  return <div>
+    <HomeHeader settings={data.settings} cartCount={cartCount} cartTotal={cartTotal} onCartOpen={onCartOpen} activeOrder={activeOrder}/>
+    <main className={editionTokens.scope + " " + catalog.shop} data-catalog="">
+      <div className={catalog.wrap}>
+        <div className={catalog.intro}><div><div className={catalog.menuTitle}><h1>Меню</h1>
+          {winter && <><span className={catalog.flurry} aria-hidden="true"><WinterSnow winter quiet/></span><Switch label="Снег" checked={snow} onChange={e => setSnow(e.target.checked)}/></>}</div>
+          <p>Выберите блюда для доставки или самовывоза.</p></div>
+          <div className={catalog.tools}>
+            <label className={catalog.search}><Search size={19}/><input aria-label="Поиск блюда" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Найти блюдо"/></label>
+            <label className={catalog.sort}><SlidersHorizontal aria-hidden="true" size={19}/>
+              <select aria-label="Сортировка" value={sort} onChange={e => setSort(e.target.value as MenuSort)}>
+                <option value="default">По умолчанию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name">По названию</option>
+              </select></label>
+            <div className={catalog.view} role="group" aria-label="Вид каталога">{(["grid","list"] as const).map(mode =>
+              <button type="button" key={mode} aria-pressed={mode === view} aria-label={mode === "grid" ? "Показывать сеткой" : "Показывать списком"} onClick={() => setView(mode)}>{mode === "grid" ? <Grid2X2 size={18}/> : <List size={19}/>}</button>
+            )}</div></div>
+        </div>
+        <nav className={catalog.rail} aria-label="Категории меню"><div className={catalog.tabs} ref={strip}>
+          <CategoryTab selected={active === "all"} onClick={() => chooseCategory("all")}>Всё меню</CategoryTab>
+          {categories.map(c => <CategoryTab key={c.id} selected={active === c.id} onClick={() => chooseCategory(c.id)}>{c.name}</CategoryTab>)}
+        </div></nav>
+        <div id="catalog-results" className={catalog.results}>
+        {results.map(({category,items}, groupIndex) => <section className={catalog.section} key={category.id} data-menu-section={category.id}>
+          <h2>{category.name} <small aria-label={`Позиций: ${items.length}`}>{items.length}</small></h2>
+          <div className={catalog.grid} data-view={view}>{items.map((product,index) => <ProductCard key={product.id}
+            product={product} data={data} priority={groupIndex === 0 && index < 2} favorite={favorites.includes(product.id)} onFavorite={toggleFavorite} onAdd={onAdd}/>)}</div>
+        </section>)}
+        {!results.length && <section className={catalog.empty} role="status"><h2>{normalizedQuery ? "Блюд не найдено" : "В этой категории пока пусто"}</h2>
+          {normalizedQuery && <p>Попробуйте другое название или откройте всё меню.</p>}
+          <CatalogButton variant="secondary" onClick={() => {setQuery("");chooseCategory("all")}}>Показать всё меню</CatalogButton></section>}</div>
+      </div>
+    </main><HomeFooter settings={data.settings}/>
+  </div>;
+}
 
-  return (
-    <article
-      className={`menu-product-card${product.isAvailable ? "" : " is-unavailable"}${configuring ? " is-configuring" : ""}`}
-      aria-disabled={!product.isAvailable || undefined}
-    >
-      <div className="product-media">
-        <Link
-          className="product-media-link"
-          to={`/product/${product.slug}`}
-          aria-label={`Открыть ${product.name}`}
-        >
-          <img
-            src={productDisplayImage(product)}
-            alt={product.name}
-            loading="lazy"
-            decoding="async"
-            width="800"
-            height="600"
-          />
-        </Link>
-        {product.badge && <span>{product.badge}</span>}
-        <button
-          type="button"
-          className={`menu-favorite${favorite ? " active" : ""}`}
-          aria-pressed={favorite}
-          onClick={() => onFavorite(product.id)}
-          aria-label={`${favorite ? "Убрать" : "Добавить"} ${product.name} ${favorite ? "из" : "в"} избранное`}
-        >
-          <Heart fill={favorite ? "currentColor" : "none"} />
-        </button>
-      </div>
-      <div className="product-body">
-        <div>
-          <h3 className="product-title" title={product.name}>
-            <Link to={`/product/${product.slug}`}>{product.name}</Link>
-          </h3>
-          <p className="product-description" title={product.description}>
-            {product.description}
-          </p>
-          <Link
-            className="product-details-link"
-            to={`/product/${product.slug}`}
-          >
-             Подробнее {/* <ArrowRight /> */}
-          </Link>
-        </div>
-        <div className="menu-product-buy">
-          <PriceDisplay className="price" product={product} />
-          {!isWeightedProduct(product) && <small>{product.unit}</small>}
-          <button
-            ref={configureButtonRef}
-            type="button"
-            disabled={!product.isAvailable}
-            onClick={handleAdd}
-            aria-label={
-              product.isAvailable
-                ? `Добавить ${product.name} в корзину`
-                : `${product.name} недоступен`
-            }
-          >
-            <Plus />
-          </button>
-        </div>
-      </div>
-      {configuring && createPortal(
-        <div
-          className="configurator-shell"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={`config-title-${product.id}`}
-        >
-          <button
-            className="configurator-backdrop"
-            type="button"
-            onClick={() => setConfiguring(false)}
-            aria-label="Закрыть настройку"
-          />
-          <section className="product-configurator">
-            <header>
-              <div>
-                <p>Настройте товар</p>
-                <h2 id={`config-title-${product.id}`}>{product.name}</h2>
-              </div>
-              <button
-                ref={closeButtonRef}
-                className="configurator-close"
-                type="button"
-                onClick={() => setConfiguring(false)}
-                aria-label="Закрыть"
-              >
-                <X />
-              </button>
-            </header>
-            <div className="configurator-content">
-              {isWeightedProduct(product) && (
-                <fieldset className="configurator-addons">
-                  <legend>Вес · {unitPriceLabel(product)}</legend>
-                  <Quantity value={quantity} step={product.step}
-                    displayValue={formatQuantity(product, quantity)} onChange={setQuantity} />
-                </fieldset>
-              )}
-              {product.options?.length ? (
-                <label className="configurator-field">
-                  <span>Лаваш</span>
-                  <select
-                    value={option}
-                    onChange={(event) => setOption(event.target.value)}
-                  >
-                    {product.options.map((item) => (
-                      <option key={item}>{item}</option>
-                    ))}
-                  </select>
-                </label>
-              ) : null}
-              {addons.length ? (
-                <fieldset className="configurator-addons">
-                  <legend>Добавки</legend>
-                  {addons.map((addon) => (
-                    <label key={addon.id}>
-                      <input
-                        type="checkbox"
-                        checked={selectedAddons.includes(addon.id)}
-                        onChange={(event) =>
-                          setSelectedAddons((current) =>
-                            event.target.checked
-                              ? [...current, addon.id]
-                              : current.filter((id) => id !== addon.id),
-                          )
-                        }
-                      />
-                      <span>{addon.name}</span>
-                      <strong>+{money(addon.price)}</strong>
-                    </label>
-                  ))}
-                </fieldset>
-              ) : null}
-              {supportsOnionChoice(product) ? (
-                <fieldset className="configurator-addons modifier-group">
-                  <legend>Лук бесплатно</legend>
-                  <label>
-                    <input type="checkbox" checked={onionChoice === "with"} onChange={(event) => setOnionChoice(event.target.checked ? "with" : "without")} />
-                    <span>С луком</span><strong>0 ₽</strong>
-                  </label>
-                </fieldset>
-              ) : null}
-              {modifierGroups.map((group) => {
-                const selected = selectedModifiers.find((item) => item.groupId === group.id)?.optionIds || [];
-                return (
-                  <fieldset className="configurator-addons modifier-group" key={group.id}>
-                    <legend>{group.name}{group.required ? " · обязательно" : ""}</legend>
-                    {group.options.filter((item) => item.isActive).map((modifier) => (
-                      <label key={modifier.id}>
-                        <input type={group.selection === "single" ? "radio" : "checkbox"} name={`modifier-${product.id}-${group.id}`} checked={selected.includes(modifier.id)} onChange={(event) => setSelectedModifiers((current) => current.map((selection) => selection.groupId !== group.id ? selection : { ...selection, optionIds: group.selection === "single" ? [modifier.id] : event.target.checked ? [...selection.optionIds, modifier.id].slice(0, group.maxSelections) : selection.optionIds.filter((id) => id !== modifier.id) }))} />
-                        <span>{modifier.name}</span><strong>{modifier.price ? `+${money(modifier.price)}` : "0 ₽"}</strong>
-                      </label>
-                    ))}
-                  </fieldset>
-                );
-              })}
-            </div>
-            <footer>
-              <div className="configurator-total">
-                <span>Итого</span>
-                <strong>{money(linePrice)}</strong>
-              </div>
-              <button
-                className="button primary"
-                type="button"
-                disabled={!product.isAvailable}
-                onClick={addConfigured}
-              >
-                {product.isAvailable
-                  ? `ДОБАВИТЬ В КОРЗИНУ · ${money(linePrice)}`
-                  : "НЕДОСТУПНО"}
-              </button>
-            </footer>
-          </section>
-        </div>,
-        document.body,
-      )}
-    </article>
-  );
+function ProductCard(props: Omit<Parameters<typeof CatalogCard>[0], "onConfigure">) {
+  return <CatalogCard {...props} onConfigure={id => trackEvent("product_view", { productId: id })} />;
 }
 
 function ProductPage({
@@ -3334,22 +2831,10 @@ function ProductPage({
     (item) => item.slug === slug && item.isActive,
   );
   const { favorites, toggleFavorite } = useFavorites();
-  const [quantity, setQuantity] = useState(product?.step || 1);
-  const [option, setOption] = useState(product?.options?.[0] || "");
-  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-  const [selectedModifiers, setSelectedModifiers] = useState<ModifierSelection[]>(() => product ? defaultModifierSelections(product, data) : []);
-  const [onionChoice, setOnionChoice] = useState<"with" | "without">("without");
   const [activeImage, setActiveImage] = useState(0);
-  const [detailTab, setDetailTab] = useState<"description" | "details">("description");
   const galleryTouch = useRef(0);
   useEffect(() => {
-    setQuantity(product?.step || 1);
-    setOption(product?.options?.[0] || "");
-    setSelectedAddons([]);
-    setSelectedModifiers(product ? defaultModifierSelections(product, data) : []);
-    setOnionChoice("without");
     setActiveImage(0);
-    setDetailTab("description");
     if (product)
       trackEvent("product_view", {
         productId: product.id,
@@ -3366,16 +2851,6 @@ function ProductPage({
   const images = Array.from(
     new Set([productDisplayImage(product), ...(product.images || []), product.imageUrl].filter(Boolean)),
   );
-  const addons = data.addons.filter(
-    (addon) => addon.isActive && product.addonIds?.includes(addon.id),
-  );
-  const modifierGroups = data.modifierGroups.filter((group) => group.isActive && product.modifierGroupIds?.includes(group.id));
-  const addonTotal = selectedAddons.reduce(
-    (sum, id) =>
-      sum + (data.addons.find((addon) => addon.id === id)?.price || 0),
-    0,
-  );
-  const total = lineItemTotal(product, quantity, addonTotal + modifierSelectionTotal(selectedModifiers, data));
   const related = data.products
     .filter(
       (item) =>
@@ -3388,27 +2863,16 @@ function ProductPage({
   const selectImage = (index: number) =>
     setActiveImage(Math.max(0, Math.min(index, images.length - 1)));
   return (
-    <div className="home-shell product-shell">
-      <HomeHeader
-        settings={data.settings}
-        cartCount={cartCount}
-        cartTotal={cartTotal}
-        onCartOpen={onCartOpen}
-        activePath="/menu"
-        activeOrder={activeOrder}
-      />
-      <main className="product-page">
-        <nav className="menu-breadcrumb" aria-label="Хлебные крошки">
-          <Link to="/">Главная</Link>
-          <ChevronRight />
-          <Link to="/menu">Меню</Link>
-          <ChevronRight />
-          <span>{product.name}</span>
-        </nav>
-        <section className="product-detail">
-          <div className="product-detail-gallery">
+    <div>
+      <HomeHeader settings={data.settings} cartCount={cartCount} cartTotal={cartTotal} onCartOpen={onCartOpen} activeOrder={activeOrder} />
+      <main className={editionTokens.scope + " " + catalog.shop}>
+        <div className={catalog.wrap}>
+        <nav className={catalog.crumb} aria-label="Хлебные крошки"><Link to="/menu"><ArrowLeft size={16}/> Всё меню</Link>
+          <Link to={`/menu?category=${encodeURIComponent(product.categoryId)}`}>{data.categories.find(c => c.id === product.categoryId)?.name}</Link></nav>
+        <section className={catalog.detail}>
+          <div className={catalog.gallery}>
             <div
-              className="product-detail-media"
+              className={catalog.galleryMedia}
               onTouchStart={(event) => {
                 galleryTouch.current = event.touches[0]?.clientX || 0;
               }}
@@ -3420,16 +2884,16 @@ function ProductPage({
                   selectImage(activeImage + (delta < 0 ? 1 : -1));
               }}
             >
-              <img
+              <ProductPhoto sizes="(max-width: 700px) 96vw, (max-width: 1440px) 50vw, 640px"
                 src={images[activeImage] || "/assets/placeholder.svg"}
                 alt={`${product.name}, фото ${activeImage + 1}`}
                 width="960"
                 height="720"
               />
-              {product.badge && <span>{product.badge}</span>}
+
               <button
                 type="button"
-                className={`product-detail-favorite${favorites.includes(product.id) ? " active" : ""}`}
+                className={catalog.favorite}
                 aria-pressed={favorites.includes(product.id)}
                 aria-label={
                   favorites.includes(product.id)
@@ -3448,7 +2912,7 @@ function ProductPage({
                 <>
                   <button
                     type="button"
-                    className="product-gallery-arrow previous"
+                    className={catalog.previous}
                     onClick={() => selectImage(activeImage - 1)}
                     disabled={activeImage === 0}
                     aria-label="Предыдущее фото"
@@ -3457,7 +2921,7 @@ function ProductPage({
                   </button>
                   <button
                     type="button"
-                    className="product-gallery-arrow next"
+                    className={catalog.next}
                     onClick={() => selectImage(activeImage + 1)}
                     disabled={activeImage === images.length - 1}
                     aria-label="Следующее фото"
@@ -3469,7 +2933,7 @@ function ProductPage({
             </div>
             {images.length > 1 && (
               <div
-                className="product-gallery-thumbs"
+                className={catalog.thumbs}
                 aria-label="Фотографии товара"
               >
                 {images.map((image, index) => (
@@ -3481,7 +2945,7 @@ function ProductPage({
                     aria-label={`Показать фото ${index + 1}`}
                     aria-current={index === activeImage ? "true" : undefined}
                   >
-                    <img
+                    <ProductPhoto sizes="72px"
                       src={image}
                       alt=""
                       width="160"
@@ -3493,147 +2957,21 @@ function ProductPage({
               </div>
             )}
           </div>
-          <div className="product-detail-copy">
-            <p className="eyebrow">/// {data.categories.find((category) => category.id === product.categoryId)?.name || "На углях"}</p>
+          <div className={catalog.detailCopy}>
             <h1>{product.name}</h1>
-            <p>{product.description}</p>
-            <div className="product-feature-strip" aria-label="Особенности блюда">
-              <span><Flame aria-hidden="true" /><b>На углях</b><small>Аромат дыма</small></span>
-              <span><Leaf aria-hidden="true" /><b>Свежие продукты</b><small>Готовим для вас</small></span>
-              <span><ShoppingBag aria-hidden="true" /><b>Удобный заказ</b><small>Доставка и самовывоз</small></span>
-            </div>
-            {product.categoryId === "combo" && <div className="product-set-components"><h2>В составе сета</h2><ul>{(product.components || []).map((component) => { const included = data.products.find((item) => item.id === component.productId); return included ? <li key={included.id}>{included.name} — {component.quantity} {included.unit}</li> : null; })}</ul></div>}
-            <div className="product-detail-meta">
-              <span>{isWeightedProduct(product) ? unitPriceLabel(product) : product.unit}</span>
-              <span
-                className={
-                  product.isAvailable ? "status-pill ok" : "status-pill stop"
-                }
-              >
-                {product.isAvailable ? "В наличии" : "Временно недоступен"}
-              </span>
-            </div>
-            {!!suggestedSides.length && <section className="product-suggested-sides" aria-labelledby="suggested-sides-title">
-              <div className="product-suggested-head"><h2 id="suggested-sides-title">Дополните заказ</h2><Link to="/menu?category=sauces">Выбрать ещё <ArrowRight size={18} /></Link></div>
-              <div className="product-suggested-grid">{suggestedSides.map((side) => <article key={side.id}>
-                <img src={side.imageUrl || "/assets/placeholder.svg"} alt="" loading="lazy" width="160" height="120" />
-                <h3>{side.name}</h3><strong>{money(side.price)}</strong>
-                <button type="button" onClick={() => onAdd(side, side.step || 1)} aria-label={`Добавить ${side.name} в корзину`}><Plus size={20} /></button>
-              </article>)}</div>
-            </section>}
-            {!!product.options?.length && (
-              <label>
-                Вариант
-                <select
-                  value={option}
-                  onChange={(event) => setOption(event.target.value)}
-                >
-                  {product.options.map((item) => (
-                    <option key={item}>{item}</option>
-                  ))}
-                </select>
-              </label>
-            )}
-            {!!addons.length && (
-              <fieldset className="product-detail-addons">
-                <legend>Добавьте к заказу</legend>
-                {addons.map((addon) => (
-                  <label className={selectedAddons.includes(addon.id) ? "selected" : ""} key={addon.id}>
-                    <input
-                      type="checkbox"
-                      checked={selectedAddons.includes(addon.id)}
-                      onChange={(event) =>
-                        setSelectedAddons((current) =>
-                          event.target.checked
-                            ? [...current, addon.id]
-                            : current.filter((id) => id !== addon.id),
-                        )
-                      }
-                    />
-                    <i aria-hidden="true"><Check /></i>
-                    <span>{addon.name}</span>
-                    <b>+{money(addon.price)}</b>
-                  </label>
-                ))}
-              </fieldset>
-            )}
-            {supportsOnionChoice(product) && (
-              <fieldset className="product-detail-addons product-detail-modifiers">
-                <legend>Лук бесплатно</legend>
-                <label className={onionChoice === "with" ? "selected" : ""}>
-                  <input type="checkbox" checked={onionChoice === "with"} onChange={(event) => setOnionChoice(event.target.checked ? "with" : "without")} />
-                  <i aria-hidden="true"><Check /></i><span>С луком</span><b>0 ₽</b>
-                </label>
-              </fieldset>
-            )}
-            {modifierGroups.map((group) => {
-              const selected = selectedModifiers.find((item) => item.groupId === group.id)?.optionIds || [];
-              return (
-                <fieldset className="product-detail-addons product-detail-modifiers" key={group.id}>
-                  <legend>{group.name}{group.required ? " · обязательно" : ""}</legend>
-                  {group.options.filter((item) => item.isActive).map((modifier) => (
-                    <label className={selected.includes(modifier.id) ? "selected" : ""} key={modifier.id}>
-                      <input type={group.selection === "single" ? "radio" : "checkbox"} name={`product-modifier-${product.id}-${group.id}`} checked={selected.includes(modifier.id)} onChange={(event) => setSelectedModifiers((current) => current.map((selection) => selection.groupId !== group.id ? selection : { ...selection, optionIds: group.selection === "single" ? [modifier.id] : event.target.checked ? [...selection.optionIds, modifier.id].slice(0, group.maxSelections) : selection.optionIds.filter((id) => id !== modifier.id) }))} />
-                      <i aria-hidden="true"><Check /></i><span>{modifier.name}</span><b>{modifier.price ? `+${money(modifier.price)}` : "0 ₽"}</b>
-                    </label>
-                  ))}
-                </fieldset>
-              );
-            })}
-            <div className="product-detail-buy">
-              <Quantity
-                value={quantity}
-                step={product.step || 1}
-                displayValue={formatQuantity(product, quantity)}
-                onChange={setQuantity}
-              />
-              <strong>{money(total)}</strong>
-            </div>
-            <button
-              className="button primary"
-              disabled={!product.isAvailable}
-              onClick={() => onAdd(product, quantity, option, selectedAddons, selectedModifiers, supportsOnionChoice(product) ? onionChoice : "")}
-            >
-              <ShoppingBag size={19} />{" "}
-              {product.isAvailable ? "Добавить в корзину" : "Недоступно"}
-            </button>
+            {product.description && <p>{product.description}</p>}
+            {product.components?.length ? <details open><summary>В составе сета</summary><ul>{product.components.map(component => {
+              const item = data.products.find(p => p.id === component.productId);
+              return item && <li key={item.id}>{item.name} · {formatQuantity(item, component.quantity)}</li>;
+            })}</ul></details> : null}
+            <ProductConfiguration key={product.id} product={product} data={data} onAdd={onAdd}/>
           </div>
         </section>
-        <section className="product-story" aria-label="О товаре">
-          <div className="product-story-tabs" role="tablist" aria-label="Информация о товаре">
-            <button type="button" role="tab" aria-selected={detailTab === "description"} onClick={() => setDetailTab("description")}>Описание</button>
-            <button type="button" role="tab" aria-selected={detailTab === "details"} onClick={() => setDetailTab("details")}>Детали заказа</button>
-          </div>
-          <div className="product-story-content" role="tabpanel">
-            <div><span className="product-story-kicker">Настоящий вкус</span><h2>{detailTab === "description" ? <>Сочность настоящего <em>шашлыка</em></> : <>Приготовим так, <em>как вам нравится</em></>}</h2><p>{detailTab === "description" ? product.description : `Порция: ${product.unit}. ${product.isAvailable ? "Блюдо доступно для заказа." : "Блюдо временно недоступно."} Выберите количество и доступные варианты выше.`}</p></div>
-            <aside className="product-gallery-notes" aria-label="Наши преимущества">
-              <div><Flame /><span><strong>Готовим на углях</strong><small>Настоящий аромат и вкус</small></span></div>
-              <div><Leaf /><span><strong>Свежие продукты</strong><small>От проверенных поставщиков</small></span></div>
-              <div><ChefHat /><span><strong>Готовим для вас</strong><small>После оформления заказа</small></span></div>
-            </aside>
-            <img className="product-story-image" src={images[activeImage] || "/assets/placeholder.svg"} alt={product.name} loading="lazy" width="640" height="420" />
-          </div>
-        </section>
-        {!!related.length && (
-          <section className="product-related">
-            <div className="section-head">
-              <h2>Вам также может понравиться</h2>
-              <p>Ещё несколько блюд из этой категории.</p>
-            </div>
-            <div className="product-related-grid">
-              {related.map((item) => (
-                <ProductCard
-                  key={item.id}
-                  product={item}
-                  data={data}
-                  onAdd={onAdd}
-                  favorite={favorites.includes(item.id)}
-                  onFavorite={toggleFavorite}
-                />
-              ))}
-            </div>
-          </section>
-        )}
+        {[{title:"Дополните заказ", items:suggestedSides}, {title:"Из этой категории", items:related}].map(({title, items}) => items.length > 0 && <section className={catalog.section} key={title}>
+          <h2>{title}</h2><div className={catalog.grid}>{items.map(item =>
+            <ProductCard key={item.id} product={item} data={data} onAdd={onAdd} favorite={favorites.includes(item.id)} onFavorite={toggleFavorite} />
+          )}</div></section>)}
+        </div>
       </main>
       <HomeFooter settings={data.settings} />
     </div>

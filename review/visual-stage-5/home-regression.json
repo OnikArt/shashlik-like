@@ -1,0 +1,361 @@
+{
+  "rows": [
+    {
+      "w": 320,
+      "document": 320,
+      "mode": "off",
+      "title": "Настоящий вкус.\nНа углях.",
+      "ctaBottom": 368.0625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 360,
+      "document": 360,
+      "mode": "off",
+      "title": "Настоящий вкус.\nНа углях.",
+      "ctaBottom": 325.171875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 375,
+      "document": 375,
+      "mode": "off",
+      "title": "Настоящий вкус.\nНа углях.",
+      "ctaBottom": 325.171875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 390,
+      "document": 390,
+      "mode": "off",
+      "title": "Настоящий вкус.\nНа углях.",
+      "ctaBottom": 325.171875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 430,
+      "document": 430,
+      "mode": "off",
+      "title": "Настоящий вкус.\nНа углях.",
+      "ctaBottom": 333.984375,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 768,
+      "document": 768,
+      "mode": "off",
+      "title": "Настоящий\nвкус.\nНа углях.",
+      "ctaBottom": 451.765625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1024,
+      "document": 1024,
+      "mode": "off",
+      "title": "Настоящий\nвкус.\nНа углях.",
+      "ctaBottom": 504.25,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1280,
+      "document": 1280,
+      "mode": "off",
+      "title": "Настоящий\nвкус.\nНа углях.",
+      "ctaBottom": 580.90625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1440,
+      "document": 1440,
+      "mode": "off",
+      "title": "Настоящий\nвкус.\nНа углях.",
+      "ctaBottom": 622.421875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1920,
+      "document": 1920,
+      "mode": "off",
+      "title": "Настоящий\nвкус.\nНа углях.",
+      "ctaBottom": 638.296875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 2560,
+      "document": 2560,
+      "mode": "off",
+      "title": "Настоящий\nвкус.\nНа углях.",
+      "ctaBottom": 638.296875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 0,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 740,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 320,
+      "document": 320,
+      "mode": "on",
+      "title": "Новый год со вкусом\nшашлыка.",
+      "ctaBottom": 368.0625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 14,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 360,
+      "document": 360,
+      "mode": "on",
+      "title": "Новый год со вкусом\nшашлыка.",
+      "ctaBottom": 368.0625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 14,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 375,
+      "document": 375,
+      "mode": "on",
+      "title": "Новый год со вкусом\nшашлыка.",
+      "ctaBottom": 368.0625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 14,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 390,
+      "document": 390,
+      "mode": "on",
+      "title": "Новый год со вкусом\nшашлыка.",
+      "ctaBottom": 368.0625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 14,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 430,
+      "document": 430,
+      "mode": "on",
+      "title": "Новый год со вкусом\nшашлыка.",
+      "ctaBottom": 381.28125,
+      "photo": "grill-pork-900.jpg",
+      "snow": 14,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 768,
+      "document": 768,
+      "mode": "on",
+      "title": "Новый год\nсо вкусом\nшашлыка.",
+      "ctaBottom": 451.765625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 26,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1024,
+      "document": 1024,
+      "mode": "on",
+      "title": "Новый год\nсо вкусом\nшашлыка.",
+      "ctaBottom": 504.75,
+      "photo": "grill-pork-900.jpg",
+      "snow": 26,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1280,
+      "document": 1280,
+      "mode": "on",
+      "title": "Новый год\nсо вкусом\nшашлыка.",
+      "ctaBottom": 581.40625,
+      "photo": "grill-pork-900.jpg",
+      "snow": 26,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1440,
+      "document": 1440,
+      "mode": "on",
+      "title": "Новый год\nсо вкусом\nшашлыка.",
+      "ctaBottom": 622.921875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 26,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 1920,
+      "document": 1920,
+      "mode": "on",
+      "title": "Новый год\nсо вкусом\nшашлыка.",
+      "ctaBottom": 638.796875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 26,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    },
+    {
+      "w": 2560,
+      "document": 2560,
+      "mode": "on",
+      "title": "Новый год\nсо вкусом\nшашлыка.",
+      "ctaBottom": 638.796875,
+      "photo": "grill-pork-900.jpg",
+      "snow": 26,
+      "buttons": [],
+      "metrics": {
+        "cls": 0,
+        "lcp": 520,
+        "element": "IMG"
+      }
+    }
+  ],
+  "checks": [
+    "dropdown Escape focus",
+    "category route",
+    "sheet Escape focus",
+    "cart drawer",
+    "snow preference persists",
+    "reduced motion"
+  ],
+  "on": {
+    "median": 16.699999999999818,
+    "p95": 16.700000000000273,
+    "frames": 90
+  },
+  "off": {
+    "median": 16.699999999999818,
+    "p95": 16.700000000000728,
+    "frames": 90
+  },
+  "nodes": [
+    0,
+    26,
+    0,
+    26,
+    0,
+    26
+  ],
+  "errors": []
+}

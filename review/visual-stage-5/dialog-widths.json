@@ -1,0 +1,207 @@
+{
+  "rows": [
+    {
+      "theme": "off",
+      "width": 320,
+      "documentWidth": 320,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 360,
+      "documentWidth": 360,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 375,
+      "documentWidth": 375,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 390,
+      "documentWidth": 390,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 430,
+      "documentWidth": 430,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 768,
+      "documentWidth": 768,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 1024,
+      "documentWidth": 1024,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 1280,
+      "documentWidth": 1280,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 1440,
+      "documentWidth": 1440,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 1920,
+      "documentWidth": 1920,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "off",
+      "width": 2560,
+      "documentWidth": 2560,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 320,
+      "documentWidth": 320,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 360,
+      "documentWidth": 360,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 375,
+      "documentWidth": 375,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 390,
+      "documentWidth": 390,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 430,
+      "documentWidth": 430,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 768,
+      "documentWidth": 768,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 1024,
+      "documentWidth": 1024,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 1280,
+      "documentWidth": 1280,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 1440,
+      "documentWidth": 1440,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 1920,
+      "documentWidth": 1920,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    },
+    {
+      "theme": "on",
+      "width": 2560,
+      "documentWidth": 2560,
+      "windowWidth": 0,
+      "buttonVisible": true,
+      "dockHidden": true
+    }
+  ],
+  "checks": [
+    "off 320",
+    "off 360",
+    "off 375",
+    "off 390",
+    "off 430",
+    "off 768",
+    "off 1024",
+    "off 1280",
+    "off 1440",
+    "off 1920",
+    "off 2560",
+    "on 320",
+    "on 360",
+    "on 375",
+    "on 390",
+    "on 430",
+    "on 768",
+    "on 1024",
+    "on 1280",
+    "on 1440",
+    "on 1920",
+    "on 2560",
+    "Сортировка по цене",
+    "Смена категории с клавиатуры"
+  ],
+  "errors": []
+}

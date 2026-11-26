@@ -1,0 +1,352 @@
+{
+  "fixed": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 65,
+      "top": 0,
+      "right": 390,
+      "bottom": 65,
+      "left": 0
+    },
+    "tabs": {
+      "x": 10,
+      "y": 64,
+      "width": 370,
+      "height": 68,
+      "top": 64,
+      "right": 380,
+      "bottom": 132,
+      "left": 10
+    },
+    "nav": {
+      "x": 0,
+      "y": 793,
+      "width": 390,
+      "height": 57,
+      "top": 793,
+      "right": 390,
+      "bottom": 850,
+      "left": 0
+    }
+  },
+  "checks": [
+    "Последняя выбранная категория видна",
+    "Панель категорий и шапка не перекрываются",
+    "Та же ставка и сумма на странице товара",
+    "Нижняя навигация скрыта при открытой корзине",
+    "Итоговая кнопка доступна в окне, ширина 320",
+    "Итоговая кнопка доступна в окне, ширина 360",
+    "Итоговая кнопка доступна в окне, ширина 375",
+    "Итоговая кнопка доступна в окне, ширина 390",
+    "Итоговая кнопка доступна в окне, ширина 430",
+    "Итоговая кнопка доступна в окне, ширина 768",
+    "Итоговая кнопка доступна в окне, ширина 1024",
+    "Итоговая кнопка доступна в окне, ширина 1280",
+    "Итоговая кнопка доступна в окне, ширина 1440",
+    "Итоговая кнопка доступна в окне, ширина 1920",
+    "Итоговая кнопка доступна в окне, ширина 2560",
+    "Tab удерживает фокус в диалоге"
+  ],
+  "rows": [
+    {
+      "w": 320,
+      "dialogWidth": 320,
+      "client": 320,
+      "button": {
+        "x": 145.609375,
+        "y": 792,
+        "width": 158.390625,
+        "height": 48,
+        "top": 792,
+        "right": 304,
+        "bottom": 840,
+        "left": 145.609375
+      },
+      "dialog": {
+        "x": 0,
+        "y": 51,
+        "width": 320,
+        "height": 799,
+        "top": 51,
+        "right": 320,
+        "bottom": 850,
+        "left": 0
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 360,
+      "dialogWidth": 360,
+      "client": 360,
+      "button": {
+        "x": 163.609375,
+        "y": 792,
+        "width": 180.390625,
+        "height": 48,
+        "top": 792,
+        "right": 344,
+        "bottom": 840,
+        "left": 163.609375
+      },
+      "dialog": {
+        "x": 0,
+        "y": 51,
+        "width": 360,
+        "height": 799,
+        "top": 51,
+        "right": 360,
+        "bottom": 850,
+        "left": 0
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 375,
+      "dialogWidth": 375,
+      "client": 375,
+      "button": {
+        "x": 170.359375,
+        "y": 792,
+        "width": 188.640625,
+        "height": 48,
+        "top": 792,
+        "right": 359,
+        "bottom": 840,
+        "left": 170.359375
+      },
+      "dialog": {
+        "x": 0,
+        "y": 51,
+        "width": 375,
+        "height": 799,
+        "top": 51,
+        "right": 375,
+        "bottom": 850,
+        "left": 0
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 390,
+      "dialogWidth": 390,
+      "client": 390,
+      "button": {
+        "x": 177.109375,
+        "y": 792,
+        "width": 196.890625,
+        "height": 48,
+        "top": 792,
+        "right": 374,
+        "bottom": 840,
+        "left": 177.109375
+      },
+      "dialog": {
+        "x": 0,
+        "y": 51,
+        "width": 390,
+        "height": 799,
+        "top": 51,
+        "right": 390,
+        "bottom": 850,
+        "left": 0
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 430,
+      "dialogWidth": 430,
+      "client": 430,
+      "button": {
+        "x": 214,
+        "y": 792,
+        "width": 200,
+        "height": 48,
+        "top": 792,
+        "right": 414,
+        "bottom": 840,
+        "left": 214
+      },
+      "dialog": {
+        "x": 0,
+        "y": 51,
+        "width": 430,
+        "height": 799,
+        "top": 51,
+        "right": 430,
+        "bottom": 850,
+        "left": 0
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 768,
+      "dialogWidth": 736,
+      "client": 736,
+      "button": {
+        "x": 533.109375,
+        "y": 719.96875,
+        "width": 195.859375,
+        "height": 48,
+        "top": 719.96875,
+        "right": 728.96875,
+        "bottom": 767.96875,
+        "left": 533.109375
+      },
+      "dialog": {
+        "x": 16,
+        "y": 51,
+        "width": 736,
+        "height": 748,
+        "top": 51,
+        "right": 752,
+        "bottom": 799,
+        "left": 16
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 1024,
+      "dialogWidth": 900,
+      "client": 900,
+      "button": {
+        "x": 731.28125,
+        "y": 711.640625,
+        "width": 200,
+        "height": 48,
+        "top": 711.640625,
+        "right": 931.28125,
+        "bottom": 759.640625,
+        "left": 731.28125
+      },
+      "dialog": {
+        "x": 62,
+        "y": 51,
+        "width": 900,
+        "height": 748,
+        "top": 51,
+        "right": 962,
+        "bottom": 799,
+        "left": 62
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 1280,
+      "dialogWidth": 900,
+      "client": 900,
+      "button": {
+        "x": 854,
+        "y": 705.15625,
+        "width": 200,
+        "height": 48,
+        "top": 705.15625,
+        "right": 1054,
+        "bottom": 753.15625,
+        "left": 854
+      },
+      "dialog": {
+        "x": 190,
+        "y": 51,
+        "width": 900,
+        "height": 748,
+        "top": 51,
+        "right": 1090,
+        "bottom": 799,
+        "left": 190
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 1440,
+      "dialogWidth": 900,
+      "client": 900,
+      "button": {
+        "x": 934,
+        "y": 704.59375,
+        "width": 200,
+        "height": 48,
+        "top": 704.59375,
+        "right": 1134,
+        "bottom": 752.59375,
+        "left": 934
+      },
+      "dialog": {
+        "x": 270,
+        "y": 51,
+        "width": 900,
+        "height": 748,
+        "top": 51,
+        "right": 1170,
+        "bottom": 799,
+        "left": 270
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 1920,
+      "dialogWidth": 900,
+      "client": 900,
+      "button": {
+        "x": 1174,
+        "y": 704.59375,
+        "width": 200,
+        "height": 48,
+        "top": 704.59375,
+        "right": 1374,
+        "bottom": 752.59375,
+        "left": 1174
+      },
+      "dialog": {
+        "x": 510,
+        "y": 51,
+        "width": 900,
+        "height": 748,
+        "top": 51,
+        "right": 1410,
+        "bottom": 799,
+        "left": 510
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    },
+    {
+      "w": 2560,
+      "dialogWidth": 900,
+      "client": 900,
+      "button": {
+        "x": 1494,
+        "y": 704.59375,
+        "width": 200,
+        "height": 48,
+        "top": 704.59375,
+        "right": 1694,
+        "bottom": 752.59375,
+        "left": 1494
+      },
+      "dialog": {
+        "x": 830,
+        "y": 51,
+        "width": 900,
+        "height": 748,
+        "top": 51,
+        "right": 1730,
+        "bottom": 799,
+        "left": 830
+      },
+      "accessible": true,
+      "lowerNav": "none"
+    }
+  ],
+  "errors": []
+}

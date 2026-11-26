@@ -1,0 +1,40 @@
+Сборка
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1989 modules transformed.
+rendering chunks...
+computing gzip size...
+
+dist/assets/index-Cz0SDX0v.css                                     582.29 kB │ gzip: 103.68 kB
+dist/assets/index-BzvHYvlK.js                                      455.05 kB │ gzip: 132.02 kB
+✓ built in 5.18s
+
+Стандартный прогон
+ℹ tests 34
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 6775.591999
+
+Изолированный PostgreSQL
+✔ PostgreSQL idempotency survives retries, concurrency and interruption (1494.997846ms)
+ℹ sequential replay and conflict passed
+ℹ legacy checkout and admin status update passed
+ℹ same-process and cross-process concurrency passed
+ℹ network timeout retry passed
+ℹ crash order committed and mock notification entered
+ℹ first process killed
+ℹ mock notification released
+ℹ replay after process kill returned
+ℹ process interruption retry passed
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3096.243778
