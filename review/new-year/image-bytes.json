@@ -1,0 +1,554 @@
+[
+  {
+    "source": "src\\catalog\\photos\\049ff5ba-1707-4904-8b3b-403b6b878ce5-480.jpg",
+    "format": "webp",
+    "originalBytes": 86488,
+    "optimizedBytes": 34360
+  },
+  {
+    "source": "src\\catalog\\photos\\049ff5ba-1707-4904-8b3b-403b6b878ce5-480.jpg",
+    "format": "avif",
+    "originalBytes": 86488,
+    "optimizedBytes": 17761
+  },
+  {
+    "source": "src\\catalog\\photos\\049ff5ba-1707-4904-8b3b-403b6b878ce5-960.jpg",
+    "format": "webp",
+    "originalBytes": 290418,
+    "optimizedBytes": 113464
+  },
+  {
+    "source": "src\\catalog\\photos\\049ff5ba-1707-4904-8b3b-403b6b878ce5-960.jpg",
+    "format": "avif",
+    "originalBytes": 290418,
+    "optimizedBytes": 60321
+  },
+  {
+    "source": "src\\catalog\\photos\\0b7ef347-3b53-46d5-84ab-ec4bb321b48c-480.jpg",
+    "format": "webp",
+    "originalBytes": 81497,
+    "optimizedBytes": 32624
+  },
+  {
+    "source": "src\\catalog\\photos\\0b7ef347-3b53-46d5-84ab-ec4bb321b48c-480.jpg",
+    "format": "avif",
+    "originalBytes": 81497,
+    "optimizedBytes": 16948
+  },
+  {
+    "source": "src\\catalog\\photos\\0b7ef347-3b53-46d5-84ab-ec4bb321b48c-960.jpg",
+    "format": "webp",
+    "originalBytes": 279793,
+    "optimizedBytes": 108060
+  },
+  {
+    "source": "src\\catalog\\photos\\0b7ef347-3b53-46d5-84ab-ec4bb321b48c-960.jpg",
+    "format": "avif",
+    "originalBytes": 279793,
+    "optimizedBytes": 57950
+  },
+  {
+    "source": "src\\catalog\\photos\\2640e06d-ba9c-4811-a7b1-95d89c438939-480.jpg",
+    "format": "webp",
+    "originalBytes": 80488,
+    "optimizedBytes": 31346
+  },
+  {
+    "source": "src\\catalog\\photos\\2640e06d-ba9c-4811-a7b1-95d89c438939-480.jpg",
+    "format": "avif",
+    "originalBytes": 80488,
+    "optimizedBytes": 16234
+  },
+  {
+    "source": "src\\catalog\\photos\\2640e06d-ba9c-4811-a7b1-95d89c438939-960.jpg",
+    "format": "webp",
+    "originalBytes": 258894,
+    "optimizedBytes": 93898
+  },
+  {
+    "source": "src\\catalog\\photos\\2640e06d-ba9c-4811-a7b1-95d89c438939-960.jpg",
+    "format": "avif",
+    "originalBytes": 258894,
+    "optimizedBytes": 51798
+  },
+  {
+    "source": "src\\catalog\\photos\\2eab5f04-ae09-4e78-ab28-d16533b77903-480.jpg",
+    "format": "webp",
+    "originalBytes": 63625,
+    "optimizedBytes": 23222
+  },
+  {
+    "source": "src\\catalog\\photos\\2eab5f04-ae09-4e78-ab28-d16533b77903-480.jpg",
+    "format": "avif",
+    "originalBytes": 63625,
+    "optimizedBytes": 13082
+  },
+  {
+    "source": "src\\catalog\\photos\\2eab5f04-ae09-4e78-ab28-d16533b77903-960.jpg",
+    "format": "webp",
+    "originalBytes": 206885,
+    "optimizedBytes": 70654
+  },
+  {
+    "source": "src\\catalog\\photos\\2eab5f04-ae09-4e78-ab28-d16533b77903-960.jpg",
+    "format": "avif",
+    "originalBytes": 206885,
+    "optimizedBytes": 41174
+  },
+  {
+    "source": "src\\catalog\\photos\\3cb6e876-72da-4baf-aff6-2517bef708d5-480.jpg",
+    "format": "webp",
+    "originalBytes": 84320,
+    "optimizedBytes": 33282
+  },
+  {
+    "source": "src\\catalog\\photos\\3cb6e876-72da-4baf-aff6-2517bef708d5-480.jpg",
+    "format": "avif",
+    "originalBytes": 84320,
+    "optimizedBytes": 17258
+  },
+  {
+    "source": "src\\catalog\\photos\\3cb6e876-72da-4baf-aff6-2517bef708d5-960.jpg",
+    "format": "webp",
+    "originalBytes": 262374,
+    "optimizedBytes": 95184
+  },
+  {
+    "source": "src\\catalog\\photos\\3cb6e876-72da-4baf-aff6-2517bef708d5-960.jpg",
+    "format": "avif",
+    "originalBytes": 262374,
+    "optimizedBytes": 53970
+  },
+  {
+    "source": "src\\catalog\\photos\\501c0348-661c-440f-ac33-a3ec7efc07e9-480.jpg",
+    "format": "webp",
+    "originalBytes": 80488,
+    "optimizedBytes": 31346
+  },
+  {
+    "source": "src\\catalog\\photos\\501c0348-661c-440f-ac33-a3ec7efc07e9-480.jpg",
+    "format": "avif",
+    "originalBytes": 80488,
+    "optimizedBytes": 16234
+  },
+  {
+    "source": "src\\catalog\\photos\\501c0348-661c-440f-ac33-a3ec7efc07e9-960.jpg",
+    "format": "webp",
+    "originalBytes": 258894,
+    "optimizedBytes": 93898
+  },
+  {
+    "source": "src\\catalog\\photos\\501c0348-661c-440f-ac33-a3ec7efc07e9-960.jpg",
+    "format": "avif",
+    "originalBytes": 258894,
+    "optimizedBytes": 51798
+  },
+  {
+    "source": "src\\catalog\\photos\\5dc774a7-e951-4ec4-a683-e263a47b3ed6-480.jpg",
+    "format": "webp",
+    "originalBytes": 79329,
+    "optimizedBytes": 31426
+  },
+  {
+    "source": "src\\catalog\\photos\\5dc774a7-e951-4ec4-a683-e263a47b3ed6-480.jpg",
+    "format": "avif",
+    "originalBytes": 79329,
+    "optimizedBytes": 16351
+  },
+  {
+    "source": "src\\catalog\\photos\\5dc774a7-e951-4ec4-a683-e263a47b3ed6-960.jpg",
+    "format": "webp",
+    "originalBytes": 262228,
+    "optimizedBytes": 97950
+  },
+  {
+    "source": "src\\catalog\\photos\\5dc774a7-e951-4ec4-a683-e263a47b3ed6-960.jpg",
+    "format": "avif",
+    "originalBytes": 262228,
+    "optimizedBytes": 53778
+  },
+  {
+    "source": "src\\catalog\\photos\\6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-480.jpg",
+    "format": "webp",
+    "originalBytes": 86534,
+    "optimizedBytes": 33910
+  },
+  {
+    "source": "src\\catalog\\photos\\6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-480.jpg",
+    "format": "avif",
+    "originalBytes": 86534,
+    "optimizedBytes": 17446
+  },
+  {
+    "source": "src\\catalog\\photos\\6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-960.jpg",
+    "format": "webp",
+    "originalBytes": 283088,
+    "optimizedBytes": 105002
+  },
+  {
+    "source": "src\\catalog\\photos\\6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-960.jpg",
+    "format": "avif",
+    "originalBytes": 283088,
+    "optimizedBytes": 58879
+  },
+  {
+    "source": "src\\catalog\\photos\\84db794f-cf7d-4c46-82de-610f0fc804fd-480.jpg",
+    "format": "webp",
+    "originalBytes": 88377,
+    "optimizedBytes": 35422
+  },
+  {
+    "source": "src\\catalog\\photos\\84db794f-cf7d-4c46-82de-610f0fc804fd-480.jpg",
+    "format": "avif",
+    "originalBytes": 88377,
+    "optimizedBytes": 18191
+  },
+  {
+    "source": "src\\catalog\\photos\\84db794f-cf7d-4c46-82de-610f0fc804fd-960.jpg",
+    "format": "webp",
+    "originalBytes": 296558,
+    "optimizedBytes": 113496
+  },
+  {
+    "source": "src\\catalog\\photos\\84db794f-cf7d-4c46-82de-610f0fc804fd-960.jpg",
+    "format": "avif",
+    "originalBytes": 296558,
+    "optimizedBytes": 61579
+  },
+  {
+    "source": "src\\catalog\\photos\\996993e6-dab3-4bc2-883f-7de58f6f58cf-480.jpg",
+    "format": "webp",
+    "originalBytes": 93973,
+    "optimizedBytes": 38878
+  },
+  {
+    "source": "src\\catalog\\photos\\996993e6-dab3-4bc2-883f-7de58f6f58cf-480.jpg",
+    "format": "avif",
+    "originalBytes": 93973,
+    "optimizedBytes": 19228
+  },
+  {
+    "source": "src\\catalog\\photos\\996993e6-dab3-4bc2-883f-7de58f6f58cf-960.jpg",
+    "format": "webp",
+    "originalBytes": 326379,
+    "optimizedBytes": 129620
+  },
+  {
+    "source": "src\\catalog\\photos\\996993e6-dab3-4bc2-883f-7de58f6f58cf-960.jpg",
+    "format": "avif",
+    "originalBytes": 326379,
+    "optimizedBytes": 68102
+  },
+  {
+    "source": "src\\catalog\\photos\\a1074652-6e7f-4bd8-8598-3e38a7b00a2a-480.jpg",
+    "format": "webp",
+    "originalBytes": 82230,
+    "optimizedBytes": 33136
+  },
+  {
+    "source": "src\\catalog\\photos\\a1074652-6e7f-4bd8-8598-3e38a7b00a2a-480.jpg",
+    "format": "avif",
+    "originalBytes": 82230,
+    "optimizedBytes": 17428
+  },
+  {
+    "source": "src\\catalog\\photos\\a1074652-6e7f-4bd8-8598-3e38a7b00a2a-960.jpg",
+    "format": "webp",
+    "originalBytes": 264704,
+    "optimizedBytes": 100108
+  },
+  {
+    "source": "src\\catalog\\photos\\a1074652-6e7f-4bd8-8598-3e38a7b00a2a-960.jpg",
+    "format": "avif",
+    "originalBytes": 264704,
+    "optimizedBytes": 54528
+  },
+  {
+    "source": "src\\catalog\\photos\\a89e3b58-7c4c-455c-9a06-8e668a796e5b-480.jpg",
+    "format": "webp",
+    "originalBytes": 75263,
+    "optimizedBytes": 29560
+  },
+  {
+    "source": "src\\catalog\\photos\\a89e3b58-7c4c-455c-9a06-8e668a796e5b-480.jpg",
+    "format": "avif",
+    "originalBytes": 75263,
+    "optimizedBytes": 15219
+  },
+  {
+    "source": "src\\catalog\\photos\\a89e3b58-7c4c-455c-9a06-8e668a796e5b-960.jpg",
+    "format": "webp",
+    "originalBytes": 249417,
+    "optimizedBytes": 92832
+  },
+  {
+    "source": "src\\catalog\\photos\\a89e3b58-7c4c-455c-9a06-8e668a796e5b-960.jpg",
+    "format": "avif",
+    "originalBytes": 249417,
+    "optimizedBytes": 52067
+  },
+  {
+    "source": "src\\catalog\\photos\\b23b56d5-ec88-4f2d-a3a4-29971ce941f0-480.jpg",
+    "format": "webp",
+    "originalBytes": 80488,
+    "optimizedBytes": 31346
+  },
+  {
+    "source": "src\\catalog\\photos\\b23b56d5-ec88-4f2d-a3a4-29971ce941f0-480.jpg",
+    "format": "avif",
+    "originalBytes": 80488,
+    "optimizedBytes": 16234
+  },
+  {
+    "source": "src\\catalog\\photos\\b23b56d5-ec88-4f2d-a3a4-29971ce941f0-960.jpg",
+    "format": "webp",
+    "originalBytes": 258894,
+    "optimizedBytes": 93898
+  },
+  {
+    "source": "src\\catalog\\photos\\b23b56d5-ec88-4f2d-a3a4-29971ce941f0-960.jpg",
+    "format": "avif",
+    "originalBytes": 258894,
+    "optimizedBytes": 51798
+  },
+  {
+    "source": "src\\catalog\\photos\\b2562ab6-be23-456b-aad0-10ae5f589aa2-480.jpg",
+    "format": "webp",
+    "originalBytes": 78491,
+    "optimizedBytes": 30220
+  },
+  {
+    "source": "src\\catalog\\photos\\b2562ab6-be23-456b-aad0-10ae5f589aa2-480.jpg",
+    "format": "avif",
+    "originalBytes": 78491,
+    "optimizedBytes": 15853
+  },
+  {
+    "source": "src\\catalog\\photos\\b2562ab6-be23-456b-aad0-10ae5f589aa2-960.jpg",
+    "format": "webp",
+    "originalBytes": 263322,
+    "optimizedBytes": 94440
+  },
+  {
+    "source": "src\\catalog\\photos\\b2562ab6-be23-456b-aad0-10ae5f589aa2-960.jpg",
+    "format": "avif",
+    "originalBytes": 263322,
+    "optimizedBytes": 53632
+  },
+  {
+    "source": "src\\catalog\\photos\\b55b83a1-55b5-4794-b878-60e8c2e7215a-480.jpg",
+    "format": "webp",
+    "originalBytes": 58894,
+    "optimizedBytes": 20608
+  },
+  {
+    "source": "src\\catalog\\photos\\b55b83a1-55b5-4794-b878-60e8c2e7215a-480.jpg",
+    "format": "avif",
+    "originalBytes": 58894,
+    "optimizedBytes": 12054
+  },
+  {
+    "source": "src\\catalog\\photos\\b55b83a1-55b5-4794-b878-60e8c2e7215a-960.jpg",
+    "format": "webp",
+    "originalBytes": 188352,
+    "optimizedBytes": 59716
+  },
+  {
+    "source": "src\\catalog\\photos\\b55b83a1-55b5-4794-b878-60e8c2e7215a-960.jpg",
+    "format": "avif",
+    "originalBytes": 188352,
+    "optimizedBytes": 37275
+  },
+  {
+    "source": "src\\catalog\\photos\\c118d892-1305-4909-9e40-4f50067b0df6-480.jpg",
+    "format": "webp",
+    "originalBytes": 80488,
+    "optimizedBytes": 31346
+  },
+  {
+    "source": "src\\catalog\\photos\\c118d892-1305-4909-9e40-4f50067b0df6-480.jpg",
+    "format": "avif",
+    "originalBytes": 80488,
+    "optimizedBytes": 16234
+  },
+  {
+    "source": "src\\catalog\\photos\\c118d892-1305-4909-9e40-4f50067b0df6-960.jpg",
+    "format": "webp",
+    "originalBytes": 258894,
+    "optimizedBytes": 93898
+  },
+  {
+    "source": "src\\catalog\\photos\\c118d892-1305-4909-9e40-4f50067b0df6-960.jpg",
+    "format": "avif",
+    "originalBytes": 258894,
+    "optimizedBytes": 51798
+  },
+  {
+    "source": "src\\catalog\\photos\\c87c2558-a26f-4022-aee5-1f50dde778e8-480.jpg",
+    "format": "webp",
+    "originalBytes": 78491,
+    "optimizedBytes": 30220
+  },
+  {
+    "source": "src\\catalog\\photos\\c87c2558-a26f-4022-aee5-1f50dde778e8-480.jpg",
+    "format": "avif",
+    "originalBytes": 78491,
+    "optimizedBytes": 15853
+  },
+  {
+    "source": "src\\catalog\\photos\\c87c2558-a26f-4022-aee5-1f50dde778e8-960.jpg",
+    "format": "webp",
+    "originalBytes": 263322,
+    "optimizedBytes": 94440
+  },
+  {
+    "source": "src\\catalog\\photos\\c87c2558-a26f-4022-aee5-1f50dde778e8-960.jpg",
+    "format": "avif",
+    "originalBytes": 263322,
+    "optimizedBytes": 53632
+  },
+  {
+    "source": "src\\catalog\\photos\\d60c542e-3fb9-4390-a436-a552734692b0-480.jpg",
+    "format": "webp",
+    "originalBytes": 92548,
+    "optimizedBytes": 39070
+  },
+  {
+    "source": "src\\catalog\\photos\\d60c542e-3fb9-4390-a436-a552734692b0-480.jpg",
+    "format": "avif",
+    "originalBytes": 92548,
+    "optimizedBytes": 19055
+  },
+  {
+    "source": "src\\catalog\\photos\\d60c542e-3fb9-4390-a436-a552734692b0-960.jpg",
+    "format": "webp",
+    "originalBytes": 296420,
+    "optimizedBytes": 116076
+  },
+  {
+    "source": "src\\catalog\\photos\\d60c542e-3fb9-4390-a436-a552734692b0-960.jpg",
+    "format": "avif",
+    "originalBytes": 296420,
+    "optimizedBytes": 61129
+  },
+  {
+    "source": "public\\assets\\about-benefits-panorama.jpg",
+    "format": "webp",
+    "originalBytes": 310861,
+    "optimizedBytes": 185290
+  },
+  {
+    "source": "public\\assets\\about-benefits-panorama.jpg",
+    "format": "avif",
+    "originalBytes": 310861,
+    "optimizedBytes": 101961
+  },
+  {
+    "source": "public\\assets\\chicken-skewer-reference-v1.jpg",
+    "format": "webp",
+    "originalBytes": 481484,
+    "optimizedBytes": 193394
+  },
+  {
+    "source": "public\\assets\\chicken-skewer-reference-v1.jpg",
+    "format": "avif",
+    "originalBytes": 481484,
+    "optimizedBytes": 113660
+  },
+  {
+    "source": "public\\assets\\cinematic-grill-optimized.jpg",
+    "format": "webp",
+    "originalBytes": 556587,
+    "optimizedBytes": 186064
+  },
+  {
+    "source": "public\\assets\\cinematic-grill-optimized.jpg",
+    "format": "avif",
+    "originalBytes": 556587,
+    "optimizedBytes": 104994
+  },
+  {
+    "source": "public\\assets\\grill-pork-1440.jpg",
+    "format": "webp",
+    "originalBytes": 431050,
+    "optimizedBytes": 179418
+  },
+  {
+    "source": "public\\assets\\grill-pork-1440.jpg",
+    "format": "avif",
+    "originalBytes": 431050,
+    "optimizedBytes": 101698
+  },
+  {
+    "source": "public\\assets\\grill-pork-480.jpg",
+    "format": "webp",
+    "originalBytes": 71940,
+    "optimizedBytes": 33390
+  },
+  {
+    "source": "public\\assets\\grill-pork-480.jpg",
+    "format": "avif",
+    "originalBytes": 71940,
+    "optimizedBytes": 17471
+  },
+  {
+    "source": "public\\assets\\grill-pork-900.jpg",
+    "format": "webp",
+    "originalBytes": 208928,
+    "optimizedBytes": 91568
+  },
+  {
+    "source": "public\\assets\\grill-pork-900.jpg",
+    "format": "avif",
+    "originalBytes": 208928,
+    "optimizedBytes": 49381
+  },
+  {
+    "source": "public\\assets\\hero-food-sprite-optimized.jpg",
+    "format": "webp",
+    "originalBytes": 140834,
+    "optimizedBytes": 84930
+  },
+  {
+    "source": "public\\assets\\hero-food-sprite-optimized.jpg",
+    "format": "avif",
+    "originalBytes": 140834,
+    "optimizedBytes": 51302
+  },
+  {
+    "source": "public\\assets\\home-hero-reference-v2.jpg",
+    "format": "webp",
+    "originalBytes": 413737,
+    "optimizedBytes": 163152
+  },
+  {
+    "source": "public\\assets\\home-hero-reference-v2.jpg",
+    "format": "avif",
+    "originalBytes": 413737,
+    "optimizedBytes": 88435
+  },
+  {
+    "source": "public\\assets\\shashlik-hero-optimized.jpg",
+    "format": "webp",
+    "originalBytes": 182184,
+    "optimizedBytes": 96590
+  },
+  {
+    "source": "public\\assets\\shashlik-hero-optimized.jpg",
+    "format": "avif",
+    "originalBytes": 182184,
+    "optimizedBytes": 58747
+  },
+  {
+    "source": "public\\assets\\shawarma-optimized.jpg",
+    "format": "webp",
+    "originalBytes": 165448,
+    "optimizedBytes": 84284
+  },
+  {
+    "source": "public\\assets\\shawarma-optimized.jpg",
+    "format": "avif",
+    "originalBytes": 165448,
+    "optimizedBytes": 51954
+  }
+]

@@ -7,8 +7,8 @@ import tokens from "../design-system/tokens.module.css";
 import controls from "../design-system/controls.module.css";
 import s from "./grill.module.css";
 
-export function GrillHero({ winter, deliveryPrice, freeFrom, promo, productLink }: {
-  winter: boolean; deliveryPrice: number; freeFrom: number; promo?: { code: string; amount: number }; productLink?: string;
+export function GrillHero({ winter, deliveryPrice, freeFrom, promo, productLink, preorders }: {
+  winter: boolean; deliveryPrice: number; freeFrom: number; promo?: { code: string; amount: number }; productLink?: string; preorders?:boolean;
 }) {
   const [snow, setSnow] = useSnowPreference();
   return <section className={tokens.scope + " " + s.hero} data-grill-hero="" aria-labelledby="grill-title">
@@ -17,7 +17,7 @@ export function GrillHero({ winter, deliveryPrice, freeFrom, promo, productLink 
         <p className={s.kicker}>{winter && <Snowflake size={16}/>} {winter ? "Зимнее меню · Воронеж" : "Мангал · Воронеж"}</p>
         <h1 id="grill-title">{winter ? <>Новый год <br/>со вкусом <em>шашлыка.</em></> : <>Настоящий <br/>вкус. <em>На углях.</em></>}</h1>
         <p className={s.lead}>Шашлык, шаурма и люля-кебаб. Готовим на углях в Воронеже.</p>
-        <div className={s.ctas}><Link className={controls.button + " " + controls.primary} to="/menu">Выбрать блюда<ArrowRight size={18}/></Link><Link to="/delivery#kiosks">Наши адреса <ArrowUpRight size={16}/></Link></div>
+        <div className={s.ctas}><Link className={controls.button + " " + controls.primary} to="/menu">Перейти в меню<ArrowRight size={18}/></Link><Link to={preorders ? "/new-year" : "/delivery#kiosks"}>{preorders ? "Новогодний предзаказ" : "Наши адреса"} <ArrowUpRight size={16}/></Link></div>
       </div>
       <figure className={s.figure}>
         <div className={s.food}>

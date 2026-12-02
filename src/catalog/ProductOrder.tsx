@@ -24,7 +24,7 @@ function Rate({ product }: { product: Product }) {
 export function ProductConfiguration({ product, data, onAdd, onDone, initial }: OrderProps & { onDone?: () => void; initial?: CartItem }) {
   const [quantity, setQuantity] = useState(initial?.quantity ?? (product.step || 1));
   const [option, setOption] = useState(initial?.option ?? "");
-  const [addons, setAddons] = useState<string[]>(initial?.addons ?? []);
+  const [addons, setAddons] = useState<string[]>([...new Set(initial?.addons ?? [])]);
   const [modifiers, setModifiers] = useState(() => defaultModifierSelections(product, data).map(selection => initial ? { ...selection, optionIds: initial.modifiers?.find(group => group.groupId === selection.groupId)?.optionIds ?? [] } : selection));
   const [onion, setOnion] = useState(initial?.onionChoice === "with");
   const prefix = useId();
@@ -60,21 +60,21 @@ export function ProductConfiguration({ product, data, onAdd, onDone, initial }: 
               disabled={!selected.includes(o.id) && !single && selected.length >= max}
               onChange={e => {
                 const checked = e.target.checked;
-                setModifiers(prev => prev.map(m => m.groupId !== group.id ? m : { ...m, optionIds: single ? [o.id] : checked ? [...m.optionIds,o.id] : m.optionIds.filter(id => id !== o.id) }));
+                setModifiers(prev => prev.map(m => m.groupId !== group.id ? m : { ...m, optionIds: single ? [o.id] : checked ? [...new Set([...m.optionIds,o.id])] : m.optionIds.filter(id => id !== o.id) }));
               }}/><small id={prefix+group.id+o.id}>{supplement(o.price)}</small></div>;
           })}
           {single && !minimum(group) && selected.length > 0 && <Button variant="text" onClick={() => setModifiers(prev => prev.map(m => m.groupId === group.id ? {...m, optionIds:[]} : m))}>Снять выбор</Button>}
         </fieldset>;
       })}
       {(hasOnion || extras.length > 0) && <fieldset><legend>Дополнения</legend><small>По желанию</small>
-        {hasOnion && <div className={s.choiceRow}><Checkbox aria-describedby={prefix+"onion"} label="Лук" checked={onion} onChange={e => setOnion(e.target.checked)}/><small id={prefix+"onion"}>Бесплатно</small></div>}
+        {hasOnion && <div className={s.choiceRow}><Checkbox aria-describedby={prefix+"onion"} label="С луком" checked={onion} onChange={e => setOnion(e.target.checked)}/><small id={prefix+"onion"}>Бесплатно</small></div>}
         {extras.map(a => <div className={s.choiceRow} key={a.id}><Checkbox aria-describedby={prefix+a.id} label={a.name} checked={addons.includes(a.id)}
-          onChange={e => { const checked = e.target.checked; setAddons(prev => checked ? [...prev,a.id] : prev.filter(id => id !== a.id)); }}/><small id={prefix+a.id}>{supplement(a.price)}</small></div>)}
+          onChange={e => { const checked = e.target.checked; setAddons(prev => checked ? [...new Set([...prev,a.id])] : prev.filter(id => id !== a.id)); }}/><small id={prefix+a.id}>{supplement(a.price)}</small></div>)}
       </fieldset>}
     </div>
     <div className={s.buyBar}>
       {(needsOption || missing) && product.isAvailable && <small>Выберите {needsOption ? "вариант блюда" : missing?.name}.</small>}
-      <div><span>Итого</span><strong data-total="">{money(total)}</strong></div>
+      <div aria-live="polite" aria-atomic="true"><span>Итого</span><strong data-total="">{money(total)}</strong></div>
       <Button disabled={!canAdd} onClick={add}>{product.isAvailable ? (initial ? "Сохранить" : "В корзину") : "Недоступно"}</Button>
     </div>
   </div>;

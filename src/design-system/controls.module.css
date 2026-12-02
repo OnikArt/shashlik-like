@@ -47,7 +47,7 @@
 .fieldBox input:autofill { border-radius:5px; }
 .choice, .segmented label { position:relative; display:flex; align-items:center; gap:12px; min-height:var(--touch); font:var(--button); cursor:pointer; }
 .choice input, .segmented input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
-.choiceCopy { min-width:0; overflow-wrap:anywhere; }
+.choiceCopy { min-width:0; flex:1; overflow-wrap:normal; word-break:normal; hyphens:auto; }
 .choiceCopy small { display:block; margin-top:3px; font:var(--caption); color:var(--text-secondary); }
 .choice .mark {
   box-sizing:border-box; display:grid; place-items:center; flex:none; width:24px; height:24px;

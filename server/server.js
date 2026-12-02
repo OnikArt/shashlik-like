@@ -9,6 +9,7 @@ import pg from "pg";
 import { availableOrderTransitions, legacyOrderStatuses, orderStatusLabels, orderStatuses, orderStatusTimestamp } from "./order-status.js";
 import { AddressValidationError, validateDeliveryAddress } from "./address-service.js";
 import { applyPromotion, sanitizePromotion } from "./promotions.js";
+import { preorderAvailability, reservePreorder, sanitizePreorderSettings } from "./preorders.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -1121,6 +1122,11 @@ function publicOrderDto(order, store) {
   const productsById = new Map((store?.products || []).map((product) => [product.id, product]));
   return {
     orderNumber: order.orderNumber,
+    orderType: order.orderType || "regular",
+    scheduledDate: order.scheduledDate || "",
+    scheduledTime: order.scheduledTime || "",
+    scheduledEndTime: order.scheduledEndTime || "",
+    scheduledTimezone: order.scheduledTimezone || "Europe/Moscow",
     status: order.status,
     statusLabel: orderStatusLabels[order.status],
     publicStatus: order.status,
@@ -1276,7 +1282,9 @@ function logEvent(level, event, details = {}) {
 const analyticsEventNames = new Set([
   "page_view", "menu_view", "category_view", "product_view", "add_to_cart", "remove_from_cart",
   "cart_opened", "checkout_started", "address_selected", "checkout_error", "order_created",
-  "order_tracking_opened", "order_completed", "promo_applied", "fulfillment_selected"
+  "order_tracking_opened", "order_completed", "promo_applied", "fulfillment_selected",
+  "view_item", "begin_checkout", "purchase", "preorder_page_view", "preorder_start",
+  "preorder_slot_selected", "preorder_submit", "preorder_success", "preorder_error"
 ]);
 
 function analyticsPathname(value) {
@@ -1312,6 +1320,7 @@ function sanitizeAnalyticsEvent(payload = {}) {
       quantity: Math.max(0, Number(data.quantity || 0)),
       value: Math.max(0, Number(data.value || 0)),
       errorCode: String(data.errorCode || "").slice(0, 80),
+      ...(["regular", "new_year"].includes(data.orderType) ? { orderType: data.orderType } : {}),
       ...(name === "fulfillment_selected" && ["delivery", "pickup"].includes(data.fulfillmentType)
         ? { fulfillmentType: data.fulfillmentType } : {})
     },
@@ -1397,6 +1406,7 @@ function lineItemTotal(product, quantity, addonsTotal = 0) {
 
 function publicStore(store) {
   return {
+    newYearPreorders: preorderAvailability(store),
     categories: store.categories.filter((category) => category.isActive !== false).sort((a, b) => a.sortOrder - b.sortOrder),
     products: store.products.filter((p) => p.isActive).map((product) => product.categoryId === "combo" ? { ...product, isAvailable: product.isAvailable && Array.isArray(product.components) && product.components.length > 0 && product.components.every((component) => store.products.some((item) => item.id === component.productId && item.isActive && item.isAvailable)) } : product).sort((a, b) => a.sortOrder - b.sortOrder),
     addons: store.addons.filter((a) => a.isActive && a.isCustomerVisible !== false).sort((a, b) => (a.sortOrder || 999) - (b.sortOrder || 999)),
@@ -1421,6 +1431,7 @@ function adminBootstrap(store, currentUser) {
   const { telegramLinks, telegramGroupLinks, telegramUpdateOffset, telegramOutbox, maxOutbox, analyticsEvents, users, auditLog, ...safeStore } = store;
   return {
     ...safeStore,
+    preorderAvailability: preorderAvailability(store, Date.now(), true),
     promotions: hasPermission(currentUser, "products.price_edit") ? (store.promotions || []) : [],
     orders: store.orders.map((order) => ({ ...order, availableTransitions: availableOrderTransitions(order) })),
     orderStatusHistory: store.orderStatusHistory,
@@ -1578,7 +1589,8 @@ function makeOrderNumber(nextIndex) {
 
 function telegramMessage(order) {
   const lines = [
-    "🔥 Заказ #" + order.orderNumber,
+    (order.orderType === "new_year" ? "🎄 НОВОГОДНИЙ ПРЕДЗАКАЗ #" : "🔥 Заказ #") + order.orderNumber,
+    ...(order.orderType === "new_year" ? [`Выдача: ${order.scheduledDate} · ${order.scheduledTime}–${order.scheduledEndTime} (Москва)`] : []),
     "Статус: " + orderStatusLabels[order.status],
     "",
     "Клиент: " + order.customerName,
@@ -2332,6 +2344,10 @@ async function api(req, res, url) {
     return send(res, 200, publicStore(store));
   }
 
+  if (req.method === "GET" && url.pathname === "/api/preorders") {
+    return send(res, 200, preorderAvailability(store));
+  }
+
   if (req.method === "POST" && url.pathname === "/api/promotions/quote") {
     if (!enforceRateLimit(req, res, "promotion-quote", 40, 60_000)) return;
     try {
@@ -2424,6 +2440,7 @@ async function api(req, res, url) {
         }
       } : null;
       const created = await mutateStore(async (freshStore) => {
+        const schedule = reservePreorder(freshStore, payload);
         const calculated = calculateOrder(freshStore, payload);
         if (!calculated.items.length) throw new Error("Корзина пуста");
         const minimum = Math.max(0, Number(freshStore.settings.minOrderAmount || 0));
@@ -2442,6 +2459,7 @@ async function api(req, res, url) {
 
         const createdAt = new Date().toISOString();
         const order = {
+          ...schedule,
           id: crypto.randomUUID(),
           orderNumber: makeOrderNumber(freshStore.orders.length + 1),
           trackingToken: crypto.randomBytes(32).toString("base64url"),
@@ -2485,6 +2503,12 @@ async function api(req, res, url) {
           cancelledAt: ""
         };
         freshStore.orders.unshift(order);
+        for (const name of ["purchase", ...(order.orderType === "new_year" ? ["preorder_success"] : [])]) {
+          freshStore.analyticsEvents.push({ id: crypto.randomUUID(), name,
+            sessionId: String(payload.analyticsSessionId || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0,80),
+            pathname: "/checkout", data: { value: order.total, orderType: order.orderType },
+            attribution: order.attribution, createdAt: order.createdAt });
+        }
         if (calculated.promotion) calculated.promotion.uses = Number(calculated.promotion.uses || 0) + 1;
         freshStore.orderStatusHistory.push({
           id: crypto.randomUUID(),
@@ -2593,6 +2617,23 @@ async function api(req, res, url) {
 
   if (req.method === "GET" && url.pathname === "/api/admin/bootstrap") {
     return send(res, 200, adminBootstrap(store, adminUser));
+  }
+
+  if (req.method === "PUT" && url.pathname === "/api/admin/preorders") {
+    if (!ensurePermission(adminUser, res, "settings.manage")) return;
+    try {
+      const payload = await readJson(req);
+      const result = await mutateStore(async (freshStore) => {
+        const previous = freshStore.newYearPreorders || {};
+        if (Number(payload.revision || 0) !== Number(previous.revision || 0)) {
+          const error = new Error("Настройки уже изменены. Обновите страницу перед сохранением");
+          error.httpStatus = 409; throw error;
+        }
+        freshStore.newYearPreorders = sanitizePreorderSettings(payload, previous, freshStore.orders);
+        return { settings: freshStore.newYearPreorders };
+      });
+      return send(res, 200, result);
+    } catch (error) { return send(res, error.httpStatus || 400, { error: error.message }); }
   }
 
   if (req.method === "POST" && url.pathname === "/api/admin/promotions") {
@@ -3211,7 +3252,7 @@ async function staticFile(req, res, url) {
   const requested = decodeURIComponent(url.pathname);
   if (requested === "/sitemap.xml") {
     const origin = publicSiteOrigin || `http://${req.headers.host || `localhost:${port}`}`;
-    const pages = ["/", "/menu", "/delivery", "/about", "/contacts", "/promotions"];
+    const pages = ["/", "/menu", "/delivery", "/about", "/contacts", "/promotions", "/new-year"];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>${origin}${page}</loc></url>`).join("\n")}\n</urlset>`;
     res.writeHead(200, { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" });
     res.end(xml);
@@ -3258,7 +3299,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname.startsWith("/api/") && requestOrigin && isAllowedCorsOrigin(requestOrigin)) {
       res.setHeader("access-control-allow-origin", requestOrigin);
       res.setHeader("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
-      res.setHeader("access-control-allow-headers", "authorization, content-type");
+      res.setHeader("access-control-allow-headers", "authorization, content-type, idempotency-key");
       res.setHeader("access-control-max-age", "86400");
       res.setHeader("vary", "Origin");
     }

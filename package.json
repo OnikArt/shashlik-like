@@ -10,7 +10,7 @@
     "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
     "dev:web": "vite --host 0.0.0.0",
     "dev:api": "node server/server.js",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build --configLoader runner",
     "start": "node server/server.js",
     "start:layero": "node server/server.js",
     "preview": "node server/server.js",
@@ -26,6 +26,7 @@
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-router-dom": "^7.10.1",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "vite": "^7.3.7"
   },

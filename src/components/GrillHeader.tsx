@@ -16,9 +16,9 @@ function CategoryLinks({ categories }: { categories: CategoryLink[] }) {
     {categories.map(c => <Link key={c.id} to={`/menu?category=${encodeURIComponent(c.id)}`}>{c.name}</Link>)}
   </div>;
 }
-export function GrillHeader({ categories, phones, count, total, onCart, favorites, winter, toggleWinter }: {
+export function GrillHeader({ categories, phones, count, total, onCart, favorites, winter, toggleWinter, preorders }: {
   categories: CategoryLink[]; phones: string[]; count: number; total: number; onCart: () => void;
-  favorites: number; winter: boolean; toggleWinter: () => void;
+  favorites: number; winter: boolean; toggleWinter: () => void; preorders?:boolean;
 }) {
   const location = useLocation();
   const dock = !["/checkout", "/order-success"].includes(location.pathname) && !location.pathname.startsWith("/order/");
@@ -40,6 +40,7 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
       <nav className={s.desktopNav} aria-label="Основная навигация">
         <Dropdown label="Меню" open={panel === "catalog"} onOpen={v => setPanel(v ? "catalog" : null)}><CategoryLinks categories={categories} /></Dropdown>
         {infoLinks.map(([label, href]) => <Link key={href} aria-current={current(href)} to={href}>{label}</Link>)}
+        {preorders && <Link to="/new-year" aria-current={current("/new-year")}>Предзаказ</Link>}
       </nav>
       <div className={s.actions}>
         <div className={s.desktop}><Dropdown align="end" icon={<Phone size={19}/>} label="Телефоны и контакты" open={panel === "phones"} onOpen={v => setPanel(v ? "phones" : null)}>
@@ -59,7 +60,7 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
       <nav className={s.mobileNav} aria-label="Разделы сайта" onClick={e => { if ((e.target as Element).closest("a")) setPanel(null); }}>
         <details open><summary>Меню</summary><CategoryLinks categories={categories}/></details>
         <div className={s.mobileLinks}>{infoLinks.map(([label,href]) => <Link key={href} aria-current={current(href)} to={href}>{label}</Link>)}
-          <Link to="/favorites">Избранное</Link><Link to="/contacts">Контакты</Link></div>
+          {preorders && <Link to="/new-year">Новогодний предзаказ</Link>}<Link to="/favorites">Избранное</Link><Link to="/contacts">Контакты</Link></div>
         <div className={s.phoneLinks}>{phoneLinks}</div>
       </nav>
     </BottomSheet>}
