@@ -60,7 +60,7 @@
 .crumb { display:flex; gap:18px; margin-bottom:18px; align-items:center; flex-wrap:wrap; }
 .crumb a { display:inline-flex; min-height:44px; align-items:center; gap:5px; color:var(--text-secondary); font:var(--label); }
 .detail { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(28px,5vw,76px); align-items:start; }
-.galleryMedia > img { width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius-media); }
+.galleryMedia img { width:100%; height:auto; display:block; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius-media); }
 .next,.previous { top:calc(50% - 22px); }
 .next { right:12px; } .previous { left:12px; }
 .thumbs { display:flex; overflow-x:auto; gap:8px; margin-top:8px; }
@@ -118,7 +118,7 @@
  .rate strong { font-size:1.12rem; } .favorite { top:4px; right:4px; }
  .grid[data-view=list] .card { grid-template-columns:minmax(90px,29%) minmax(0,1fr); }
  .detail { grid-template-columns:minmax(0,1fr); gap:16px; }
- .detailCopy .config { padding:14px; } .galleryMedia > img { aspect-ratio:1.65; }
+ .detailCopy .config { padding:14px; } .galleryMedia img { aspect-ratio:1.65; }
  .crumb { margin:0 0 8px; } .dialog[open] { display:block; }
  .dialog { margin:auto auto 0; width:min(100%,540px); max-height:94dvh; border-radius:16px 16px 0 0; overflow:auto; }
  .dialogPhoto { display:block; width:100%; aspect-ratio:2.55; height:auto; }

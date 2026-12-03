@@ -53,11 +53,11 @@ export function OrderModeBar() {
 
 export function PreorderPromo({compact=false}:{compact?:boolean}) {
   const state=useContext(OrderModeContext);
-  if(!state.availability.enabled) return null;
+
   return <section className={tokens.scope+' '+s.promo} data-compact={compact} aria-labelledby={compact?'preorder-catalog-title':'preorder-home-title'}>
-    <div><p><Snowflake size={16}/>К праздничному столу</p><h2 id={compact?'preorder-catalog-title':'preorder-home-title'}>Шашлык на Новый год</h2>
+    <div><p><Snowflake size={16}/>К праздничному столу</p><h2 id={compact?'preorder-catalog-title':'preorder-home-title'}>{state.availability.enabled ? "Принимаем новогодние заказы!" : "К новогоднему столу"}</h2>
     {!compact&&<p>Выберите блюда сейчас и удобное время получения. Доступные интервалы проверим при оформлении.</p>}</div>
-    <Link to="/new-year">Новогодний предзаказ <ArrowRight size={18}/></Link>
+    <Link to="/new-year">Оформить предзаказ <ArrowRight size={18}/></Link>
   </section>;
 }
 
@@ -87,10 +87,10 @@ export function NewYearContent() {
       <ol><li>Удобная дата и время</li><li>Любимые блюда и дополнения</li><li>Оплата при получении</li></ol></div>
       <img src="/assets/grill-pork-900.jpg" width="900" height="600" alt="Шашлык на лаваше с луком и зеленью" decoding="async"/>
     </section>
-    <section className={s.booking} aria-label="Настройка предзаказа"><div><h2>Начнём со времени</h2><p>Корзины обычного заказа и предзаказа сохраняются отдельно.</p></div><div>
+    <section className={s.booking} aria-label="Настройка предзаказа"><div><h2>Начнём со времени</h2><p>Выберите время сейчас или при оформлении. Состав корзины сохранится при смене режима.</p></div><div>
       <div className={s.fulfillment} role="group" aria-label="Способ получения">{(['pickup','delivery'] as const).map(type=><button type="button" key={type} aria-pressed={state.fulfillment===type} onClick={()=>state.setFulfillment(type)}>{type==='pickup'?'Самовывоз':'Доставка'}</button>)}</div>
       <SlotPicker fulfillment={state.fulfillment}/>
-      {selected&&<Link className={s.primary} to="/menu" onClick={state.start}>Выбрать блюда <ArrowRight size={18}/></Link>}
+      {<Link className={s.primary} to="/menu" onClick={state.start}>Выбрать блюда <ArrowRight size={18}/></Link>}
       {!state.loading&&!state.availability.enabled&&<p>Приём новогодних предзаказов пока закрыт. Обычные заказы доступны в меню.</p>}
       <Link to="/menu" className={s.regular} onClick={()=>state.setMode('regular')}>Перейти к обычному заказу</Link>
     </div></section>

@@ -1,36 +1,19 @@
-import type { ImgHTMLAttributes } from "react";
-
-// Media uploads receive a fresh UUID. A new photo therefore uses its original
-// immediately, even when the frontend has not shipped a matching thumbnail.
-const mediaPhotos = import.meta.glob<string>("./photos/*.jpg", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const originalWidths: Record<string, number> = {
-  "/assets/chicken-skewer-reference-v1.jpg": 1672,
-  "/assets/shashlik-hero-optimized.jpg": 1600,
-  "/assets/shawarma-optimized.jpg": 1200,
-};
-
-function photoCandidates(src: string) {
-  const id = src.match(/^\/api\/media\/([a-f0-9-]{36})$/)?.[1];
-  if (id) {
-    const small = mediaPhotos[`./photos/${id}-480.jpg`];
-    const large = mediaPhotos[`./photos/${id}-960.jpg`];
-    if (small && large) return `${small} 480w, ${large} 960w`;
-  }
-  const width = originalWidths[src];
-  if (width) {
-    const small = src.replace("/assets/", "/assets/catalog/").replace(".jpg", "-480.jpg");
-    return `${small} 480w, ${src} ${width}w`;
-  }
+import {useState,type ImgHTMLAttributes} from 'react';
+import {apiUrl} from '../api';
+const photos=import.meta.glob<string>('./photos/*.{jpg,webp,avif}',{eager:true,query:'?url',import:'default'});
+const originals:Record<string,number>={'/assets/chicken-skewer-reference-v1.jpg':1672,'/assets/shashlik-hero-optimized.jpg':1600,'/assets/shawarma-optimized.jpg':1200};
+function candidates(src:string,format:string){
+ const id=src.match(/^\/api\/media\/([a-f0-9-]{36})$/)?.[1];
+ if(id){const small=photos[`./photos/${id}-480.${format}`],large=photos[`./photos/${id}-960.${format}`];if(small&&large)return `${small} 480w, ${large} 960w`;if(format!=='jpg')return `${apiUrl(src)}?w=480&format=${format} 480w, ${apiUrl(src)}?w=960&format=${format} 960w`;}
+ const upload=src.match(/^\/uploads\/([A-Za-z0-9_-]+\.(?:png|jpe?g|webp))$/)?.[1];
+ if(upload&&format!=='jpg'){const base=apiUrl('/api/images/uploads/'+upload);return `${base}?w=480&format=${format} 480w, ${base}?w=960&format=${format} 960w`;}
+ if(originals[src]){
+  if(format==='jpg')return `${src.replace('/assets/','/assets/catalog/').replace('.jpg','-480.jpg')} 480w, ${src} ${originals[src]}w`;
+  // Smaller static variants are generated from the same source, never a placeholder.
+  return `${src.replace('/assets/','/assets/catalog/').replace('.jpg','-480.'+format)} 480w, ${src.replace('.jpg','.'+format)} ${originals[src]}w`;
+ }
 }
-
-export function ProductPhoto({ src, sizes, ...props }: ImgHTMLAttributes<HTMLImageElement> & { src: string }) {
-  const candidates = photoCandidates(src);
-  return <img {...props} src={src} srcSet={candidates} sizes={candidates ? sizes : undefined}
-    onError={event => {
-      if (event.currentTarget.hasAttribute("srcset")) event.currentTarget.removeAttribute("srcset");
-    }}/>;
+export function ProductPhoto({src,sizes,...props}:ImgHTMLAttributes<HTMLImageElement>&{src:string}){
+ const [failed,setFailed]=useState(false);
+ return <picture style={{display:'contents'}}>{!failed&&['avif','webp'].map(format=>{const set=candidates(src,format);return set?<source key={format} type={'image/'+format} srcSet={set} sizes={sizes}/>:null;})}<img {...props} decoding={props.decoding||'async'} src={src.startsWith('/api/')?apiUrl(src):src} srcSet={!failed?candidates(src,'jpg'):undefined} sizes={!failed?sizes:undefined} onError={()=>setFailed(true)}/></picture>;
 }

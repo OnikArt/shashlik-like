@@ -1,0 +1,15 @@
+{
+  "avif": {
+    "files": 36,
+    "originalJpegBytes": 6220848,
+    "variantBytes": 1271871,
+    "reductionPercent": 79.6
+  },
+  "webp": {
+    "files": 36,
+    "originalJpegBytes": 6220848,
+    "variantBytes": 2337956,
+    "reductionPercent": 62.4
+  },
+  "scope": "Static catalog thumbnail bytes only; network timing and CWV were not measured."
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Grid2X2, Heart, House, MapPin, Menu, Phone, ShoppingBag, Snowflake } from "lucide-react";
+import { Grid2X2, Heart, House, MapPin, Menu, Phone, ShoppingBag, Snowflake, UserRound } from "lucide-react";
 import { Dropdown } from "../design-system/Dropdown";
 import { BottomSheet, IconButton } from "../design-system/Controls";
 import { money } from "../design-system/pricing";
@@ -21,7 +21,7 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
   favorites: number; winter: boolean; toggleWinter: () => void; preorders?:boolean;
 }) {
   const location = useLocation();
-  const dock = !["/checkout", "/order-success"].includes(location.pathname) && !location.pathname.startsWith("/order/");
+  const dock = true;
   const [panel, setPanel] = useState<"catalog" | "phones" | "mobile" | null>(null);
   useEffect(() => setPanel(null), [location.key]);
   useEffect(() => {
@@ -40,12 +40,12 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
       <nav className={s.desktopNav} aria-label="Основная навигация">
         <Dropdown label="Меню" open={panel === "catalog"} onOpen={v => setPanel(v ? "catalog" : null)}><CategoryLinks categories={categories} /></Dropdown>
         {infoLinks.map(([label, href]) => <Link key={href} aria-current={current(href)} to={href}>{label}</Link>)}
-        {preorders && <Link to="/new-year" aria-current={current("/new-year")}>Предзаказ</Link>}
+        {true && <Link to="/new-year" aria-current={current("/new-year")}>Предзаказ</Link>}
       </nav>
       <div className={s.actions}>
         <div className={s.desktop}><Dropdown align="end" icon={<Phone size={19}/>} label="Телефоны и контакты" open={panel === "phones"} onOpen={v => setPanel(v ? "phones" : null)}>
           {phoneLinks}<Link to="/contacts">Все контакты</Link></Dropdown></div>
-        <Link to="/favorites" className={s.desktop} aria-label={`Избранное, товаров ${favorites}`}><Heart size={20}/></Link>
+        <Link to="/profile" className={s.desktop} aria-label="Профиль и заказы"><UserRound size={20}/></Link>
         <IconButton label="Зимний режим" aria-pressed={winter} onClick={toggleWinter}><Snowflake size={20}/></IconButton>
         <button type="button" className={s.cart} data-dock={dock} aria-label={cartLabel} onClick={onCart}>{cartContent}</button>
         <button className={s.burger} type="button" aria-label="Открыть меню" aria-expanded={panel === "mobile"} onClick={() => setPanel("mobile")}><Menu size={22}/></button>
@@ -53,14 +53,13 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
     </div>
     {dock && <nav className={s.dock} aria-label="Быстрая навигация">
       <NavLink to="/" end><House size={19}/>Главная</NavLink><Link to="/menu" aria-current={location.pathname === "/menu" || location.pathname.startsWith("/product/") ? "page" : undefined}><Grid2X2 size={19}/>Меню</Link>
-      <Link to="/delivery#kiosks" aria-current={current("/delivery#kiosks")}><MapPin size={19}/>Адреса</Link>
-      <button type="button" aria-current={current("/cart")} aria-label={cartLabel} onClick={onCart}><ShoppingBag size={19}/>{count ? `${count} · ${money(total)}` : "Корзина"}</button>
+      <NavLink to="/cart" aria-label={`Корзина, товаров ${count}`}><ShoppingBag size={19}/>Корзина{count>0&&<b className={s.count}>{count}</b>}</NavLink>
+      <NavLink to="/profile"><UserRound size={19}/>Профиль</NavLink>
     </nav>}
     {panel === "mobile" && <BottomSheet title="Навигация" onClose={() => setPanel(null)}>
       <nav className={s.mobileNav} aria-label="Разделы сайта" onClick={e => { if ((e.target as Element).closest("a")) setPanel(null); }}>
-        <details open><summary>Меню</summary><CategoryLinks categories={categories}/></details>
         <div className={s.mobileLinks}>{infoLinks.map(([label,href]) => <Link key={href} aria-current={current(href)} to={href}>{label}</Link>)}
-          {preorders && <Link to="/new-year">Новогодний предзаказ</Link>}<Link to="/favorites">Избранное</Link><Link to="/contacts">Контакты</Link></div>
+          {true && <Link to="/new-year">Новогодний предзаказ</Link>}<Link to="/favorites">Избранное</Link><Link to="/contacts">Контакты</Link></div>
         <div className={s.phoneLinks}>{phoneLinks}</div>
       </nav>
     </BottomSheet>}

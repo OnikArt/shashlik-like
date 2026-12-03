@@ -1,0 +1,57 @@
+
+> shashlik-like@1.0.0 test
+> node --test tests/*.test.js
+
+✔ delivery address requires a house (2.051212ms)
+✔ delivery address is normalized into separate fields (0.824693ms)
+✔ explicit address outside Voronezh is rejected (0.33073ms)
+✔ normalizer strips control characters and duplicate spaces (0.153888ms)
+✔ new device never gets name or order history without verification; CSRF is rejected (1.717427ms)
+✔ SMS provider absence is explicit, never simulated (0.231744ms)
+✔ real provider contract, one-time OTP, secure session, scoped history, quick unlock, lockout and logout (33.974557ms)
+✔ Russian phone normalization rejects partial lookup (0.205154ms)
+﹣ PostgreSQL idempotency survives retries, concurrency and interruption (0.802871ms) # Set SHASHLIK_TEST_DATABASE_URL for the isolated test cluster
+✔ Layero builds once and starts the HTTP process without rebuilding (4.102924ms)
+✔ MAX receives a privacy-safe order notification through its official API shape (328.914128ms)
+✔ checkout persists before Telegram and exposes a private tracking DTO (5349.738837ms)
+✔ canonical order status model contains only expected statuses (1.90179ms)
+✔ delivery follows controlled forward transitions (0.298743ms)
+✔ pickup skips courier delivery stage (0.562915ms)
+✔ completed and cancelled orders are final (0.179286ms)
+✔ an order remains available after restarting with the same data store (521.708073ms)
+✔ preorders use the real checkout transaction, reserve atomically, replay keys, release cancelled capacity and keep snapshots (407.212934ms)
+✔ uploaded originals stay intact and generated responsive media is cached (133.42956ms)
+✔ preorders default to closed without fabricated slots; ordinary orders remain ordinary (1.684478ms)
+✔ Moscow conversion is independent of host timezone and validates calendar dates (1.421208ms)
+✔ capacity includes all non-cancelled reservations and cancellation releases exactly one place (0.716582ms)
+✔ disabled, past, full, cutoff and incompatible fulfillment slots are rejected (0.672758ms)
+✔ settings retain existing reservations and prohibit moving a booked interval (0.28943ms)
+✔ production rejects a missing ADMIN_TOKEN_SECRET before accepting traffic (129.827763ms)
+✔ production rejects PUBLIC_SITE_URL without a URL scheme (128.951834ms)
+✔ production refuses ephemeral file storage (127.369478ms)
+✔ percent promotion is calculated server-side and capped at subtotal (4.595005ms)
+✔ promotion period and state are enforced (0.621241ms)
+✔ health endpoints confirm that the service, frontend and store are available (207.763883ms)
+✔ API preflight allows the configured frontend and rejects unknown origins (9.742519ms)
+✔ public catalog exposes explicit addon assignments (8.107274ms)
+✔ file-backed checkout replays a keyed order without creating a duplicate (40.695941ms)
+✔ promotion quote and set order use server prices and preserve snapshots (101.872102ms)
+✔ modifier groups are managed by admin and exposed to the storefront (36.074927ms)
+✔ invalid tracking token never exposes an order (2.139544ms)
+✔ last active owner cannot deactivate or demote themself (5.089288ms)
+✔ owner cannot delete their own profile (3.171974ms)
+✔ unknown Telegram link code is rejected without creating a user (36.75442ms)
+✔ admin bootstrap does not expose Telegram secrets or one-time links (3.072997ms)
+✔ owner can configure personal Telegram event filters and create a one-time group command (11.653143ms)
+✔ settings and per-kiosk aggregator links persist and are exposed publicly (9.282717ms)
+✔ unsafe kiosk links are rejected (4.449038ms)
+✔ private tracking DTO exposes order details but hides customer identity (4.414056ms)
+✔ sitemap excludes private routes (2.289205ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 5457.295255

@@ -5,16 +5,16 @@
   font-display: swap;
 }
 
-.scope {
-  --background: #f8f5ee;
+.scope, :global(.public-product) {
+  --background: #fffaf3;
   --surface: #ffffff;
-  --surface-secondary: #eee8de;
-  --text: #241916;
+  --surface-secondary: #f3eadc;
+  --text: #100d0b;
   --text-secondary: #6e645e;
   --inverse: #ffffff;
-  --brand: #c51b29;
-  --brand-hover: #981520;
-  --brand-active: #78121b;
+  --brand: #b83e08;
+  --brand-hover: #943000;
+  --brand-active: #722400;
   --border: #e6dfd6;
   --control-border: #82766f;
   --focus: #174fac;
@@ -24,7 +24,7 @@
   --disabled: #615954;
   --scrim: rgb(36 25 22 / 58%);
   --heading: var(--text);
-  --accent: #c51b29;
+  --accent: #b83e08;
   --selection: #faeee7;
   --promo: #241916;
   --cream: #fbf7f0;
@@ -63,25 +63,16 @@
   color-scheme: light;
 }
 
-:global([data-winter="on"]) :is(.scope, .winterPalette) {
-  --surface: #ffffff;
-  --cream: #fbf7f0;
-  --accent: #c51b29;
-  --background: #f2f5f2;
-  --surface-secondary: #e3ebe4;
-  --text: #20342a;
-  --heading: #244536;
-  --text-secondary: #516359;
-  --brand: #78121b;
-  --brand-hover: #631019;
-  --brand-active: #4e0d14;
-  --promo: #78121b;
-  --selection: #e3ebe4;
-  --border: #c8d4ca;
-  --control-border: #63786a;
-  --focus: #12604c;
-  --disabled: #536158;
-  --scrim: rgb(25 44 33 / 56%);
+:global([data-winter="on"]) :is(.scope, .winterPalette, :global(.public-product)) {
+ --background:#fff8ee;--surface:#fffdf9;--surface-secondary:#f3e9db;--cream:#fff8ee;
+ --text:#100d0b;--heading:#100d0b;--text-secondary:#68584d;--accent:#b91c24;
+ --brand:#8c1019;--brand-hover:#6b0c13;--brand-active:#51080e;--promo:#8c1019;
+ --selection:#f7e7e1;--border:#dacdbf;--control-border:#8b796a;--focus:#18576c;--disabled:#6c5a50;--scrim:rgb(16 13 11 / 65%);
+}
+.scope, :global(.public-product) {
+ --text-primary:var(--text);--text-muted:var(--text-secondary);--text-on-dark:#fff8ee;--text-on-accent:#fff;
+ --surface-primary:var(--surface);--surface-inverse:#100d0b;--interactive:var(--brand);
+ --glass-surface:rgb(255 250 243 / 94%);--glass-border:rgb(104 88 77 / 25%);
 }
 
 @media (prefers-reduced-motion: reduce) {

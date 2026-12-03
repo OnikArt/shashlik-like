@@ -6,6 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import pg from "pg";
+import { createCustomerApi } from "./customer-auth.js";
+import { optimizedImage, coalesceImage, uploadVariants, imageWidths, imageFormats } from "./images.js";
 import { availableOrderTransitions, legacyOrderStatuses, orderStatusLabels, orderStatuses, orderStatusTimestamp } from "./order-status.js";
 import { AddressValidationError, validateDeliveryAddress } from "./address-service.js";
 import { applyPromotion, sanitizePromotion } from "./promotions.js";
@@ -687,6 +689,7 @@ async function initializeStore() {
           created_at timestamptz NOT NULL DEFAULT now()
         )
       `);
+      await client.query(readFileSync(path.join(rootDir,"scripts/migrations/2026-12-03-media-variants.sql"),"utf8"));
       const idempotencySchema = await client.query("SELECT to_regclass('order_idempotency') AS table_name");
       if (!idempotencySchema.rows[0]?.table_name) {
         throw new Error("Order idempotency schema is missing; apply the reviewed SQL migration before starting this version");
@@ -1122,6 +1125,8 @@ function publicOrderDto(order, store) {
   const productsById = new Map((store?.products || []).map((product) => [product.id, product]));
   return {
     orderNumber: order.orderNumber,
+    viewedAt: order.viewedAt || "",
+    history: (store.orderStatusHistory || []).filter(e=>e.orderId===order.id).map(e=>({status:e.toStatus,at:e.changedAt,kind:e.kind||"status"})),
     orderType: order.orderType || "regular",
     scheduledDate: order.scheduledDate || "",
     scheduledTime: order.scheduledTime || "",
@@ -1139,6 +1144,7 @@ function publicOrderDto(order, store) {
     deliveringAt: order.deliveringAt,
     completedAt: order.completedAt,
     cancelledAt: order.cancelledAt,
+    reorderItems: order.items.map(item=>({productId:item.productId,quantity:item.quantity,option:item.option||"",addons:item.addons.map(a=>a.id),modifiers:(item.modifiers||[]).map(g=>({groupId:g.groupId,optionIds:g.options.map(o=>o.id)})),onionChoice:item.onionChoice||""})),
     items: order.items.map((item) => ({
       productId: item.productId,
       name: item.name,
@@ -1283,7 +1289,7 @@ const analyticsEventNames = new Set([
   "page_view", "menu_view", "category_view", "product_view", "add_to_cart", "remove_from_cart",
   "cart_opened", "checkout_started", "address_selected", "checkout_error", "order_created",
   "order_tracking_opened", "order_completed", "promo_applied", "fulfillment_selected",
-  "view_item", "begin_checkout", "purchase", "preorder_page_view", "preorder_start",
+  "view_item", "begin_checkout", "purchase", "reorder", "profile_login_success", "preorder_page_view", "preorder_start",
   "preorder_slot_selected", "preorder_submit", "preorder_success", "preorder_error"
 ]);
 
@@ -1428,7 +1434,7 @@ function ensurePermission(user, res, permission) {
 
 function adminBootstrap(store, currentUser) {
   const permissions = userPermissions(currentUser);
-  const { telegramLinks, telegramGroupLinks, telegramUpdateOffset, telegramOutbox, maxOutbox, analyticsEvents, users, auditLog, ...safeStore } = store;
+  const { telegramLinks, telegramGroupLinks, telegramUpdateOffset, telegramOutbox, maxOutbox, analyticsEvents, users, auditLog, customerAccounts, customerSessions, customerDevices, customerChallenges, ...safeStore } = store;
   return {
     ...safeStore,
     preorderAvailability: preorderAvailability(store, Date.now(), true),
@@ -2300,6 +2306,7 @@ async function sendHealth(res) {
     status: ready ? "ok" : initializing ? "starting" : "unavailable",
     ready,
     service: "shashlik-like",
+    release: "product-profile-1",
     storage: storageBackend,
     checks,
     notifications: {
@@ -2311,6 +2318,8 @@ async function sendHealth(res) {
     uptime: Math.round(process.uptime())
   });
 }
+
+const customerApi = createCustomerApi({mutate:mutateStore,read:readStore,send,readJson,publicOrderDto,secret:tokenSecret,production:isProduction,siteOrigin:publicSiteOrigin,rateLimit:enforceRateLimit});
 
 async function api(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/health") {
@@ -2325,17 +2334,31 @@ async function api(req, res, url) {
     });
   }
 
+  if (await customerApi(req,res,url)) return;
+
   const mediaMatch = url.pathname.match(/^\/api\/media\/([a-f0-9-]{36})$/);
-  if (req.method === "GET" && mediaMatch && databasePool) {
-    const result = await databasePool.query("SELECT content_type, bytes FROM app_media WHERE id = $1", [mediaMatch[1]]);
-    if (!result.rowCount) return notFound(res);
-    res.writeHead(200, {
-      "content-type": result.rows[0].content_type,
-      "cache-control": "public, max-age=31536000, immutable",
-      "x-content-type-options": "nosniff"
-    });
-    res.end(result.rows[0].bytes);
-    return;
+  const uploadMatch = url.pathname.match(/^\/api\/images\/uploads\/([A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp))$/);
+  if(req.method === "GET" && ((mediaMatch && databasePool) || uploadMatch)) {
+    const width=Number(url.searchParams.get("w")||0),format=url.searchParams.get("format")||"webp";
+    if(width && (!imageWidths.includes(width)||!imageFormats.includes(format)))return send(res,400,{error:"Неподдерживаемый размер изображения"});
+    const id=mediaMatch?.[1]||uploadMatch[1],etag=`"${id}-${width}-${format}"`;
+    if(req.headers["if-none-match"]===etag){res.writeHead(304,{etag,"cache-control":"public, max-age=31536000, immutable"});res.end();return;}
+    try {
+      let bytes,type;
+      if(mediaMatch){
+        if(width){const found=await databasePool.query("SELECT bytes FROM app_media_variants WHERE media_id=$1 AND width=$2 AND format=$3",[id,width,format]);bytes=found.rows[0]?.bytes;type="image/"+format;}
+        if(!bytes){
+          const original=await databasePool.query("SELECT content_type,bytes FROM app_media WHERE id=$1",[id]);if(!original.rowCount)return notFound(res);
+          if(width){if(!enforceRateLimit(req,res,"image-decode",80,60000))return;bytes=await coalesceImage(id+width+format,async()=>{const output=await optimizedImage(original.rows[0].bytes,width,format);await databasePool.query("INSERT INTO app_media_variants(media_id,width,format,bytes) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING",[id,width,format,output]);return output;});type="image/"+format;}
+          else {bytes=original.rows[0].bytes;type=original.rows[0].content_type;}
+        }
+      } else {
+        const originalPath=path.join(rootDir,"public/uploads",id),variantPath=originalPath+`.w${width}.${format}`;
+        if(width&&existsSync(variantPath)){bytes=await readFile(variantPath);type="image/"+format;}
+        else {if(!existsSync(originalPath))return notFound(res);const original=await readFile(originalPath);if(!width){bytes=original;type="image/"+(id.endsWith('.png')?'png':id.endsWith('.webp')?'webp':'jpeg');}else {if(!enforceRateLimit(req,res,"image-decode",80,60000))return;bytes=await coalesceImage(id+width+format,async()=>{const output=await optimizedImage(original,width,format);await writeFile(variantPath,output);return output;});type="image/"+format;}}
+      }
+      res.writeHead(200,{"content-type":type,"content-length":bytes.length,"cache-control":"public, max-age=31536000, immutable",etag,"x-content-type-options":"nosniff"});res.end(bytes);return;
+    } catch {return send(res,404,{error:"Изображение недоступно"});}
   }
 
   const store = await readStore();
@@ -2619,6 +2642,28 @@ async function api(req, res, url) {
     return send(res, 200, adminBootstrap(store, adminUser));
   }
 
+  const noteMatch=url.pathname.match(/^\/api\/admin\/orders\/([^/]+)\/note$/);
+  if(req.method==="PUT"&&noteMatch){
+    if(!ensurePermission(adminUser,res,"orders.manage"))return;
+    const payload=await readJson(req);
+    const result=await mutateStore(async fresh=>{const order=fresh.orders.find(o=>o.id===noteMatch[1]);if(!order)return {notFound:true,changed:false};order.internalNote=String(payload.note||"").trim().slice(0,1000);order.updatedAt=new Date().toISOString();return {ok:true};});
+    return send(res,result.notFound?404:200,result);
+  }
+
+  const viewedMatch = url.pathname.match(/^\/api\/admin\/orders\/([^/]+)\/viewed$/);
+  if (req.method === "POST" && viewedMatch) {
+    if (!ensurePermission(adminUser,res,"orders.view")) return;
+    const result = await mutateStore(async fresh => {
+      const order=fresh.orders.find(o=>o.id===viewedMatch[1]);
+      if(!order)return {notFound:true,changed:false};
+      if(order.viewedAt)return {viewedAt:order.viewedAt,changed:false};
+      order.viewedAt=new Date().toISOString();order.updatedAt=order.viewedAt;
+      fresh.orderStatusHistory.push({id:crypto.randomUUID(),orderId:order.id,fromStatus:order.status,toStatus:order.status,kind:"viewed",changedAt:order.viewedAt,changedByUserId:adminUser.id,source:"admin"});
+      return {viewedAt:order.viewedAt};
+    });
+    return send(res,result.notFound?404:200,result);
+  }
+
   if (req.method === "PUT" && url.pathname === "/api/admin/preorders") {
     if (!ensurePermission(adminUser, res, "settings.manage")) return;
     try {
@@ -2681,12 +2726,15 @@ async function api(req, res, url) {
           ? "webp"
           : "";
     if (!detectedType || detectedType !== match[1]) return send(res, 400, { error: "Содержимое файла не соответствует формату изображения" });
+    let variants;
+    try {variants=await uploadVariants(buffer);}catch{return send(res,400,{error:"Не удалось прочитать изображение. Максимум 40 мегапикселей"});}
     if (databasePool) {
       const mediaId = crypto.randomUUID();
-      await databasePool.query(
-        "INSERT INTO app_media (id, content_type, bytes) VALUES ($1, $2, $3)",
-        [mediaId, `image/${detectedType}`, buffer]
-      );
+      const client=await databasePool.connect();
+      try {await client.query("BEGIN");await client.query("INSERT INTO app_media (id,content_type,bytes) VALUES($1,$2,$3)",[mediaId,`image/${detectedType}`,buffer]);
+        for(const v of variants)await client.query("INSERT INTO app_media_variants(media_id,width,format,bytes) VALUES($1,$2,$3,$4)",[mediaId,v.width,v.format,v.bytes]);
+        await client.query("COMMIT");
+      } catch(error){await client.query("ROLLBACK");throw error;}finally{client.release();}
       return send(res, 201, { url: `/api/media/${mediaId}` });
     }
     const extension = detectedType === "jpeg" ? "jpg" : detectedType;
@@ -2694,6 +2742,7 @@ async function api(req, res, url) {
     await mkdir(uploadsDir, { recursive: true });
     const fileName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${extension}`;
     await writeFile(path.join(uploadsDir, fileName), buffer);
+    for(const v of variants)await writeFile(path.join(uploadsDir,fileName)+`.w${v.width}.${v.format}`,v.bytes);
     return send(res, 201, { url: `/uploads/${fileName}` });
   }
 
@@ -3242,6 +3291,7 @@ const mimeTypes = {
   ".woff": "font/woff",
   ".woff2": "font/woff2",
   ".json": "application/json; charset=utf-8",
+  ".avif": "image/avif",
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".xml": "application/xml; charset=utf-8"
 };
@@ -3264,7 +3314,7 @@ async function staticFile(req, res, url) {
   ];
   for (const candidate of candidates) {
     const resolved = path.resolve(candidate);
-    if (!resolved.startsWith(distDir) && !resolved.startsWith(publicDir)) continue;
+    if (![distDir,publicDir].some(dir=>resolved===dir||resolved.startsWith(dir+path.sep))) continue;
     try {
       const info = await stat(resolved);
       if (!info.isFile()) continue;
@@ -3299,7 +3349,8 @@ const server = createServer(async (req, res) => {
     if (url.pathname.startsWith("/api/") && requestOrigin && isAllowedCorsOrigin(requestOrigin)) {
       res.setHeader("access-control-allow-origin", requestOrigin);
       res.setHeader("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
-      res.setHeader("access-control-allow-headers", "authorization, content-type, idempotency-key");
+      res.setHeader("access-control-allow-headers", "authorization, content-type, idempotency-key, x-customer-action");
+      res.setHeader("access-control-allow-credentials", "true");
       res.setHeader("access-control-max-age", "86400");
       res.setHeader("vary", "Origin");
     }
@@ -3335,7 +3386,7 @@ const server = createServer(async (req, res) => {
       await sendHealth(res);
       return;
     }
-    if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/order/") || url.pathname === "/checkout" || url.pathname === "/cart") {
+    if (url.pathname.startsWith("/profile") || url.pathname.startsWith("/admin") || url.pathname.startsWith("/order/") || url.pathname === "/checkout" || url.pathname === "/cart") {
       res.setHeader("x-robots-tag", "noindex, nofollow, noarchive");
     }
     if (url.pathname.startsWith("/api/")) {

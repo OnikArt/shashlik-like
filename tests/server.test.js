@@ -63,14 +63,17 @@ async function request(path, init = {}) {
   return { response, body };
 }
 
+let cachedAdminToken;
 async function login() {
+  if(cachedAdminToken) return cachedAdminToken;
   const result = await request("/api/admin/login", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ login: "admin", password: adminPassword })
   });
   assert.equal(result.response.status, 200);
-  return result.body.token;
+  cachedAdminToken=result.body.token;
+  return cachedAdminToken;
 }
 
 test("health endpoints confirm that the service, frontend and store are available", async () => {

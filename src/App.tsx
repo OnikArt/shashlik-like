@@ -1,3 +1,5 @@
+import { Account } from "./account/Account";
+import type { CustomerOrder } from "./account/Account";
 import storefront from "./components/storefront.module.css";
 import { EditionLogo } from "./components/BrandLogo";
 import { AdminPreorders, NewYearContent, OrderModeBar, OrderModeContext, PreorderPromo, SlotPicker, useOrderMode, dateLabel } from "./preorders/Preorders";
@@ -269,6 +271,8 @@ type Attribution = {
 };
 
 type Order = {
+  internalNote?: string;
+  viewedAt?: string;
   orderType?: "regular" | "new_year";
   scheduledDate?: string;
   scheduledTime?: string;
@@ -324,6 +328,8 @@ type Order = {
 };
 
 type TrackingOrder = {
+  viewedAt?: string;
+  history?: Array<{status:string;at:string;kind:string}>;
   orderType?: "regular" | "new_year";
   scheduledDate?: string;
   scheduledTime?: string;
@@ -904,8 +910,7 @@ function App() {
   const { data, error, reload } = useBootstrap();
   const orderMode = useOrderMode(trackEvent);
   const regularCart = useCart(data);
-  const preorderCart = useCart(data, "shashlik-preorder-cart");
-  const cart = orderMode.mode === "new_year" ? preorderCart : regularCart;
+  const cart = regularCart;
   const location = useLocation();
   const navigationType = useNavigationType();
   const initialNavigation = useRef(true);
@@ -935,7 +940,7 @@ function App() {
     location.pathname === "/cart" ||
     location.pathname === "/checkout" ||
     location.pathname === "/order-success" ||
-    location.pathname === "/new-year";
+    location.pathname === "/new-year" || location.pathname === "/profile";
   const activeOrder = useActiveOrder(!isAdmin && !isOrderPage);
 
   useRouteMetadata(location.pathname, data);
@@ -970,37 +975,6 @@ function App() {
     );
     return () => window.cancelAnimationFrame(frame);
   }, [location.key, navigationType]);
-
-  useEffect(() => {
-    let observer: IntersectionObserver | null = null;
-    const frame = window.requestAnimationFrame(() => {
-      const elements = Array.from(
-        document.querySelectorAll<HTMLElement>(
-          ".production-section, .home-bottom-grid, .menu-products-section, .product-related, .delivery-kiosks, .about-values, .about-brand-photo, .contacts-logistics, .contacts-kiosks, .order-status-details, .order-status-support, .admin-work > section, .admin-dashboard > *",
-        ),
-      );
-      if (!("IntersectionObserver" in window)) return;
-      const nextObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-revealed");
-            nextObserver.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -8%", threshold: 0.08 },
-      );
-      observer = nextObserver;
-      elements.forEach((element) => {
-        element.classList.add("reveal-section");
-        nextObserver.observe(element);
-      });
-    });
-    return () => {
-      window.cancelAnimationFrame(frame);
-      observer?.disconnect();
-    };
-  }, [location.pathname, data]);
 
   const addToCart = (
     product: Product,
@@ -1049,9 +1023,11 @@ function App() {
       {!isAdmin && !usesHomeDesign && activeOrder && (
         <ActiveOrderIndicator order={activeOrder} />
       )}
-      <div className="delivery-content">
+      <div className={isAdmin ? "delivery-content" : "delivery-content public-product"}>
         {!isAdmin && !isOrderPage && location.pathname !== "/order-success" && <OrderModeBar />}
         <Routes>
+          <Route path="/profile" element={<InformationPage data={data} title="Профиль" cartCount={cart.count} cartTotal={cart.subtotal} onCartOpen={()=>setDrawerOpen(true)} activeOrder={activeOrder}><Account onRepeat={(order:CustomerOrder)=>{for(const item of order.reorderItems||[]){const product=data.products.find(p=>p.id===item.productId&&p.isActive&&p.isAvailable);if(product)cart.add(product,item.quantity,item.option,item.addons,item.modifiers,item.onionChoice);}setDrawerOpen(true);trackEvent("reorder");setToast("Проверьте актуальные цены и дополнения в корзине");}}/></InformationPage>}/>
+
           <Route path="/new-year" element={<InformationPage data={data} title="Новогодний предзаказ" cartCount={cart.count} cartTotal={cart.subtotal} onCartOpen={()=>setDrawerOpen(true)} activeOrder={activeOrder}><NewYearContent /></InformationPage>}/>
           <Route
             path="/"
@@ -1272,6 +1248,7 @@ function useRouteMetadata(pathname: string, data: Bootstrap | null) {
     const privateRoute =
       pathname.startsWith("/order/") ||
       pathname.startsWith("/admin") ||
+      pathname === "/profile" ||
       pathname === "/checkout" ||
       pathname === "/cart" ||
       pathname === "/order-success";
@@ -1307,6 +1284,7 @@ function useRouteMetadata(pathname: string, data: Bootstrap | null) {
       ],
     };
     const privateMetadata: Record<string, [string, string]> = {
+      "/profile": ["Профиль | Шашлык Лайк", "Ваши заказы и предзаказы."],
       "/cart": ["Корзина | Шашлык Лайк", "Корзина заказа Шашлык Лайк."],
       "/checkout": [
         "Оформление заказа | Шашлык Лайк",
@@ -1457,7 +1435,8 @@ function OrderStageIcon({ kind }: { kind: OrderStageKind }) {
 }
 
 function statusMessage(order: TrackingOrder) {
-  if (order.status === "new") return "Ожидает подтверждения";
+  if(order.status === "new") return order.viewedAt ? "Заказ просмотрен сотрудником" : "Ожидает рассмотрения";
+  if(order.status === "accepted" && order.orderType === "new_year") return "Предзаказ подтверждён и запланирован";
   if (order.status === "accepted") return "Заказ принят";
   if (order.status === "preparing") return "Готовим ваш заказ";
   if (order.status === "ready")
@@ -1725,19 +1704,18 @@ function HomeReboot({ data, onAdd, cartCount, cartTotal, onCartOpen, activeOrder
     <HomeHeader settings={data.settings} cartCount={cartCount} cartTotal={cartTotal} onCartOpen={onCartOpen} activeOrder={activeOrder} />
     <main>
       <GrillHero winter={winter} deliveryPrice={deliveryPrice} freeFrom={freeDeliveryFrom}
-        preorders={data.newYearPreorders?.enabled}
+        preorders={true}
         promo={sitePromo} productLink={pork ? `/product/${pork.slug}` : undefined} />
       <div className={editionTokens.scope + " " + storefront.flow}><div className={storefront.wrap}>
-        <PreorderPromo />
         <section aria-labelledby="home-categories">
           <div className={storefront.head}><h2 id="home-categories">Выберите блюда</h2><Link to="/menu">Всё меню <ArrowRight size={16}/></Link></div>
           <div className={storefront.categories}>{groups.map(({category, products}) =>
             <Link className={storefront.category} key={category.id} to={`/menu?category=${encodeURIComponent(category.id)}`}>
-              <ProductPhoto src={productDisplayImage(products[0])} sizes="96px" width={96} height={72} alt="" loading="lazy"/>
+              <ProductPhoto src={productDisplayImage(products[0])} sizes="(max-width:700px) 65vw, 360px" width={640} height={480} alt="" loading="lazy"/>
               <span><strong>{category.name}</strong><small>{categoryPriceLabel(products)}</small></span>
             </Link>)}</div>
         </section>
-        {!!recommendations.length && <section aria-labelledby="home-recommendations">
+        {!!recommendations.length && <section className={storefront.shelf} aria-labelledby="home-recommendations">
           <div className={storefront.head}><h2 id="home-recommendations">Рекомендуем попробовать</h2></div>
           <div className={catalog.grid}>{recommendations.map(product => <ProductCard key={product.id} product={product} data={data}
             onAdd={onAdd} favorite={favorites.includes(product.id)} onFavorite={toggleFavorite}/>)}</div>
@@ -1751,8 +1729,7 @@ function HomeReboot({ data, onAdd, cartCount, cartTotal, onCartOpen, activeOrder
             }}>Скопировать промокод</CatalogButton>
             <p role="status">{copyStatus}</p></div>}
         </section>
-        {winter && <section className={storefront.season}><h2>Блюда на углях к праздничному столу</h2>
-          <div><p>Выберите шашлык, люля-кебаб и дополнения к зимнему ужину.</p><Link to="/menu">Смотреть меню</Link></div></section>}
+        <PreorderPromo />
         <section className={storefront.story}>
           <img src="/assets/grill-pork-480.jpg" srcSet="/assets/grill-pork-480.jpg 480w, /assets/grill-pork-900.jpg 900w" sizes="(max-width: 690px) 90vw, 50vw" width={900} height={600}
             alt="Свиная шея на лаваше с луком и зеленью" loading="lazy" decoding="async"/>
@@ -2686,7 +2663,7 @@ function HomeFooter({ settings }: { settings: Settings }) {
     <div className={storefront.foot}>
       <div><Link to="/" aria-label="На главную"><EditionLogo winter={enabled}/></Link>
         <strong>Шашлык Лайк × ШашлычОК</strong><small>© {new Date().getFullYear()} · Воронеж</small></div>
-      <nav aria-label="Разделы сайта"><Link to="/menu">Меню</Link><Link to="/promotions">Акции</Link>
+      <nav aria-label="Разделы сайта"><Link to="/profile">Профиль и заказы</Link><Link to="/new-year">Новогодний предзаказ</Link><Link to="/menu">Меню</Link><Link to="/promotions">Акции</Link>
         <Link to="/delivery">Доставка и самовывоз</Link><Link to="/favorites">Избранное</Link>
         <Link to="/about">О нас</Link><Link to="/contacts">Контакты</Link></nav>
       <div><strong>Вопросы о заказе</strong>
@@ -3553,6 +3530,7 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
       pendingOrder.current = { key: crypto.randomUUID(), body };
     }
     try {
+      if(isPreorder)trackEvent("preorder_submit",{orderType:"new_year"});
       const response = await apiFetch("/api/orders", {
         method: "POST",
         headers: { "content-type": "application/json", "Idempotency-Key": pendingOrder.current.key },
@@ -3647,6 +3625,7 @@ function Checkout({ data, cart, onCartOpen, activeOrder }: CommercePageProps) {
           </div>
           <form className="checkout-grid" onSubmit={submit}>
             <div className="form-panel checkout-form-card">
+              <section className="checkout-step order-mode-options"><h2>Когда получить заказ</h2><div className="segmented"><button type="button" aria-pressed={!isPreorder} onClick={()=>orderMode.setMode("regular")}>Обычный заказ</button><button type="button" aria-pressed={isPreorder} onClick={orderMode.start}>Предзаказ на дату</button></div></section>
               {isPreorder && <section className="checkout-step"><SlotPicker fulfillment={deliveryType}/></section>}
               <section className="checkout-step checkout-step-fulfillment" aria-labelledby="checkout-fulfillment-title">
               <h2 id="checkout-fulfillment-title">Способ получения</h2>
@@ -3904,8 +3883,11 @@ function Success({
         <section><div className="success-mark">
           <Check />
         </div>
-        <h1>Заказ принят</h1>
+        <h1>Заказ получен</h1>
+        <p>Заказ сохранён и ожидает подтверждения сотрудником.</p>
         {lastOrder && <OrderSchedule order={lastOrder}/>}
+        <p>Вы сможете проверить статус предзаказа в разделе «Профиль». Там доступны активные заказы, предстоящие предзаказы и история покупок. Для входа используйте номер телефона, указанный при оформлении. На ранее подтверждённом устройстве доступен быстрый вход по последним четырём цифрам номера.</p>
+        <Link to="/profile">Открыть профиль <ArrowRight size={18}/></Link>
         <p>
           Мы получили ваш заказ и передали его команде. Оплата производится при
           получении.
@@ -3972,7 +3954,8 @@ function orderHeroCopy(order: TrackingOrder) {
       accent: "создан",
       lead: "Мы получили заказ. Как только команда подтвердит его, статус обновится автоматически.",
     };
-  if (["accepted", "preparing"].includes(order.status))
+  if(order.status === "accepted") return {title:"Заказ",accent:order.orderType === "new_year" ? "запланирован" : "подтверждён",lead:order.orderType === "new_year" ? "Предзаказ подтверждён сотрудником. Приготовим к назначенному времени." : "Заказ подтверждён. Следите за началом приготовления здесь."};
+  if (order.status === "preparing")
     return {
       title: "Ваш заказ",
       accent: "готовится",
@@ -5408,6 +5391,8 @@ function AdminOrders({
 }) {
   const [status, setStatus] = useState("active");
   const [kind, setKind] = useState("all");
+  const [scheduledFilter,setScheduledFilter]=useState("");
+  const [pointFilter,setPointFilter]=useState("");
   const [selected, setSelected] = useState<Order | null>(null);
   useEffect(() => {
     if (!selected) return;
@@ -5417,6 +5402,8 @@ function AdminOrders({
   const normalized = query.trim().toLowerCase();
   const filtered = admin.orders.filter((order) => {
     if (kind !== "all" && (order.orderType || "regular") !== kind) return false;
+    if(scheduledFilter && order.scheduledDate!==scheduledFilter)return false;
+    if(pointFilter && order.pickupPointId!==pointFilter)return false;
     const matchesStatus =
       status === "active"
         ? !order.archivedAt
@@ -5426,7 +5413,7 @@ function AdminOrders({
     const haystack =
       `${order.orderNumber} ${order.customerName} ${order.phone} ${order.address} ${order.items.map((item) => item.name).join(" ")}`.toLowerCase();
     return matchesStatus && (!normalized || haystack.includes(normalized));
-  });
+  }).sort((a,b)=>kind==="new_year" ? ((a.scheduledDate||"")+(a.scheduledTime||"")).localeCompare((b.scheduledDate||"")+(b.scheduledTime||"")) : b.createdAt.localeCompare(a.createdAt));
   return (
     <>
       <AdminSectionHero
@@ -5434,7 +5421,7 @@ function AdminOrders({
         title="ЗАКАЗЫ"
         text="Принимайте и контролируйте реальные заказы. Статусы синхронизируются с клиентской страницей."
       />
-      <div className="admin-filter-row" aria-label="Фильтр заказов">
+      <div className="admin-filter-row" aria-label="Фильтр заказов"><label>Дата получения<input type="date" value={scheduledFilter} onChange={e=>setScheduledFilter(e.target.value)}/></label><label>Самовывоз<select value={pointFilter} onChange={e=>setPointFilter(e.target.value)}><option value="">Все точки</option>{admin.pickupPoints.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><span>Заказов: {filtered.length}</span>
         <label>Тип заказа <select aria-label="Тип заказа" value={kind} onChange={e=>setKind(e.target.value)}><option value="all">Все заказы</option><option value="new_year">Новогодние</option><option value="regular">Обычные</option></select></label>
         <button
           className={status === "active" ? "active" : ""}
@@ -5618,8 +5605,11 @@ function AdminOrderDialog({
   save: (url: string, init?: RequestInit) => Promise<void>;
   onClose: () => void;
 }) {
+  const viewedOrder = useRef("");
+  useEffect(()=>{if(viewedOrder.current===order.id)return;viewedOrder.current=order.id;void save(`/api/admin/orders/${order.id}/viewed`,{method:"POST",body:"{}"});},[order.id]);
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [internalNote,setInternalNote]=useState(order.internalNote||"");
   const [draft, setDraft] = useState<OrderEditDraft>(() =>
     orderEditDraft(order),
   );
@@ -5760,6 +5750,7 @@ function AdminOrderDialog({
           <div>
             <p>Заказ</p>
             <h3 id="order-dialog-title">#{order.orderNumber}</h3>
+            {can(admin,"orders.manage")&&<details><summary>Внутренний комментарий</summary><label>Виден только сотрудникам<textarea value={internalNote} maxLength={1000} onChange={e=>setInternalNote(e.target.value)}/></label><button type="button" onClick={()=>void save(`/api/admin/orders/${order.id}/note`,{method:"PUT",body:JSON.stringify({note:internalNote})})}>Сохранить комментарий</button></details>}
             <OrderSchedule order={order} />
             <small>{new Date(order.createdAt).toLocaleString("ru-RU")}</small>
           </div>

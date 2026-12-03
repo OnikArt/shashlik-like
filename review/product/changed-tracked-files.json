@@ -1,0 +1,21 @@
+[
+  ".env.example",
+  "index.html",
+  "public/robots.txt",
+  "public/site.webmanifest",
+  "server/images.js",
+  "server/server.js",
+  "src/App.tsx",
+  "src/catalog/ProductPhoto.tsx",
+  "src/catalog/catalog.module.css",
+  "src/components/BrandLogo.tsx",
+  "src/components/GrillHeader.tsx",
+  "src/components/GrillHero.tsx",
+  "src/components/grill.module.css",
+  "src/components/storefront.module.css",
+  "src/design-system/tokens.module.css",
+  "src/main.tsx",
+  "src/preorders/Preorders.tsx",
+  "src/preorders/preorders.module.css",
+  "tests/server.test.js"
+]
