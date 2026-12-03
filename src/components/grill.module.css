@@ -45,7 +45,7 @@
   .header .dock { position:fixed; bottom:0; inset-inline:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding-bottom:env(safe-area-inset-bottom); background:var(--glass-surface); border-top:1px solid var(--glass-border); }
   .dock a,.dock button { display:flex; align-items:center; justify-content:center; flex-direction:column; min-height:56px; gap:2px; padding:4px; font:var(--caption); color:var(--text); }
   .dock [aria-current=page] { color:var(--brand); }
-  :global(.delivery-content):has(.dock) { padding-bottom:calc(56px + env(safe-area-inset-bottom)); }
+  :global(.delivery-content):has(.dock) { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
   .spread{display:block;min-height:680px;padding-block:30px 320px}.copy{max-width:none}.copy .kicker{font-size:11px;margin-bottom:16px}.copy h1{font-size:clamp(36px,10.7vw,46px);line-height:1.04;letter-spacing:-.045em}.copy h1 br{display:none}.copy h1 em{display:block}.copy .lead{font-size:15px;margin:18px 0 20px;max-width:37ch}.figure{inset:auto -16px 0;height:340px}.food::after{background:linear-gradient(180deg,#100d0b 0%,transparent 50%)}.figure figcaption{right:16px;bottom:16px;font-size:12px}.ctas{gap:4px 18px}.ctas a{font-size:13px}.ctas a:first-child{padding-inline:16px}.offer>div{display:grid;gap:0;padding-block:10px}.offer a{font-size:12px}.offer strong{font-size:24px}
   .header .brand { font-size:1rem; }
   .brand img { width:54px; height:54px; }
@@ -73,6 +73,7 @@
 }
 
 .count{position:absolute;top:3px;left:calc(50% + 6px);display:grid;place-items:center;min-width:17px;height:17px;border-radius:9px;background:var(--brand);color:#fff;font-size:10px;padding-inline:3px}.dock a{position:relative}.dock [aria-current=page]{background:var(--selection);border-radius:8px;font-weight:750}.dock{gap:4px;padding-inline:8px;padding-top:6px}.dock a{padding:6px 0 4px}.brand img{border-radius:50%}.desktopNav{gap:4px}.brand{letter-spacing:-.04em}.mobileLinks a{border-bottom:1px solid var(--border)}
-@supports(backdrop-filter:blur(16px)){.header,.header .dock{backdrop-filter:blur(16px) saturate(1.2)}}
+/* A filter on the header captures fixed descendants; keep the dock viewport-fixed. */
+@supports(backdrop-filter:blur(16px)){.bar,.header .dock{backdrop-filter:blur(16px) saturate(1.2)}}
 @media(max-width:1100px) and (min-width:960px){.brand span{display:none}.desktopNav>a{font-size:13px;padding-inline:5px}}
 @media(max-width:700px){.header .cart{display:none!important}.bar{min-height:70px}.brand img{width:52px;height:52px}.brand span{font-size:14px}.header .dock{z-index:100}.dock a,.dock button{min-height:54px}.dock a{font-size:11px}}

@@ -19,7 +19,7 @@ export function Account({onRepeat}:{onRepeat:(order:CustomerOrder)=>void}){
   if(type==='start'){const next=await request('challenge',{name,phone});setChallenge(next.challengeId);setCode('');}
   if(type==='verify')setSession(await request('verify',{challengeId:challenge,code}));
   if(type==='quick')setSession(await request('quick-login',{lastFour}));
-  if(type==='logout'){await request('logout',{});localStorage.removeItem('recentOrders');localStorage.removeItem('last-order');setGuest([]);setOther(false);await refresh();}
+  if(type==='logout'){await request('logout',{});localStorage.removeItem('recentOrders');localStorage.removeItem('last-order');localStorage.removeItem('activeOrderTrackingToken');window.dispatchEvent(new CustomEvent('active-order-changed'));setGuest([]);setOther(false);await refresh();}
  }catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  if(!session)return <section className={s.loading} role="status">{error||'Открываем профиль…'}{error&&<button onClick={()=>void refresh()}>Повторить</button>}</section>;
  const orders=session.profile?.orders||guest;

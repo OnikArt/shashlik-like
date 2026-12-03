@@ -54,7 +54,8 @@ export function OrderModeBar() {
 export function PreorderPromo({compact=false}:{compact?:boolean}) {
   const state=useContext(OrderModeContext);
 
-  return <section className={tokens.scope+' '+s.promo} data-compact={compact} aria-labelledby={compact?'preorder-catalog-title':'preorder-home-title'}>
+  return <section className={tokens.scope+' '+s.promo} data-surface="inverse" data-compact={compact} aria-labelledby={compact?'preorder-catalog-title':'preorder-home-title'}>
+    {!compact&&<picture className={s.promoPhoto}><source type="image/avif" srcSet="/assets/grill-promo-640.avif 640w, /assets/grill-promo-1280.avif 1280w" sizes="(max-width:700px) 100vw, 50vw"/><img src="/assets/grill-promo-1280.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"/></picture>}
     <div><p><Snowflake size={16}/>К праздничному столу</p><h2 id={compact?'preorder-catalog-title':'preorder-home-title'}>{state.availability.enabled ? "Принимаем новогодние заказы!" : "К новогоднему столу"}</h2>
     {!compact&&<p>Выберите блюда сейчас и удобное время получения. Доступные интервалы проверим при оформлении.</p>}</div>
     <Link to="/new-year">Оформить предзаказ <ArrowRight size={18}/></Link>

@@ -1,0 +1,115 @@
+[
+  {
+    "name": "dock",
+    "width": 320,
+    "count": 4,
+    "bottom": 900,
+    "height": 61,
+    "viewport": 900,
+    "padding": 68
+  },
+  {
+    "name": "secondary-menu/Escape/focus",
+    "width": 320,
+    "links": [
+      "/promotions",
+      "/delivery",
+      "/delivery#kiosks",
+      "/about",
+      "/new-year",
+      "/favorites",
+      "/contacts",
+      "tel:+79092118211",
+      "tel:+79956691242"
+    ]
+  },
+  {
+    "name": "dock",
+    "width": 375,
+    "count": 4,
+    "bottom": 900,
+    "height": 61,
+    "viewport": 900,
+    "padding": 68
+  },
+  {
+    "name": "secondary-menu/Escape/focus",
+    "width": 375,
+    "links": [
+      "/promotions",
+      "/delivery",
+      "/delivery#kiosks",
+      "/about",
+      "/new-year",
+      "/favorites",
+      "/contacts",
+      "tel:+79092118211",
+      "tel:+79956691242"
+    ]
+  },
+  {
+    "name": "dock",
+    "width": 390,
+    "count": 4,
+    "bottom": 900,
+    "height": 61,
+    "viewport": 900,
+    "padding": 68
+  },
+  {
+    "name": "secondary-menu/Escape/focus",
+    "width": 390,
+    "links": [
+      "/promotions",
+      "/delivery",
+      "/delivery#kiosks",
+      "/about",
+      "/new-year",
+      "/favorites",
+      "/contacts",
+      "tel:+79092118211",
+      "tel:+79956691242"
+    ]
+  },
+  {
+    "name": "dock",
+    "width": 430,
+    "count": 4,
+    "bottom": 900,
+    "height": 61,
+    "viewport": 900,
+    "padding": 68
+  },
+  {
+    "name": "secondary-menu/Escape/focus",
+    "width": 430,
+    "links": [
+      "/promotions",
+      "/delivery",
+      "/delivery#kiosks",
+      "/about",
+      "/new-year",
+      "/favorites",
+      "/contacts",
+      "tel:+79092118211",
+      "tel:+79956691242"
+    ]
+  },
+  {
+    "name": "phone-popover/Escape"
+  },
+  {
+    "name": "safe-area",
+    "limitation": "{\"code\":-32601,\"message\":\"'Emulation.setSafeAreaInsets' wasn't found\"}"
+  },
+  {
+    "name": "browser",
+    "version": {
+      "major": "1",
+      "minor": "3"
+    }
+  },
+  {
+    "name": "admin-order-opened-in-browser"
+  }
+]

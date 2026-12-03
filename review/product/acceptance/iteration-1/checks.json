@@ -1,0 +1,4535 @@
+{
+  "results": [
+    {
+      "winter": false,
+      "width": 390,
+      "path": "/",
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 106,
+        "failures": [
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 104,
+        "cls": 0.000004802943969610637,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 1.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 2.2000000178813934
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.5
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0.800000011920929
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 5.300000011920929
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 6.799999982118607
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 13
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0.7999999821186066
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+          "bytes": 17771,
+          "duration": 2.5999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.webp",
+          "bytes": 0,
+          "duration": 1
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "bytes": 0,
+          "duration": 1.2000000178813934
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 1.2999999821186066
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 1.2999999821186066
+        }
+      ]
+    },
+    {
+      "winter": false,
+      "width": 390,
+      "path": "/menu",
+      "title": "Меню и цены | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 142,
+        "failures": [
+          {
+            "text": "К новогоднему столу",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 72,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 5.5
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 7
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 14.199999988079071
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 18.599999994039536
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 1.5999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+          "bytes": 0,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "winter": false,
+      "width": 390,
+      "path": "/profile",
+      "title": "Профиль | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 41,
+        "failures": [
+          {
+            "text": "Перейти в меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              184,
+              62,
+              8,
+              1
+            ],
+            "ratio": 3.44,
+            "required": 4.5
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 72,
+        "cls": 0.5655555555555556,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 6.4000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 7.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 43.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 2
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/customer/session",
+          "bytes": 370,
+          "duration": 34.30000001192093
+        }
+      ]
+    },
+    {
+      "winter": false,
+      "width": 390,
+      "path": "/product/svinaya-sheya",
+      "title": "Свиная шея — 180 ₽ / 100 г | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 69,
+        "failures": [
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 52,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 4.700000017881393
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 6.0999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 14.800000011920929
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 1.199999988079071
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 10.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/tomato-sauce-modern.svg",
+          "bytes": 1841,
+          "duration": 3.0999999940395355
+        }
+      ]
+    },
+    {
+      "winter": false,
+      "width": 1440,
+      "path": "/",
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 109,
+        "failures": [
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 80,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 4.899999976158142
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 6.0999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 11.599999994039536
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.699999988079071
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+          "bytes": 101998,
+          "duration": 3.4000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+          "bytes": 0,
+          "duration": 0.699999988079071
+        }
+      ]
+    },
+    {
+      "winter": false,
+      "width": 1440,
+      "path": "/menu",
+      "title": "Меню и цены | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 145,
+        "failures": [
+          {
+            "text": "К новогоднему столу",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1,
+            "required": 3
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 100,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 38.099999994039536
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 39.69999998807907
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 44.79999998211861
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 48.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/tomato-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "winter": false,
+      "width": 1440,
+      "path": "/profile",
+      "title": "Профиль | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 44,
+        "failures": [
+          {
+            "text": "Перейти в меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              184,
+              62,
+              8,
+              1
+            ],
+            "ratio": 3.44,
+            "required": 4.5
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 20,
+        "cls": 0.19548321150097467,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.800000011920929
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 44.10000002384186
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 45.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 89.59999999403954
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/customer/session",
+          "bytes": 370,
+          "duration": 41.80000001192093
+        }
+      ]
+    },
+    {
+      "winter": false,
+      "width": 1440,
+      "path": "/product/svinaya-sheya",
+      "title": "Свиная шея — 180 ₽ / 100 г | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 72,
+        "failures": [
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.76,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 1.02,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 60,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 6
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 8.299999982118607
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 13.600000023841858
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.5
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/tomato-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 9.699999988079071
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 390,
+      "path": "/",
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 106,
+        "failures": [
+          {
+            "text": "Рекомендуем попробовать",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(21, 63, 57)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1.66,
+            "required": 3
+          },
+          {
+            "text": "К праздничному столу",
+            "tag": "P",
+            "class": "",
+            "color": "rgb(71, 105, 99)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 3.2,
+            "required": 4.5
+          },
+          {
+            "text": "К новогоднему столу",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(21, 63, 57)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1.66,
+            "required": 3
+          },
+          {
+            "text": "Выберите блюда сейчас и удобное время получения. Доступные интервалы проверим при оформлен",
+            "tag": "P",
+            "class": "",
+            "color": "rgb(71, 105, 99)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 3.2,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 72,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 4.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 6.0999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 12.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.7000000178813934
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.webp",
+          "bytes": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 390,
+      "path": "/menu",
+      "title": "Меню и цены | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 143,
+        "failures": [
+          {
+            "text": "К новогоднему столу",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 60,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 1.399999976158142
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 5.0999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 6.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 52.20000001788139
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 55.5
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/tomato-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 390,
+      "path": "/profile",
+      "title": "Профиль | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 41,
+        "failures": [
+          {
+            "text": "Перейти в меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              140,
+              16,
+              25,
+              1
+            ],
+            "ratio": 2.03,
+            "required": 4.5
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 100,
+        "cls": 0.5655555555555556,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.800000011920929
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 46.79999998211861
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 48.69999998807907
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 53.30000001192093
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/customer/session",
+          "bytes": 370,
+          "duration": 4
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 390,
+      "path": "/product/svinaya-sheya",
+      "title": "Свиная шея — 180 ₽ / 100 г | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 69,
+        "failures": [
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 61,
+        "visible": true
+      },
+      "performance": {
+        "lcp": 52,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 4.600000023841858
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 6
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 12.400000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.4000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/tomato-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 11
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 1440,
+      "path": "/",
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 109,
+        "failures": [
+          {
+            "text": "Рекомендуем попробовать",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(21, 63, 57)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1.66,
+            "required": 3
+          },
+          {
+            "text": "К праздничному столу",
+            "tag": "P",
+            "class": "",
+            "color": "rgb(71, 105, 99)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 3.2,
+            "required": 4.5
+          },
+          {
+            "text": "К новогоднему столу",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(21, 63, 57)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1.66,
+            "required": 3
+          },
+          {
+            "text": "Выберите блюда сейчас и удобное время получения. Доступные интервалы проверим при оформлен",
+            "tag": "P",
+            "class": "",
+            "color": "rgb(71, 105, 99)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 3.2,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 72,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 5.5999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 6.800000011920929
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 12.700000017881393
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 1.4000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.webp",
+          "bytes": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 1440,
+      "path": "/menu",
+      "title": "Меню и цены | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 146,
+        "failures": [
+          {
+            "text": "К новогоднему столу",
+            "tag": "H2",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              16,
+              13,
+              11,
+              1
+            ],
+            "ratio": 1,
+            "required": 3
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 68,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 6.5
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 8.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 13.599999994039536
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 17.700000017881393
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/tomato-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 1440,
+      "path": "/profile",
+      "title": "Профиль | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 44,
+        "failures": [
+          {
+            "text": "Перейти в меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              140,
+              16,
+              25,
+              1
+            ],
+            "ratio": 2.03,
+            "required": 4.5
+          },
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 28,
+        "cls": 0.19548321150097467,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.7000000178813934
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 47.80000001192093
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 49.20000001788139
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 54.5
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/customer/session",
+          "bytes": 370,
+          "duration": 5.299999982118607
+        }
+      ]
+    },
+    {
+      "winter": true,
+      "width": 1440,
+      "path": "/product/svinaya-sheya",
+      "title": "Свиная шея — 180 ₽ / 100 г | Шашлык Лайк",
+      "overflow": false,
+      "badImages": [],
+      "contrast": {
+        "checked": 72,
+        "failures": [
+          {
+            "text": "© 2026 · Воронеж",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "Профиль и заказы",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Новогодний предзаказ",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Меню",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Акции",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Доставка и самовывоз",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Избранное",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "О нас",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "Контакты",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (909) 211-82-11",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "+7 (995) 669-12-42",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "09:00–22:00",
+            "tag": "SMALL",
+            "class": "",
+            "color": "rgb(205, 189, 173)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1.73,
+            "required": 4.5
+          },
+          {
+            "text": "@ShashlikLike",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          },
+          {
+            "text": "@iamartush1an",
+            "tag": "A",
+            "class": "",
+            "color": "rgb(255, 248, 238)",
+            "background": [
+              255,
+              248,
+              238,
+              1
+            ],
+            "ratio": 1,
+            "required": 4.5
+          }
+        ],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false
+      },
+      "performance": {
+        "lcp": 48,
+        "cls": 0,
+        "longTasks": []
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/assets/index-g7XC8Bvd.js",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-DyEEZggt.css",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 13109,
+          "duration": 6.299999982118607
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders",
+          "bytes": 395,
+          "duration": 8.099999994039536
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 13
+        },
+        {
+          "name": "http://127.0.0.1:4197/site.webmanifest",
+          "bytes": 0,
+          "duration": 0.4000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/tomato-sauce-modern.svg",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 0,
+          "duration": 0
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 10.300000011920929
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

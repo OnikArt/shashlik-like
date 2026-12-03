@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <script>try { document.documentElement.dataset.winter = localStorage.getItem("winter-mode") === "on" ? "on" : "off"; } catch {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="preload" href="/fonts/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <script>
+      if (location.pathname === "/") {
+        const food = document.createElement("link");
+        food.rel = "preload"; food.as = "image"; food.type = "image/avif";
+        food.imageSrcset = "/assets/grill-pork-480.avif 480w, /assets/grill-pork-900.avif 900w, /assets/grill-pork-1440.avif 1440w";
+        food.imageSizes = "(max-width:700px) 100vw, 75vw";
+        food.fetchPriority = "high";
+        document.head.append(food);
+      }
+    </script>
     <meta name="theme-color" content="#070807" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta

@@ -1,0 +1,6 @@
+# Keep intermediate screenshots locally; retain their checks and representative before images.
+iteration-2/*.jpg
+!iteration-2/regular-390-home.jpg
+!iteration-2/winter-1440-home.jpg
+iteration-3/*.jpg
+functional/[0-9]*.jpg

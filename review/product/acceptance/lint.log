@@ -1,0 +1,4 @@
+
+> shashlik-like@1.0.0 lint
+> tsc -b --noEmit
+

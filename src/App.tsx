@@ -610,6 +610,7 @@ function useActiveOrder(enabled = true) {
         }
         if (!response.ok) return;
         const payload = (await response.json()) as { order: TrackingOrder };
+        if (!active || localStorage.getItem("activeOrderTrackingToken") !== token) return;
         if (["completed", "cancelled"].includes(payload.order.status)) {
           clearActiveOrderToken(token);
           if (active) setOrder(null);
@@ -927,20 +928,7 @@ function App() {
   const isAdmin = location.pathname.startsWith("/admin");
   const isOrderPage = location.pathname.startsWith("/order/");
   const isHome = location.pathname === "/";
-  const usesHomeDesign =
-    isHome ||
-    isOrderPage ||
-    location.pathname.startsWith("/product/") ||
-    location.pathname === "/menu" ||
-    location.pathname === "/delivery" ||
-    location.pathname === "/promotions" ||
-    location.pathname === "/favorites" ||
-    location.pathname === "/about" ||
-    location.pathname === "/contacts" ||
-    location.pathname === "/cart" ||
-    location.pathname === "/checkout" ||
-    location.pathname === "/order-success" ||
-    location.pathname === "/new-year" || location.pathname === "/profile";
+  const usesHomeDesign = !isAdmin;
   const activeOrder = useActiveOrder(!isAdmin && !isOrderPage);
 
   useRouteMetadata(location.pathname, data);
@@ -1210,7 +1198,7 @@ function App() {
           />
           <Route
             path="*"
-            element={<SystemState title="Страница не найдена" text="Проверьте адрес или вернитесь на главную." />}
+            element={<InformationPage data={data} title="Страница не найдена" cartCount={cart.count} cartTotal={cart.subtotal} onCartOpen={()=>setDrawerOpen(true)} activeOrder={activeOrder}><p>Проверьте адрес или вернитесь на главную.</p><Link to="/menu">Перейти в меню</Link></InformationPage>}
           />
         </Routes>
       </div>
@@ -1399,7 +1387,7 @@ function orderStages(order: TrackingOrder): OrderStage[] {
     },
     {
       key: "cooking",
-      label: order.status === "ready" ? "Заказ готов" : "Готовим",
+      label: order.orderType === "new_year" && order.status === "accepted" ? "Запланирован" : order.status === "ready" ? "Заказ готов" : "Готовим",
       kind: "cooking",
       timestamp: order.preparingAt || order.acceptedAt,
     },
@@ -1467,6 +1455,7 @@ function ActiveOrderIndicator({ order }: { order: TrackingOrder }) {
   return (
     <aside
       className={`active-order-indicator ${editionTokens.scope} ${storefront.activeOrder}`}
+      data-surface="inverse"
       aria-label={`Активный заказ ${order.orderNumber}`}
       aria-live="polite"
     >
@@ -1700,7 +1689,7 @@ function HomeReboot({ data, onAdd, cartCount, cartTotal, onCartOpen, activeOrder
     ["Как считается цена весового блюда?", "В меню указана цена за 100 г. При выборе порции вы увидите итог с учётом веса и дополнений."],
     ...(sitePromo ? [["Куда ввести промокод?", `Введите «${sitePromo.code}» в корзине и нажмите «Применить». Скидка появится в сумме заказа.`]] : []),
   ];
-  return <div className="urban-home">
+  return <div className="product-home">
     <HomeHeader settings={data.settings} cartCount={cartCount} cartTotal={cartTotal} onCartOpen={onCartOpen} activeOrder={activeOrder} />
     <main>
       <GrillHero winter={winter} deliveryPrice={deliveryPrice} freeFrom={freeDeliveryFrom}
@@ -1715,7 +1704,7 @@ function HomeReboot({ data, onAdd, cartCount, cartTotal, onCartOpen, activeOrder
               <span><strong>{category.name}</strong><small>{categoryPriceLabel(products)}</small></span>
             </Link>)}</div>
         </section>
-        {!!recommendations.length && <section className={storefront.shelf} aria-labelledby="home-recommendations">
+        {!!recommendations.length && <section className={storefront.shelf} data-surface="inverse" aria-labelledby="home-recommendations">
           <div className={storefront.head}><h2 id="home-recommendations">Рекомендуем попробовать</h2></div>
           <div className={catalog.grid}>{recommendations.map(product => <ProductCard key={product.id} product={product} data={data}
             onAdd={onAdd} favorite={favorites.includes(product.id)} onFavorite={toggleFavorite}/>)}</div>
@@ -2659,7 +2648,7 @@ function HomeFooter({ settings }: { settings: Settings }) {
   const { enabled } = useContext(WinterContext);
   const phones = [...new Set([homePrimaryPhone, formatRussianPhone(settings.phone)].filter(Boolean))];
   const channels = [...new Set([settings.telegramBrand, settings.telegramOrders].filter(Boolean))];
-  return <footer className={editionTokens.scope + " " + storefront.footer}>
+  return <footer className={editionTokens.scope + " " + storefront.footer} data-surface="inverse">
     <div className={storefront.foot}>
       <div><Link to="/" aria-label="На главную"><EditionLogo winter={enabled}/></Link>
         <strong>Шашлык Лайк × ШашлычОК</strong><small>© {new Date().getFullYear()} · Воронеж</small></div>

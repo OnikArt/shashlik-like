@@ -1,0 +1,97 @@
+
+> shashlik-like@1.0.0 build
+> tsc -b && vite build --configLoader runner
+
+vite v7.3.7 building client environment for production...
+transforming...
+тЬУ 2066 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       2.66 kB тФВ gzip:   1.17 kB
+dist/assets/b55b83a1-55b5-4794-b878-60e8c2e7215a-480-sMWNWZAd.avif   12.05 kB
+dist/assets/2eab5f04-ae09-4e78-ab28-d16533b77903-480-D7MT1k7y.avif   13.08 kB
+dist/assets/a89e3b58-7c4c-455c-9a06-8e668a796e5b-480-CPLESAP7.avif   15.22 kB
+dist/assets/b2562ab6-be23-456b-aad0-10ae5f589aa2-480-Dim6H-80.avif   15.85 kB
+dist/assets/2640e06d-ba9c-4811-a7b1-95d89c438939-480-Bl246jpn.avif   16.23 kB
+dist/assets/5dc774a7-e951-4ec4-a683-e263a47b3ed6-480-ZoQYWpiw.avif   16.35 kB
+dist/assets/0b7ef347-3b53-46d5-84ab-ec4bb321b48c-480-BTeMDZzw.avif   16.95 kB
+dist/assets/3cb6e876-72da-4baf-aff6-2517bef708d5-480-BdJw_Dmb.avif   17.26 kB
+dist/assets/a1074652-6e7f-4bd8-8598-3e38a7b00a2a-480-BhgVWBSd.avif   17.43 kB
+dist/assets/6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-480-CAmjy8DC.avif   17.45 kB
+dist/assets/049ff5ba-1707-4904-8b3b-403b6b878ce5-480-w9VQiQl-.avif   17.76 kB
+dist/assets/84db794f-cf7d-4c46-82de-610f0fc804fd-480-B4B-qC5Z.avif   18.19 kB
+dist/assets/d60c542e-3fb9-4390-a436-a552734692b0-480-Xfpec0zn.avif   19.06 kB
+dist/assets/996993e6-dab3-4bc2-883f-7de58f6f58cf-480-IaXk1aAR.avif   19.23 kB
+dist/assets/b55b83a1-55b5-4794-b878-60e8c2e7215a-480-CA9q1CEy.webp   20.61 kB
+dist/assets/2eab5f04-ae09-4e78-ab28-d16533b77903-480-Cyz8Cbvr.webp   23.22 kB
+dist/assets/a89e3b58-7c4c-455c-9a06-8e668a796e5b-480-yc90zxTN.webp   29.56 kB
+dist/assets/b2562ab6-be23-456b-aad0-10ae5f589aa2-480-Dh5m-voy.webp   30.22 kB
+dist/assets/2640e06d-ba9c-4811-a7b1-95d89c438939-480-Du4Yib7i.webp   31.35 kB
+dist/assets/5dc774a7-e951-4ec4-a683-e263a47b3ed6-480-CWCljWTX.webp   31.43 kB
+dist/assets/0b7ef347-3b53-46d5-84ab-ec4bb321b48c-480-DifuBHkR.webp   32.62 kB
+dist/assets/a1074652-6e7f-4bd8-8598-3e38a7b00a2a-480-DZ9U4d2C.webp   33.14 kB
+dist/assets/3cb6e876-72da-4baf-aff6-2517bef708d5-480-DYXn2tsQ.webp   33.28 kB
+dist/assets/6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-480-CRrpbyW0.webp   33.91 kB
+dist/assets/049ff5ba-1707-4904-8b3b-403b6b878ce5-480-DrIrRCGz.webp   34.36 kB
+dist/assets/84db794f-cf7d-4c46-82de-610f0fc804fd-480-BRwbWBFK.webp   35.42 kB
+dist/assets/b55b83a1-55b5-4794-b878-60e8c2e7215a-960-Pp1zYj_W.avif   37.28 kB
+dist/assets/996993e6-dab3-4bc2-883f-7de58f6f58cf-480-Dp91jZLf.webp   38.88 kB
+dist/assets/d60c542e-3fb9-4390-a436-a552734692b0-480-2h3GxHol.webp   39.07 kB
+dist/assets/2eab5f04-ae09-4e78-ab28-d16533b77903-960-D0sXp8Gg.avif   41.17 kB
+dist/assets/2640e06d-ba9c-4811-a7b1-95d89c438939-960-eBNm1jom.avif   51.80 kB
+dist/assets/a89e3b58-7c4c-455c-9a06-8e668a796e5b-960-qzAOS8vd.avif   52.07 kB
+dist/assets/b2562ab6-be23-456b-aad0-10ae5f589aa2-960-BYaQF7vU.avif   53.63 kB
+dist/assets/5dc774a7-e951-4ec4-a683-e263a47b3ed6-960-C68Vv44i.avif   53.78 kB
+dist/assets/3cb6e876-72da-4baf-aff6-2517bef708d5-960-CqN9RYL6.avif   53.97 kB
+dist/assets/a1074652-6e7f-4bd8-8598-3e38a7b00a2a-960-CbVXW2hp.avif   54.53 kB
+dist/assets/0b7ef347-3b53-46d5-84ab-ec4bb321b48c-960-BucfAd4z.avif   57.95 kB
+dist/assets/6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-960-CaqqeuwR.avif   58.88 kB
+dist/assets/b55b83a1-55b5-4794-b878-60e8c2e7215a-480-BMgcUoZs.jpg    58.89 kB
+dist/assets/b55b83a1-55b5-4794-b878-60e8c2e7215a-960-C1u6ZtY_.webp   59.72 kB
+dist/assets/049ff5ba-1707-4904-8b3b-403b6b878ce5-960-DFYbzlNL.avif   60.32 kB
+dist/assets/d60c542e-3fb9-4390-a436-a552734692b0-960-BlcOFS7b.avif   61.13 kB
+dist/assets/84db794f-cf7d-4c46-82de-610f0fc804fd-960-oywofg3V.avif   61.58 kB
+dist/assets/2eab5f04-ae09-4e78-ab28-d16533b77903-480-BSZvtk-K.jpg    63.63 kB
+dist/assets/996993e6-dab3-4bc2-883f-7de58f6f58cf-960-Bm59vRP8.avif   68.10 kB
+dist/assets/2eab5f04-ae09-4e78-ab28-d16533b77903-960-CxTrxpFM.webp   70.65 kB
+dist/assets/a89e3b58-7c4c-455c-9a06-8e668a796e5b-480-f1QJJQzW.jpg    75.26 kB
+dist/assets/b2562ab6-be23-456b-aad0-10ae5f589aa2-480-CdEb1TfV.jpg    78.49 kB
+dist/assets/5dc774a7-e951-4ec4-a683-e263a47b3ed6-480-Dm9gqm3U.jpg    79.33 kB
+dist/assets/2640e06d-ba9c-4811-a7b1-95d89c438939-480-BAxkfOA_.jpg    80.49 kB
+dist/assets/0b7ef347-3b53-46d5-84ab-ec4bb321b48c-480-BLRYcjb6.jpg    81.50 kB
+dist/assets/a1074652-6e7f-4bd8-8598-3e38a7b00a2a-480-DLZefyJf.jpg    82.23 kB
+dist/assets/3cb6e876-72da-4baf-aff6-2517bef708d5-480-DVgNgktl.jpg    84.32 kB
+dist/assets/049ff5ba-1707-4904-8b3b-403b6b878ce5-480-DSlPj6Ht.jpg    86.49 kB
+dist/assets/6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-480-B4H3lWBj.jpg    86.53 kB
+dist/assets/84db794f-cf7d-4c46-82de-610f0fc804fd-480-pqkiVRQg.jpg    88.38 kB
+dist/assets/d60c542e-3fb9-4390-a436-a552734692b0-480-B-atCySu.jpg    92.55 kB
+dist/assets/a89e3b58-7c4c-455c-9a06-8e668a796e5b-960-BnoquIc7.webp   92.83 kB
+dist/assets/2640e06d-ba9c-4811-a7b1-95d89c438939-960-BP5InnlS.webp   93.90 kB
+dist/assets/996993e6-dab3-4bc2-883f-7de58f6f58cf-480-XVCSywfU.jpg    93.97 kB
+dist/assets/b2562ab6-be23-456b-aad0-10ae5f589aa2-960-BRGTaXmo.webp   94.44 kB
+dist/assets/3cb6e876-72da-4baf-aff6-2517bef708d5-960-D9gHQF08.webp   95.18 kB
+dist/assets/5dc774a7-e951-4ec4-a683-e263a47b3ed6-960-mYNqCe6L.webp   97.95 kB
+dist/assets/a1074652-6e7f-4bd8-8598-3e38a7b00a2a-960-CHmlH-vz.webp  100.11 kB
+dist/assets/6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-960-BXyId3_8.webp  105.00 kB
+dist/assets/0b7ef347-3b53-46d5-84ab-ec4bb321b48c-960-C0m5OGTs.webp  108.06 kB
+dist/assets/049ff5ba-1707-4904-8b3b-403b6b878ce5-960-Co3ZqczY.webp  113.46 kB
+dist/assets/84db794f-cf7d-4c46-82de-610f0fc804fd-960-D69gxrew.webp  113.50 kB
+dist/assets/d60c542e-3fb9-4390-a436-a552734692b0-960-Ch52uIXJ.webp  116.08 kB
+dist/assets/996993e6-dab3-4bc2-883f-7de58f6f58cf-960-YQSOdmlJ.webp  129.62 kB
+dist/assets/b55b83a1-55b5-4794-b878-60e8c2e7215a-960-LOHn8yD2.jpg   188.35 kB
+dist/assets/2eab5f04-ae09-4e78-ab28-d16533b77903-960-CoTze_dD.jpg   206.89 kB
+dist/assets/a89e3b58-7c4c-455c-9a06-8e668a796e5b-960-CGjNHOA6.jpg   249.42 kB
+dist/assets/2640e06d-ba9c-4811-a7b1-95d89c438939-960-BCFZG5bm.jpg   258.89 kB
+dist/assets/5dc774a7-e951-4ec4-a683-e263a47b3ed6-960-DbhAU_Ye.jpg   262.23 kB
+dist/assets/3cb6e876-72da-4baf-aff6-2517bef708d5-960-Dag6PGZY.jpg   262.37 kB
+dist/assets/b2562ab6-be23-456b-aad0-10ae5f589aa2-960-CJBEFqN-.jpg   263.32 kB
+dist/assets/a1074652-6e7f-4bd8-8598-3e38a7b00a2a-960-Fng_eOlc.jpg   264.70 kB
+dist/assets/0b7ef347-3b53-46d5-84ab-ec4bb321b48c-960-CVSQtNm3.jpg   279.79 kB
+dist/assets/6bdf1763-c46f-4aa8-8d69-4d53eb46a67f-960-DsNXkMYY.jpg   283.09 kB
+dist/assets/049ff5ba-1707-4904-8b3b-403b6b878ce5-960-D4nbQZYN.jpg   290.42 kB
+dist/assets/d60c542e-3fb9-4390-a436-a552734692b0-960-jyaC0o7n.jpg   296.42 kB
+dist/assets/84db794f-cf7d-4c46-82de-610f0fc804fd-960-CbqJm0fo.jpg   296.56 kB
+dist/assets/996993e6-dab3-4bc2-883f-7de58f6f58cf-960-BCtRPL9a.jpg   326.38 kB
+dist/assets/index-Cz9Rsxla.css                                      593.64 kB тФВ gzip: 105.50 kB
+dist/assets/index-CDdR1uhK.js                                       476.69 kB тФВ gzip: 139.15 kB
+тЬУ built in 3.29s

@@ -1,12 +1,13 @@
 import { createServer } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { readFile, writeFile, mkdir, stat, rename, readdir, unlink } from "node:fs/promises";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import pg from "pg";
 import { createCustomerApi } from "./customer-auth.js";
+import { streamStatic } from "./static-response.js";
 import { optimizedImage, coalesceImage, uploadVariants, imageWidths, imageFormats } from "./images.js";
 import { availableOrderTransitions, legacyOrderStatuses, orderStatusLabels, orderStatuses, orderStatusTimestamp } from "./order-status.js";
 import { AddressValidationError, validateDeliveryAddress } from "./address-service.js";
@@ -3323,11 +3324,7 @@ async function staticFile(req, res, url) {
       const cacheControl = isFingerprintAsset
         ? "public, max-age=31536000, immutable"
         : path.extname(resolved) === ".html" ? "no-cache" : "public, max-age=3600";
-      res.writeHead(200, {
-        "content-type": mimeTypes[path.extname(resolved)] || "application/octet-stream",
-        "cache-control": cacheControl
-      });
-      createReadStream(resolved).pipe(res);
+      streamStatic(req, res, resolved, mimeTypes[path.extname(resolved)] || "application/octet-stream", cacheControl);
       return;
     } catch {
       // Continue to next candidate.
@@ -3335,8 +3332,7 @@ async function staticFile(req, res, url) {
   }
   const spa = path.join(distDir, "index.html");
   if (existsSync(spa)) {
-    res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" });
-    createReadStream(spa).pipe(res);
+    streamStatic(req, res, spa, "text/html; charset=utf-8", "no-cache");
     return;
   }
   send(res, 404, { error: "Build not found. Run npm.cmd run build or use npm.cmd run dev." });
