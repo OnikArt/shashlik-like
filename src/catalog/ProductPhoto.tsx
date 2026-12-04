@@ -15,5 +15,5 @@ function candidates(src:string,format:string){
 }
 export function ProductPhoto({src,sizes,...props}:ImgHTMLAttributes<HTMLImageElement>&{src:string}){
  const [failed,setFailed]=useState(false);
- return <picture style={{display:'contents'}}>{!failed&&['avif','webp'].map(format=>{const set=candidates(src,format);return set?<source key={format} type={'image/'+format} srcSet={set} sizes={sizes}/>:null;})}<img {...props} decoding={props.decoding||'async'} src={src.startsWith('/api/')?apiUrl(src):src} srcSet={!failed?candidates(src,'jpg'):undefined} sizes={!failed?sizes:undefined} onError={()=>setFailed(true)}/></picture>;
+ return <picture style={{display:'contents'}}>{!failed&&['avif','webp'].map(format=>{const set=candidates(src,format);return set?<source key={format} style={{display:'none'}} type={'image/'+format} srcSet={set} sizes={sizes}/>:null;})}<img {...props} decoding={props.decoding||'async'} src={src.startsWith('/api/')?apiUrl(src):src} srcSet={!failed?candidates(src,'jpg'):undefined} sizes={!failed?sizes:undefined} onError={()=>setFailed(true)}/></picture>;
 }

@@ -23,7 +23,7 @@ export function QuantityStepper({
     <div className={className}>
       <button
         type="button"
-        disabled={disabled}
+        disabled={disabled || value <= step}
         onClick={() => onChange(Math.max(value - step, step))}
         aria-label="Уменьшить количество"
       >
@@ -32,8 +32,8 @@ export function QuantityStepper({
       <span>{displayValue || value}</span>
       <button
         type="button"
-        disabled={disabled}
-        onClick={() => onChange(value + step)}
+        disabled={disabled || value >= step * 100}
+        onClick={() => onChange(Math.min(value + step, step * 100))}
         aria-label="Увеличить количество"
       >
         +

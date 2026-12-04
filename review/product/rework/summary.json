@@ -1,0 +1,43 @@
+{
+  "browser": "Chrome 158 Windows",
+  "screenshots": 500,
+  "groups": {
+    "before": 32,
+    "iteration-1": 32,
+    "iteration-2": 32,
+    "final": 208,
+    "populated": 144,
+    "interactions": 18,
+    "staff": 34
+  },
+  "reports": {
+    "public": {
+      "checks": 208,
+      "overflow": 0,
+      "clipped": 0,
+      "contrastFailures": 0,
+      "badImages": 0
+    },
+    "populated": {
+      "checks": 144,
+      "overflow": 0,
+      "clipped": 0,
+      "contrastFailures": 0,
+      "badImages": 0
+    },
+    "interactions": {
+      "checks": 18,
+      "overflow": 0,
+      "clipped": 0,
+      "contrastFailures": 0,
+      "badImages": 0
+    },
+    "staff": {
+      "checks": 34,
+      "overflow": 0,
+      "clipped": 0,
+      "contrastFailures": 0,
+      "badImages": 0
+    }
+  }
+}

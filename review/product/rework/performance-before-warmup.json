@@ -1,0 +1,1388 @@
+{
+  "kind": "Local laboratory CDP, not field CWV or Lighthouse",
+  "browser": "Chrome 158 Windows headless, software rendering",
+  "network": {
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750
+  },
+  "cpuSlowdown": 4,
+  "cache": "disabled",
+  "runsPerCase": 3,
+  "results": [
+    {
+      "width": 390,
+      "path": "/",
+      "run": 1,
+      "lcp": 2560,
+      "cls": 0,
+      "longTasks": [
+        74,
+        99
+      ],
+      "ttfb": 151.2999999821186,
+      "fcp": 1940,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/assets/grill-pork-480.avif",
+          "transfer": 17771,
+          "encoded": 17471,
+          "decoded": 17471
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/garlic-sauce-modern.svg",
+          "transfer": 1067,
+          "encoded": 767,
+          "decoded": 1644
+        },
+        {
+          "name": "/assets/flatbread-modern.svg",
+          "transfer": 980,
+          "encoded": 680,
+          "decoded": 1413
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 48,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+          "width": 375,
+          "naturalWidth": 480,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "run": 2,
+      "lcp": 2564,
+      "cls": 0,
+      "longTasks": [
+        73,
+        110
+      ],
+      "ttfb": 151.2000000178814,
+      "fcp": 1916,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/assets/grill-pork-480.avif",
+          "transfer": 17771,
+          "encoded": 17471,
+          "decoded": 17471
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/garlic-sauce-modern.svg",
+          "transfer": 1067,
+          "encoded": 767,
+          "decoded": 1644
+        },
+        {
+          "name": "/assets/flatbread-modern.svg",
+          "transfer": 980,
+          "encoded": 680,
+          "decoded": 1413
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 48,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+          "width": 375,
+          "naturalWidth": 480,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "run": 3,
+      "lcp": 2564,
+      "cls": 0,
+      "longTasks": [
+        73,
+        105
+      ],
+      "ttfb": 151.09999999403954,
+      "fcp": 1920,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/assets/grill-pork-480.avif",
+          "transfer": 17771,
+          "encoded": 17471,
+          "decoded": 17471
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/garlic-sauce-modern.svg",
+          "transfer": 1067,
+          "encoded": 767,
+          "decoded": 1644
+        },
+        {
+          "name": "/assets/flatbread-modern.svg",
+          "transfer": 980,
+          "encoded": 680,
+          "decoded": 1413
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 48,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+          "width": 375,
+          "naturalWidth": 480,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "path": "/menu",
+      "run": 1,
+      "lcp": 2604,
+      "cls": 0,
+      "longTasks": [
+        79,
+        134
+      ],
+      "ttfb": 151.09999999403954,
+      "fcp": 1784,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 48,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 170,
+          "naturalWidth": 179,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "width": 170,
+          "naturalWidth": 179,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "path": "/menu",
+      "run": 2,
+      "lcp": 2584,
+      "cls": 0,
+      "longTasks": [
+        76,
+        135
+      ],
+      "ttfb": 151.30000001192093,
+      "fcp": 1780,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 48,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 170,
+          "naturalWidth": 179,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "width": 170,
+          "naturalWidth": 179,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "path": "/menu",
+      "run": 3,
+      "lcp": 2592,
+      "cls": 0,
+      "longTasks": [
+        80,
+        135
+      ],
+      "ttfb": 151.2999999821186,
+      "fcp": 1796,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 48,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 170,
+          "naturalWidth": 179,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "width": 170,
+          "naturalWidth": 179,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "run": 1,
+      "lcp": 2836,
+      "cls": 0,
+      "longTasks": [
+        75,
+        106
+      ],
+      "ttfb": 151.09999999403954,
+      "fcp": 2072,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/assets/grill-pork-900.avif",
+          "transfer": 49681,
+          "encoded": 49381,
+          "decoded": 49381
+        },
+        {
+          "name": "/assets/grill-pork-480.avif",
+          "transfer": 17771,
+          "encoded": 17471,
+          "decoded": 17471
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/garlic-sauce-modern.svg",
+          "transfer": 1067,
+          "encoded": 767,
+          "decoded": 1644
+        },
+        {
+          "name": "/assets/flatbread-modern.svg",
+          "transfer": 980,
+          "encoded": 680,
+          "decoded": 1413
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 54,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+          "width": 926,
+          "naturalWidth": 900,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "run": 2,
+      "lcp": 2824,
+      "cls": 0,
+      "longTasks": [
+        72,
+        108
+      ],
+      "ttfb": 151,
+      "fcp": 2072,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/assets/grill-pork-900.avif",
+          "transfer": 49681,
+          "encoded": 49381,
+          "decoded": 49381
+        },
+        {
+          "name": "/assets/grill-pork-480.avif",
+          "transfer": 17771,
+          "encoded": 17471,
+          "decoded": 17471
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/garlic-sauce-modern.svg",
+          "transfer": 1067,
+          "encoded": 767,
+          "decoded": 1644
+        },
+        {
+          "name": "/assets/flatbread-modern.svg",
+          "transfer": 980,
+          "encoded": 680,
+          "decoded": 1413
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 54,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+          "width": 926,
+          "naturalWidth": 900,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "run": 3,
+      "lcp": 2844,
+      "cls": 0,
+      "longTasks": [
+        82,
+        103
+      ],
+      "ttfb": 151.09999999403954,
+      "fcp": 2080,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/assets/grill-pork-900.avif",
+          "transfer": 49681,
+          "encoded": 49381,
+          "decoded": 49381
+        },
+        {
+          "name": "/assets/grill-pork-480.avif",
+          "transfer": 17771,
+          "encoded": 17471,
+          "decoded": 17471
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/garlic-sauce-modern.svg",
+          "transfer": 1067,
+          "encoded": 767,
+          "decoded": 1644
+        },
+        {
+          "name": "/assets/flatbread-modern.svg",
+          "transfer": 980,
+          "encoded": 680,
+          "decoded": 1413
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 54,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+          "width": 926,
+          "naturalWidth": 900,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "path": "/menu",
+      "run": 1,
+      "lcp": 2608,
+      "cls": 0,
+      "longTasks": [
+        77,
+        141
+      ],
+      "ttfb": 151.30000001192093,
+      "fcp": 1792,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/placeholder.svg",
+          "transfer": 715,
+          "encoded": 415,
+          "decoded": 598
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 54,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "path": "/menu",
+      "run": 2,
+      "lcp": 2640,
+      "cls": 0,
+      "longTasks": [
+        78,
+        135
+      ],
+      "ttfb": 151.09999999403954,
+      "fcp": 1808,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/placeholder.svg",
+          "transfer": 715,
+          "encoded": 415,
+          "decoded": 598
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 54,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "path": "/menu",
+      "run": 3,
+      "lcp": 2632,
+      "cls": 0,
+      "longTasks": [
+        76,
+        138
+      ],
+      "ttfb": 151.10000002384186,
+      "fcp": 1800,
+      "resources": [
+        {
+          "name": "/fonts/Onest-Variable.ttf",
+          "transfer": 110374,
+          "encoded": 110074,
+          "decoded": 193056
+        },
+        {
+          "name": "/assets/index-DgN99_Oe.js",
+          "transfer": 125724,
+          "encoded": 125424,
+          "decoded": 409367
+        },
+        {
+          "name": "/assets/index-D_aemVOW.css",
+          "transfer": 20152,
+          "encoded": 19852,
+          "decoded": 101690
+        },
+        {
+          "name": "/api/bootstrap",
+          "transfer": 14769,
+          "encoded": 14469,
+          "decoded": 14469
+        },
+        {
+          "name": "/api/preorders",
+          "transfer": 1831,
+          "encoded": 1531,
+          "decoded": 1531
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/api/analytics",
+          "transfer": 317,
+          "encoded": 17,
+          "decoded": 17
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/brand-new-year-128.webp",
+          "transfer": 12200,
+          "encoded": 11900,
+          "decoded": 11900
+        },
+        {
+          "name": "/assets/catalog/shashlik-hero-optimized-480.avif",
+          "transfer": 9276,
+          "encoded": 8976,
+          "decoded": 8976
+        },
+        {
+          "name": "/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "transfer": 13849,
+          "encoded": 13549,
+          "decoded": 13549
+        },
+        {
+          "name": "/assets/catalog/shawarma-optimized-480.avif",
+          "transfer": 12783,
+          "encoded": 12483,
+          "decoded": 12483
+        },
+        {
+          "name": "/assets/placeholder.svg",
+          "transfer": 715,
+          "encoded": 415,
+          "decoded": 598
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "width": 54,
+          "naturalWidth": 80,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        },
+        {
+          "src": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "width": 307,
+          "naturalWidth": 310,
+          "loaded": true
+        }
+      ]
+    }
+  ]
+}

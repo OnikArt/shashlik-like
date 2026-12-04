@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import crypto from "node:crypto";
 import pg from "pg";
-import { createCustomerApi } from "./customer-auth.js";
+import { createCustomerProfiles, attachOrderProfile, setCustomerCookies, validateCustomerContacts, syncCustomerContacts, customerPhone } from "./customer-profiles.js";
 import { streamStatic } from "./static-response.js";
 import { optimizedImage, coalesceImage, uploadVariants, imageWidths, imageFormats } from "./images.js";
 import { availableOrderTransitions, legacyOrderStatuses, orderStatusLabels, orderStatuses, orderStatusTimestamp } from "./order-status.js";
@@ -691,11 +691,12 @@ async function initializeStore() {
         )
       `);
       await client.query(readFileSync(path.join(rootDir,"scripts/migrations/2026-12-03-media-variants.sql"),"utf8"));
+      await client.query(readFileSync(path.join(rootDir,"scripts/migrations/2026-12-04-customer-contacts.sql"),"utf8"));
       const idempotencySchema = await client.query("SELECT to_regclass('order_idempotency') AS table_name");
       if (!idempotencySchema.rows[0]?.table_name) {
         throw new Error("Order idempotency schema is missing; apply the reviewed SQL migration before starting this version");
       }
-      const existing = await client.query("SELECT 1 FROM app_state WHERE id = 'primary'");
+      const existing = await client.query("SELECT data FROM app_state WHERE id = 'primary'");
       if (!existing.rowCount) {
         if (isProduction && process.env.ALLOW_EMPTY_DATABASE_INITIALIZATION !== "true") {
           throw new Error("PostgreSQL is empty. Import a verified backup first or explicitly set ALLOW_EMPTY_DATABASE_INITIALIZATION=true for a brand-new installation");
@@ -705,6 +706,7 @@ async function initializeStore() {
           [JSON.stringify(seedStore)]
         );
       }
+      if(existing.rowCount)await syncCustomerContacts(client,existing.rows[0].data);
       await client.query("COMMIT");
     } catch (error) {
       await client.query("ROLLBACK").catch(() => {});
@@ -1004,17 +1006,25 @@ class StoreConflictError extends Error {
 }
 
 function writeStore(store) {
+  validateCustomerContacts(store);
   const snapshot = JSON.stringify(store, null, 2);
   const operation = storeWriteQueue.then(async () => {
     if (databasePool) {
       const version = storeVersions.get(store);
       if (!version) throw new StoreConflictError();
-      const result = await databasePool.query(
+      const client = await databasePool.connect();
+      try {
+      await client.query("BEGIN");
+      const result = await client.query(
         "UPDATE app_state SET data = $1::jsonb, updated_at = GREATEST(clock_timestamp(), updated_at + interval '1 microsecond') WHERE id = 'primary' AND updated_at = $2::timestamptz RETURNING updated_at::text AS version",
         [snapshot, version]
       );
       if (!result.rowCount) throw new StoreConflictError();
+      await syncCustomerContacts(client,store);
+      await client.query("COMMIT");
       storeVersions.set(store, result.rows[0].version);
+      } catch(error) { await client.query("ROLLBACK").catch(()=>undefined);throw error; }
+      finally {client.release();}
       return;
     }
     await mkdir(dataDir, { recursive: true });
@@ -1068,8 +1078,10 @@ function mutateStore(mutator, idempotency = null) {
           idempotency.onNew();
         }
         const store = current.rows[0].data;
+        const previousContacts = new Map((store.customerContacts||[]).map(c=>[c.phone,c.id]));
         const result = await mutator(store);
         if (result?.changed !== false) {
+          await syncCustomerContacts(client,store,previousContacts);
           await client.query("UPDATE app_state SET data = $1::jsonb, updated_at = GREATEST(clock_timestamp(), updated_at + interval '1 microsecond') WHERE id = 'primary'", [JSON.stringify(store)]);
         }
         if (idempotency) {
@@ -1435,7 +1447,7 @@ function ensurePermission(user, res, permission) {
 
 function adminBootstrap(store, currentUser) {
   const permissions = userPermissions(currentUser);
-  const { telegramLinks, telegramGroupLinks, telegramUpdateOffset, telegramOutbox, maxOutbox, analyticsEvents, users, auditLog, customerAccounts, customerSessions, customerDevices, customerChallenges, ...safeStore } = store;
+  const { telegramLinks, telegramGroupLinks, telegramUpdateOffset, telegramOutbox, maxOutbox, analyticsEvents, users, auditLog, customerAccounts, customerSessions, customerDevices, customerChallenges, customerContacts, customerGrants, customerOrderAccess, ...safeStore } = store;
   return {
     ...safeStore,
     preorderAvailability: preorderAvailability(store, Date.now(), true),
@@ -1482,10 +1494,7 @@ function sanitizeUser(input, fallback = {}) {
 }
 
 function normalizeRussianPhone(value) {
-  let digits = String(value || "").replace(/\D/g, "");
-  if (digits.length === 10 && digits.startsWith("9")) digits = `7${digits}`;
-  if (digits.length === 11 && digits.startsWith("8")) digits = `7${digits.slice(1)}`;
-  return digits.length === 11 && digits.startsWith("79") ? `+${digits}` : "";
+  return customerPhone(value);
 }
 
 function calculateOrder(store, payload) {
@@ -2320,7 +2329,7 @@ async function sendHealth(res) {
   });
 }
 
-const customerApi = createCustomerApi({mutate:mutateStore,read:readStore,send,readJson,publicOrderDto,secret:tokenSecret,production:isProduction,siteOrigin:publicSiteOrigin,rateLimit:enforceRateLimit});
+const customerApi = createCustomerProfiles({mutate:mutateStore,read:readStore,send,readJson,publicOrderDto,production:isProduction,siteOrigin:publicSiteOrigin,rateLimit:enforceRateLimit});
 
 async function api(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/health") {
@@ -2369,7 +2378,9 @@ async function api(req, res, url) {
   }
 
   if (req.method === "GET" && url.pathname === "/api/preorders") {
-    return send(res, 200, preorderAvailability(store));
+    const fulfillment=url.searchParams.get('fulfillment')||'';
+    if(fulfillment&&!['pickup','delivery'].includes(fulfillment))return send(res,400,{error:'Неизвестный способ получения'});
+    return send(res, 200, preorderAvailability(store,Date.now(),false,{fulfillment,pickupPointId:url.searchParams.get('pickupPointId')||''}));
   }
 
   if (req.method === "POST" && url.pathname === "/api/promotions/quote") {
@@ -2526,6 +2537,7 @@ async function api(req, res, url) {
           completedAt: "",
           cancelledAt: ""
         };
+        const customerAccess = attachOrderProfile(freshStore,req,order);
         freshStore.orders.unshift(order);
         for (const name of ["purchase", ...(order.orderType === "new_year" ? ["preorder_success"] : [])]) {
           freshStore.analyticsEvents.push({ id: crypto.randomUUID(), name,
@@ -2552,10 +2564,11 @@ async function api(req, res, url) {
           attribution: order.attribution,
           createdAt: order.createdAt
         });
-        return { order, notificationStore: freshStore };
+        return { order, notificationStore: freshStore, customerAccess };
       }, idempotency);
 
       if (created.replayed) return send(res, 201, created.response);
+      setCustomerCookies(res,created.customerAccess,isProduction);
 
       try {
         const telegram = await sendOrderTelegram(created.notificationStore, created.order);
@@ -2675,7 +2688,7 @@ async function api(req, res, url) {
           const error = new Error("Настройки уже изменены. Обновите страницу перед сохранением");
           error.httpStatus = 409; throw error;
         }
-        freshStore.newYearPreorders = sanitizePreorderSettings(payload, previous, freshStore.orders);
+        freshStore.newYearPreorders = sanitizePreorderSettings(payload, previous, freshStore.orders, freshStore.pickupPoints);
         return { settings: freshStore.newYearPreorders };
       });
       return send(res, 200, result);

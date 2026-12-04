@@ -1,27 +1,33 @@
-# Product release: implementation and operating guide
+# Шашлык Лайк — текущая версия продукта
 
-Base: `4897229` (`codex/new-year-commerce-redesign`), including all 12 commits beyond main. Existing Node/React/PostgreSQL architecture and order snapshots retained. No AI integration exists in the source; none was invented or replaced.
+Продолжение ветки `codex/full-product-redesign` от `e81e772`, 4 декабря 2026 года. Архитектура React/Vite/Node/PostgreSQL, существующие цены, конфигуратор, интеграции и оригинальные логотипы сохранены. Ручная публикация в Layero не выполнялась. Перенос и push в main разрешены пользователем в финальном сообщении.
 
-## Design
-Charcoal (#100D0B), cream (#FFF8EE), burgundy (#8C1019) in the seasonal mode; warm orange for regular ordering. Existing Onest font, editorial food hero, photographic category navigation, dark recommended-products shelf, distinct festive campaign, readable commerce/profile surfaces. Glass is restricted to navigation and overlay surfaces with solid fallback and reduced-motion handling. All public routes inherit semantic theme tokens. Header/mobile navigation now provides Home, Menu, Cart, Profile; burger contains secondary links. Supplied logo is kept intact, including its black background. Artwork edition is centralized in BrandLogo.tsx; original file retained.
+Подробная приёмка: [rework/ACCEPTANCE.md](rework/ACCEPTANCE.md). Реальные скриншоты: [rework/index.html](rework/index.html). Права профиля и миграция: [rework/PROFILE_AND_MIGRATION.md](rework/PROFILE_AND_MIGRATION.md).
 
-## Orders and preorders
-One compatible cart and existing server-side totals. Mode/date/slot persist through navigation. Admin → New Year orders configures actual dates, time windows, cutoff (Moscow), per-slot and total capacity. No invented production dates or limits. Off by default. Capacity is derived from non-cancelled order reservations inside the existing PostgreSQL row lock; duplicate keys replay the stored result. Cancellation frees capacity; old snapshots remain. Confirmed preorders say scheduled, not cooking. Creation says received, not accepted. Admin order details explicitly mark viewed once; the customer never triggers that event. Status history hides staff identity and internal notes. Admin filters include date, pickup point and kind, with chronological preorder sorting. Internal note is staff-only.
+## Профиль
 
-## Customer verification
-A new device must prove phone ownership with a six-digit OTP delivered through a real provider. If no provider is configured, the page states that SMS login is unavailable, and only scoped orders from protected links retained on that device are shown. Name or four digits alone never reveal a history.
+Основной сценарий больше не зависит от SMS. Имя и полный нормализованный телефон создают контакт; номер уникален на уровне PostgreSQL. Доступ к истории привязан к защищённому устройству и криптографическому коду восстановления. Знание номера не открывает чужие заказы. Повторный вход на доверенном устройстве — по полному номеру. Восстановление заменяет код и отзывает предыдущие устройства, включая совместимые старые сессии. Оформление заказа автоматически создаёт/находит контакт в той же транзакции.
 
-Configure `CUSTOMER_SMS_URL` and `CUSTOMER_SMS_TOKEN` only on the backend. The HTTPS adapter accepts POST JSON `{phone, message, requestId}` with `Authorization: Bearer <token>`; a 2xx reply means accepted for delivery. Integrate the selected SMS vendor behind this contract. No production code is logged, returned, or simulated. Code TTL: five minutes, at most five guesses; request throttles include IP and phone cooldown. Challenges contain HMACs. Verified customer sessions and trusted devices use random 256-bit identifiers, only hashes are stored server-side. HttpOnly SameSite=Lax cookies are Secure in production. Session TTL: one day; trusted device: 30 days. Quick unlock requires an existing trusted device and four matching digits; five wrong guesses lock that device until SMS verification. Logout revokes the current session/device. Custom request header and Origin checks protect mutations. Account endpoints are no-store. Phone history is matched only after real verification. Same-origin deployment is the supported cookie configuration; do not assume cross-site cookies will work on separate frontend/API domains.
+Старый OTP-адаптер не подключён к текущему HTTP API и не нужен для запуска. [SMS_SETUP.md](SMS_SETUP.md) относится только к отдельной будущей интеграции. Сайт не имитирует SMS.
 
-## Data and migration
-Customer account/session/device/challenge collections extend the existing JSONB state additively. Older state without them remains readable. No existing records are removed or reset. Media variants use `scripts/migrations/2026-12-03-media-variants.sql`, created idempotently by the existing startup migration transaction. Originals remain in app_media. New uploads precompute 480/960 WebP variants; existing and AVIF derivatives generate on demand, coalesce requests and cache persistently. Decoder limits: 40 megapixels; bounded work queue. Local file storage remains development-only.
+## Предзаказы
 
-## Validation and release limitations
-`npm run lint`, `npm run build`, `npm test`: successful; 44 tests passed, one PostgreSQL integration test skipped because no isolated PostgreSQL URL exists. Tests exercise real checkout concurrent slot reservation, idempotency, cancellation, staff-view event, cached upload variants, OTP provider HTTP contract, session isolation, replay, logout, CSRF, trusted-device guessing lockout and all original tests.
+В админке задаются реальные даты, точки, интервалы, лимиты, срок приёма по Москве, пауза и праздничные исключения. По умолчанию расписания нет. Клиент видит календарь, окна и понятную причину отсутствия времени. Занятость вычисляется по заказам под существующей транзакционной блокировкой. Отмена освобождает место. Снимки даты/времени/точки и история сохраняются. Просмотр сотрудником не равен подтверждению.
 
-Visual acceptance was continued on Windows on 4 December 2026 using installed Chrome 158 and isolated local data. Multiple screenshot/fix iterations completed: 208 final route screenshots and 160 populated-state screenshots across eight widths and two themes. See [ACCEPTANCE.md](ACCEPTANCE.md), [gallery](acceptance/index.html), and scripts/qa/. Final checks: 46 tests pass, one isolated PostgreSQL integration test remains skipped. Laboratory CDP performance measurements are provided; they are not field CWV or Lighthouse scores. Real SMS delivery, hardware safe-area/GPU checks and PostgreSQL-specific acceptance remain external limitations.
+Тестовая конфигурация на 31.12.2026 существует только в изолированном локальном файловом хранилище. Она не добавляется при старте или миграции production.
 
-Image-byte measurements are file-size comparisons only, not network or CWV measurements. See `image-performance.json`.
+## Визуальная система и производительность
 
-## Deployment
-The latest acceptance task explicitly prohibits merging main or publishing to Layero without a separate permission. Neither was performed. Earlier hosting observations do not establish which ref triggers Layero. No runtime secrets were changed. Do not initialize an empty production database. Preserve existing PostgreSQL backup/rollback procedures. For a subsequently authorized release, use the existing build/start commands and environment, probe /api/health, /api/preorders, /api/customer/session and public pages. Never send test orders to production. SMS remains unavailable until its real adapter is configured; see [SMS_SETUP.md](SMS_SETUP.md).
+У публичных страниц собственные композиции: фотографическая главная, праздничная кампания, типографические доставка/контакты, история бренда, акционный плакат, компактный профиль и чек заказа. Меню сохранено. Стекло используется в функциональном слое: навигация, плавающая панель, переключатели, календарь и раскрытия. Основные поля и товарные поверхности читаемы без прозрачности; предусмотрены fallback и настройки уменьшения эффектов.
+
+Стили старых commerce/admin экранов загружаются по необходимости; админка вынесена в отдельный динамический chunk без смены её API и бизнес-логики. Исправлена повторная загрузка разных размеров hero. Публичный bootstrap загружается раньше; build создаёт Brotli-файлы публичных ресурсов, с проверенным gzip-fallback. Лабораторные измерения находятся в `rework/performance.json`; это не полевые Core Web Vitals и не Lighthouse.
+
+## Запуск и данные
+
+Для разработки: `npm ci`, `npm run dev`. Для production-сборки и локальной проверки: `npm run build`, `npm start`. Проверить `/api/health`, `/api/bootstrap`, `/api/preorders`, `/api/customer/session` и браузерные маршруты.
+
+Production требует постоянную PostgreSQL (`LAYERO_DATABASE_URL` либо `DATABASE_URL`), `PUBLIC_SITE_URL` с HTTPS, `ADMIN_TOKEN_SECRET` от 32 символов и изменённый `ADMIN_PASSWORD` от 12 символов. Секреты не помещать во frontend. Пустую существующую production-БД не инициализировать; `ALLOW_EMPTY_DATABASE_INITIALIZATION` остаётся false.
+
+Аддитивная миграция `scripts/migrations/2026-12-04-customer-contacts.sql` создаёт уникальную проекцию контактов. Старые аккаунты и заказы не объединяются и не удаляются. Перед выпуском провести read-only аудит копии данных по инструкции в PROFILE_AND_MIGRATION.md. Миграции media, idempotency и защита версий сохранены.
+
+Локальная приёмка использует Node 24, установленный Chrome 158, отдельный файл данных и отключённые внешние уведомления. Отдельной тестовой PostgreSQL, Safari/iOS и реальных полевых метрик в этой среде нет. Ограничения и точные результаты приведены в отчёте приёмки. Push в main разрешён пользователем. Ручная публикация в Layero отдельно не запускается.

@@ -2,6 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <script>if (!location.pathname.startsWith('/admin')) window.__slBootstrap = fetch('/api/bootstrap', {headers: {accept: 'application/json'}}).catch(() => null);</script>
     <script>try { document.documentElement.dataset.winter = localStorage.getItem("winter-mode") === "on" ? "on" : "off"; } catch {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="preload" href="/fonts/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin />
@@ -9,9 +10,8 @@
       if (location.pathname === "/") {
         const food = document.createElement("link");
         food.rel = "preload"; food.as = "image"; food.type = "image/avif";
-        food.imageSrcset = "/assets/grill-pork-480.avif 480w, /assets/grill-pork-900.avif 900w, /assets/grill-pork-1440.avif 1440w";
-        food.imageSizes = "(max-width:700px) 100vw, 75vw";
-        food.fetchPriority = "high";
+        food.href = matchMedia('(max-width:700px)').matches ? '/assets/grill-pork-480.avif' : '/assets/grill-pork-900.avif';
+        food.fetchPriority = 'high';
         document.head.append(food);
       }
     </script>
@@ -30,7 +30,7 @@
     <meta property="og:url" content="https://shashlik-like.ru/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://shashlik-like.ru/" />
-    <link rel="icon" href="/assets/brand-new-year-192.png" />
+    <link rel="icon" type="image/webp" href="/assets/brand-new-year-128.webp" />
     <link rel="apple-touch-icon" href="/assets/brand-new-year-192.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>Шашлык с доставкой в Воронеже | Шашлык Лайк</title>

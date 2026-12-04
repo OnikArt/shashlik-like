@@ -2,6 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeAddress, validateDeliveryAddress } from "../server/address-service.js";
 
+test('formatted addresses retain one city and preserve numbered street names',()=>{
+ const first=validateDeliveryAddress('Воронеж, Московский проспект, 114');
+ assert.equal(first.formattedAddress,'Воронеж, Московский проспект, 114');
+ assert.equal(validateDeliveryAddress(first.formattedAddress).formattedAddress,first.formattedAddress);
+ const numbered=validateDeliveryAddress('Воронеж, улица 9 Января, 300А');
+ assert.equal(numbered.street,'улица 9 Января');assert.equal(numbered.house,'300А');
+ assert.equal(validateDeliveryAddress('Воронежская улица, 9').street,'Воронежская улица');
+});
+
 test("delivery address requires a house", () => {
   assert.throws(() => validateDeliveryAddress("улица Ленина"), /номер дома/i);
 });

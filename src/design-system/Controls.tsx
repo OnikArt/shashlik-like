@@ -106,7 +106,7 @@ function Overlay({ title, children, onClose, sheet }: { title: string; children:
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
     };
   }, []);
-  return <dialog ref={ref} className={sheet ? s.sheet : s.modal} aria-labelledby={titleId} onCancel={onClose}>
+  return <dialog ref={ref} className={sheet ? s.sheet : s.modal} data-glass="overlay" aria-labelledby={titleId} onCancel={onClose}>
     <header><h2 id={titleId}>{title}</h2><IconButton label="Закрыть окно" onClick={onClose}><X size={20} /></IconButton></header>{children}</dialog>;
 }
 type OverlayProps = Omit<Parameters<typeof Overlay>[0], "sheet">;

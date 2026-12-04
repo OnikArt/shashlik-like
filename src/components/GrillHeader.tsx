@@ -23,6 +23,14 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
   const location = useLocation();
   const dock = true;
   const [panel, setPanel] = useState<"catalog" | "phones" | "mobile" | null>(null);
+  const [keyboard, setKeyboard] = useState(false);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const update = () => setKeyboard(Boolean(viewport && window.innerHeight - viewport.height > 180 && document.activeElement?.matches('input,textarea,select')));
+    viewport?.addEventListener('resize', update);
+    document.addEventListener('focusout', update);
+    return () => {viewport?.removeEventListener('resize', update);document.removeEventListener('focusout', update);};
+  }, []);
   useEffect(() => setPanel(null), [location.key]);
   useEffect(() => {
     const query = window.matchMedia("(min-width: 960px)");
@@ -35,7 +43,7 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
   const cartLabel = `Открыть корзину, товаров ${count}, ${money(total)}`;
   const cartContent = <><ShoppingBag size={19}/><span>{count ? money(total) : "Корзина"}</span>{count > 0 && <b key={count}>{count}</b>}</>;
   return <header className={tokens.scope + " " + s.header} data-grill-header="">
-    <div className={s.bar}>
+    <div className={s.bar} data-glass="navigation">
       <Link className={s.brand} to="/" aria-label="Шашлык Лайк, главная"><EditionLogo winter={winter} /><span>Шашлык Лайк</span></Link>
       <nav className={s.desktopNav} aria-label="Основная навигация">
         <Dropdown label="Меню" open={panel === "catalog"} onOpen={v => setPanel(v ? "catalog" : null)}><CategoryLinks categories={categories} /></Dropdown>
@@ -51,7 +59,7 @@ export function GrillHeader({ categories, phones, count, total, onCart, favorite
         <button className={s.burger} type="button" aria-label="Открыть меню" aria-expanded={panel === "mobile"} onClick={() => setPanel("mobile")}><Menu size={22}/></button>
       </div>
     </div>
-    {dock && <nav className={s.dock} aria-label="Быстрая навигация">
+    {dock && <nav className={s.dock} data-glass="floating" data-keyboard={keyboard || undefined} aria-label="Быстрая навигация">
       <NavLink to="/" end><House size={19}/>Главная</NavLink><Link to="/menu" aria-current={location.pathname === "/menu" || location.pathname.startsWith("/product/") ? "page" : undefined}><Grid2X2 size={19}/>Меню</Link>
       <NavLink to="/cart" aria-label={`Корзина, товаров ${count}`}><ShoppingBag size={19}/>Корзина{count>0&&<b className={s.count}>{count}</b>}</NavLink>
       <NavLink to="/profile"><UserRound size={19}/>Профиль</NavLink>

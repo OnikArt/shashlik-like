@@ -64,10 +64,10 @@
 }
 
 :global([data-winter="on"]) :is(.scope, .winterPalette, :global(.public-product)) {
- --background:#f0f4f3;--surface:#fbfdfc;--surface-secondary:#e4eae7;--cream:#fff8ee;
- --text:#100d0b;--heading:#100d0b;--text-secondary:#52605a;--accent:#b91c24;
+ --background:#f1f5f8;--surface:#fbfdff;--surface-secondary:#e8eef4;--cream:#fff8ee;
+ --text:#100d0b;--heading:#100d0b;--text-secondary:#52606d;--accent:#b91c24;
  --brand:#8c1019;--brand-hover:#6b0c13;--brand-active:#51080e;--promo:#8c1019;
- --selection:#f7e7e1;--border:#c8d3cd;--control-border:#687d72;--focus:#18576c;--disabled:#52605a;--scrim:rgb(16 13 11 / 65%);
+ --selection:#f7e7e1;--border:#cbd5df;--control-border:#6b7b8b;--focus:#18576c;--disabled:#52606d;--scrim:rgb(16 13 11 / 65%);
 }
 .scope, :global(.public-product) {
  --text-primary:var(--text);--text-muted:var(--text-secondary);--text-on-dark:#fff8ee;--text-muted-on-dark:#d5c7b9;--text-on-accent:#fff;

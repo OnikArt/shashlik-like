@@ -1,0 +1,2631 @@
+[
+  {
+    "path": "/",
+    "winter": false,
+    "width": 390,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 106,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 1.199999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 2.300000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 3
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 17771,
+        "duration": 4
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.899999976158142
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 13.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.7000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0.7999999821186066
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 1.7999999821186066
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 1.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 1
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 0.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-promo-640.avif",
+        "bytes": 23471,
+        "duration": 3.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.jpg",
+        "bytes": 72240,
+        "duration": 3.5999999940395355
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": false,
+    "width": 390,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 42,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.600000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 5.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 10.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 371,
+        "duration": 5.200000017881393
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": false,
+    "width": 390,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 39,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 5.700000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 54.70000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.30000001192092896
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.jpg",
+        "bytes": 209228,
+        "duration": 5.700000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 50.79999998211861
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": false,
+    "width": 390,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 28,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.07,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 6.300000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 10
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.400000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 241106,
+        "duration": 3.2000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 8.599999994039536
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": false,
+    "width": 390,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 46,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6.0999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.299999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.30000001192092896
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": false,
+    "width": 390,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 26,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 11.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1.2000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": false,
+    "width": 390,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 46,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 40.89999997615814
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 42
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 48.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.3999999761581421
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": false,
+    "width": 390,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 28,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 13
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "winter": false,
+    "width": 1440,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 109,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+        "bytes": 101998,
+        "duration": 3.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 46.39999997615814
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 47.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 52.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.jpg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-promo-1280.avif",
+        "bytes": 59733,
+        "duration": 3.2000000178813934
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": false,
+    "width": 1440,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 45,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.700000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 5.600000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 14.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 2.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 371,
+        "duration": 4.199999988079071
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": false,
+    "width": 1440,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 42,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6.299999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.29999998211860657
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.jpg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 9.300000011920929
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": false,
+    "width": 1440,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 31,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.07,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 48.80000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 50.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 54.400000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 9.400000005960464
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": false,
+    "width": 1440,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 49,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 7
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 11.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1.100000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": false,
+    "width": 1440,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 29,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6.0999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.30000001192092896
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+        "bytes": 59047,
+        "duration": 4.5
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": false,
+    "width": 1440,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 49,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 6.0999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 7.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": false,
+    "width": 1440,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 31,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 45.80000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 47.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 53.70000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "winter": true,
+    "width": 390,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 106,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 1.199999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 46.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 48.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 52.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.7999999821186066
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-promo-1280.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": true,
+    "width": 390,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 42,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 41.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 47.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 371,
+        "duration": 34.900000005960464
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": true,
+    "width": 390,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 39,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 6.300000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 7.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 2.0999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.jpg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 9.599999994039536
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": true,
+    "width": 390,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 28,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.11,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 6.600000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 9.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 16.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 11.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": true,
+    "width": 390,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 46,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 48.29999998211861
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 54.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.6000000238418579
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": true,
+    "width": 390,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 26,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 21.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 28.700000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": true,
+    "width": 390,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 46,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 7.100000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": true,
+    "width": 390,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 28,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 61,
+      "visible": true,
+      "top": 839,
+      "bottom": 900
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 7.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 15
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "winter": true,
+    "width": 1440,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 109,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+        "bytes": 0,
+        "duration": 0.7000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 6.199999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 7.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.jpg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/placeholder.svg",
+        "bytes": 0,
+        "duration": 1.199999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 1.199999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 1.199999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 1.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-promo-1280.avif",
+        "bytes": 0,
+        "duration": 0.800000011920929
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": true,
+    "width": 1440,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 45,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 59
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 371,
+        "duration": 49.900000005960464
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": true,
+    "width": 1440,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 42,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 55.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.jpg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 50.599999994039536
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": true,
+    "width": 1440,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 31,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.11,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 48.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 50.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 96
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 48.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": true,
+    "width": 1440,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 49,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 49.39999997615814
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 54.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": true,
+    "width": 1440,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 29,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 40.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 42.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 48.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/shashlik-hero-optimized.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": true,
+    "width": 1440,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 49,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 39.80000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 41.20000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 47.60000002384186
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": true,
+    "width": 1440,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 31,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CDdR1uhK.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-Cz9Rsxla.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 13109,
+        "duration": 4.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders",
+        "bytes": 395,
+        "duration": 6
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 12.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.30000001192092896
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  }
+]

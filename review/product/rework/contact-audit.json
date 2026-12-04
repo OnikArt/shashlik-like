@@ -1,0 +1,15 @@
+{
+  "kind": "read-only; no automatic reconciliation",
+  "contacts": {
+    "count": 5,
+    "invalidIds": [],
+    "duplicateGroups": []
+  },
+  "legacyAccounts": {
+    "count": 0,
+    "invalidIds": [],
+    "duplicateGroups": []
+  },
+  "grantCount": 34,
+  "note": "Several device grants may reference one contact. Grants are rights, not duplicate contacts. Legacy duplicate accounts require proof review; do not merge on a phone match."
+}

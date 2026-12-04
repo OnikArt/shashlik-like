@@ -703,7 +703,7 @@
 }
 .admin-editor-close {
   align-items: center;
-  background: #222 !important;
+  background: var(--color-surface-soft) !important;
   border: 1px solid var(--admin-line) !important;
   border-radius: 50%;
   color: #fff;
@@ -719,12 +719,12 @@
   padding: 15px 0 2px;
 }
 .order-editor h4 {
-  color: #fff;
+  color: var(--admin-text);
   font-size: 15px;
   margin: 0 0 10px;
 }
 .order-editor p {
-  color: #d2d3d1;
+  color: var(--admin-text);
   line-height: 1.5;
 }
 .order-editor .muted {

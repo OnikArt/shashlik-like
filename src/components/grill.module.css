@@ -77,3 +77,10 @@
 @supports(backdrop-filter:blur(16px)){.bar,.header .dock{backdrop-filter:blur(16px) saturate(1.2)}}
 @media(max-width:1100px) and (min-width:960px){.brand span{display:none}.desktopNav>a{font-size:13px;padding-inline:5px}}
 @media(max-width:700px){.header .cart{display:none!important}.bar{min-height:70px}.brand img{width:52px;height:52px}.brand span{font-size:14px}.header .dock{z-index:100}.dock a,.dock button{min-height:54px}.dock a{font-size:11px}}
+
+.header{background:transparent;border:0;padding:10px 0 8px;pointer-events:none;top:0}.header .bar{pointer-events:auto;width:min(calc(100% - 32px),1408px);padding:8px 18px;min-height:76px;background:rgb(var(--glass-tint,255 250 243)/.78);border:1px solid #ffffffb3;border-radius:22px;backdrop-filter:blur(22px) saturate(1.45)}.brand span{font-size:18px}.brand img{width:54px;height:54px}.header .dock{pointer-events:auto;background:rgb(var(--glass-tint,255 250 243)/.78);border:1px solid #ffffffb3;backdrop-filter:blur(24px) saturate(1.45)}
+@media(max-width:1100px) and (min-width:960px){.brand span{display:none}}
+@media(max-width:700px){.header .bar{width:calc(100% - 20px);padding:7px 12px;min-height:68px;border-radius:20px}.brand img{width:48px;height:48px}.header .brand span{font-size:14px}.header .dock{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;max-width:460px;margin-inline:auto;border-radius:28px;gap:3px}.dock a{min-height:56px;font-size:12px;gap:4px;padding:5px 0;border-radius:21px}.dock [aria-current=page]{border-radius:21px;background:var(--brand);color:#fff}.dock [aria-current=page] .count{background:#fff;color:var(--brand)}.header .dock[data-keyboard=true]{display:none}:global(.public-product){padding-bottom:calc(88px + env(safe-area-inset-bottom))}:global(body):has(.dock) :global(.toast){bottom:calc(94px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-transparency:reduce){.header .bar,.header .dock{background:var(--surface);backdrop-filter:none}}
+
+@media(max-width:700px){.dock a{font-size:14px;min-height:58px}.count{font-size:12px;min-width:19px;height:19px}}

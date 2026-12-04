@@ -1,4 +1,4 @@
-const housePattern = /(?:^|[,\s])(?:д(?:ом)?\.?\s*)?(\d+[а-яa-z]?(?:[/-]\d+[а-яa-z]?)?)(?:\s|,|$)/iu;
+const housePattern = /(?:^|[,\s])(?:д(?:ом)?\.?\s*)?(\d+[а-яa-z]?(?:[/-]\d+[а-яa-z]?)?)(?:\s|,|$)/giu;
 const explicitCityPattern = /(?:^|,|\s)г(?:ород)?\.?\s*([^,]+)(?:,|$)/iu;
 
 export class AddressValidationError extends Error {
@@ -29,16 +29,16 @@ export function validateDeliveryAddress(value) {
     throw new AddressValidationError("Сейчас доставка работает только по Воронежу", "outside_delivery_city");
   }
 
-  const houseMatch = input.match(housePattern);
+  const houseMatch = [...input.matchAll(housePattern)].at(-1);
   if (!houseMatch) {
     throw new AddressValidationError("Добавьте номер дома и выберите точный адрес", "house_required");
   }
 
   const house = houseMatch[1];
-  const street = input
+  const withoutHouse = input.slice(0,houseMatch.index) + ' ' + input.slice(houseMatch.index+houseMatch[0].length);
+  const street = withoutHouse
     .replace(explicitCityPattern, " ")
-    .replace(houseMatch[0], " ")
-    .replace(/\b(?:Россия|Воронежская область|Воронеж)\b/giu, " ")
+    .replace(/(?<![\p{L}\p{N}])(?:Россия|Воронежская область|Воронеж)(?![\p{L}\p{N}])/giu, " ")
     .replace(/^[,\s]+|[,\s]+$/g, "")
     .replace(/\s+/g, " ");
 

@@ -1,0 +1,22 @@
+/* Final commerce composition. Shared tokens own all text and surface colours. */
+.public-product .summary-panel,.public-product .cart-drawer-panel{container-type:inline-size}
+.public-product .checkout-page{background:var(--background);padding:44px var(--gutter) 70px!important}
+.public-product .checkout-page>.home-container{max-width:1180px!important;width:100%!important;padding:0!important}
+.public-product .checkout-grid{gap:54px!important;align-items:start}
+.public-product .checkout-grid>.checkout-form-card{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.public-product .checkout-step{padding:0 0 28px!important;margin-bottom:28px!important;border:0!important;border-bottom:1px solid var(--border)!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+.public-product .checkout-step h2{color:var(--text);font-size:23px!important;letter-spacing:-.04em}
+.public-product .checkout-input-wrap{background:var(--surface)!important;border-color:var(--control-border)!important}
+.public-product .checkout-input-wrap :is(input,textarea,select){color:var(--text)!important;background:transparent!important}
+.public-product .checkout-input-wrap :is(input,textarea)::placeholder{color:var(--text-secondary)!important;opacity:1}
+.public-product .checkout-grid .summary-panel{padding:24px!important;border:1px solid var(--border)!important;background:var(--surface)!important;border-radius:18px!important;box-shadow:0 16px 40px #100d0b09!important}
+.public-product .checkout-grid .checkout-submit{border-radius:12px!important;font-size:16px!important;background:var(--brand)!important;color:var(--text-on-accent)!important}
+.public-product .checkout-profile-note{display:flex;gap:10px;align-items:flex-start;color:var(--text-secondary);font:450 14px/1.6 var(--font);padding:0 0 26px}.checkout-profile-note svg{flex:none;color:var(--brand)}
+.public-product .order-status-shell main{padding-block:35px 70px}.public-product .order-status-tracker{background:var(--surface)!important;border:1px solid var(--border)!important;border-radius:20px!important}.public-product .order-status-card{box-shadow:none!important;border-radius:0!important;background:transparent!important;border:0!important;border-top:1px solid var(--border)!important;padding:28px 0!important}.public-product .order-status-details{gap:56px!important}.public-product .order-status-current{background:var(--selection)!important;color:var(--text)!important;border-radius:12px!important}.public-product .order-status-current :is(small,b){color:var(--text-secondary)!important}.public-product .order-status-item{background:transparent!important;border-bottom:1px solid var(--border)!important}
+@media(max-width:800px){.public-product .checkout-page{padding:24px 16px 44px!important}.public-product .checkout-grid{gap:8px!important}.public-product .checkout-grid .summary-panel{padding:20px 16px!important}.public-product .checkout-step{padding-bottom:24px!important;margin-bottom:24px!important}.public-product .order-status-details{gap:24px!important}}
+
+.public-product .field-hint{color:var(--text-secondary)!important}.public-product .order-status-tracker .pending{opacity:1!important}.public-product .order-status-tracker .pending :is(span,small,i,svg){color:var(--text-secondary)!important}.public-product .order-status-tracker .pending i{border-color:var(--control-border)!important}
+
+.public-product .order-status-price-row span{color:var(--text-secondary)!important}
+
+@media(min-width:801px){.public-product .order-status-tracker>ol{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));row-gap:24px}}

@@ -1,0 +1,4 @@
+import {Chrome,inspectPage} from './chrome-harness.mjs';
+import {mkdir,writeFile} from 'node:fs/promises';
+const folder=process.env.QA_CAPTURE_FOLDER||'review/product/rework/iteration-1';await mkdir(folder,{recursive:true});const c=await Chrome.isolated(),checks=[];
+try{await c.goto('/');for(const winter of [false,true]){await c.eval(`localStorage.setItem('winter-mode','${winter?'on':'off'}')`);for(const width of [390,1440]){await c.size(width);for(const path of ['/','/profile','/new-year','/cart','/delivery','/about','/contacts','/promotions']){await c.goto(path);await c.screenshot(`${folder}/${winter?'winter':'regular'}-${width}-${path==='/'?'home':path.slice(1)}.jpg`);checks.push({path,winter,width,...await c.eval(inspectPage)});}console.log(JSON.stringify({winter,width}));}}}finally{await c.close();await writeFile(folder+'/checks.json',JSON.stringify(checks,null,2));}

@@ -637,7 +637,8 @@ body {
   --admin-bg: #faf7f2;
   --admin-panel: #fff;
   --admin-text: #211d1a;
-  --admin-muted: #7c7671;
+  --admin-muted: var(--color-muted);
+  --color-text-muted: var(--color-muted);
   --admin-border: #e8ded4;
 }
 .admin-shell :is(input, select, textarea),

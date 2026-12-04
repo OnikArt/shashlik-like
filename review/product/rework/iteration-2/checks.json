@@ -1,0 +1,5090 @@
+[
+  {
+    "path": "/",
+    "winter": false,
+    "width": 390,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 108,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 1.300000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 2.0999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 3.0999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 10.700000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 13
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 23.200000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.7000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 1.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 1.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 556887,
+        "duration": 4.299999982118607
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": false,
+    "width": 390,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 36,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Вход",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            255.00000000000003,
+            250.615,
+            244.23,
+            1
+          ],
+          "ratio": 18.73,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 10.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 11.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 20.700000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 341,
+        "duration": 6.899999976158142
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0.5
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": false,
+    "width": 390,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 79,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выбрать время",
+          "tag": "A",
+          "class": "_glassLink_5tuo7_1",
+          "color": "rgb(36, 25, 22)",
+          "background": [
+            237.25,
+            203,
+            184.25,
+            1
+          ],
+          "ratio": 11.3,
+          "required": 4.5
+        },
+        {
+          "text": "Доставка",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            255,
+            251.25,
+            246,
+            1
+          ],
+          "ratio": 18.82,
+          "required": 4.5
+        },
+        {
+          "text": "декабрь 2026 г.",
+          "tag": "STRONG",
+          "class": "",
+          "color": "rgb(36, 25, 22)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 16.62,
+          "required": 4.5
+        },
+        {
+          "text": "Пн",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Вт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Ср",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Чт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Пт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Сб",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Вс",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "1",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "2",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "3",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "4",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "5",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "6",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "7",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "8",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "9",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "10",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "11",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "12",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "13",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "14",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "15",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "16",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "17",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "18",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "19",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "20",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "21",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "22",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "23",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "24",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "25",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "26",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "27",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "28",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "29",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "30",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 48.70000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 50.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 59.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": false,
+    "width": 390,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 28,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.07,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 10.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 54.20000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/legacy-Be2c71NI.css",
+        "bytes": 96040,
+        "duration": 21.200000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 61.80000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 39.30000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 241106,
+        "duration": 3.300000011920929
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": false,
+    "width": 390,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 59,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 8.199999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 56.70000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 64.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": false,
+    "width": 390,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 53,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 43.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 45.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 53.20000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": false,
+    "width": 390,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 52,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 7.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 11.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 21.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": false,
+    "width": 390,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 33,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 7.299999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 8
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 19.30000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "winter": false,
+    "width": 1440,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 119,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+        "bytes": 101998,
+        "duration": 3.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 9.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 12.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 20.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.3999999761581421
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": false,
+    "width": 1440,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 39,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Вход",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            255.00000000000003,
+            250.615,
+            244.23,
+            1
+          ],
+          "ratio": 18.73,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 9
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 12.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 24.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.6000000238418579
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 341,
+        "duration": 8.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": false,
+    "width": 1440,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 82,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выбрать время",
+          "tag": "A",
+          "class": "_glassLink_5tuo7_1",
+          "color": "rgb(36, 25, 22)",
+          "background": [
+            237.25,
+            203,
+            184.25,
+            1
+          ],
+          "ratio": 11.3,
+          "required": 4.5
+        },
+        {
+          "text": "Доставка",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            255,
+            251.25,
+            246,
+            1
+          ],
+          "ratio": 18.82,
+          "required": 4.5
+        },
+        {
+          "text": "декабрь 2026 г.",
+          "tag": "STRONG",
+          "class": "",
+          "color": "rgb(36, 25, 22)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 16.62,
+          "required": 4.5
+        },
+        {
+          "text": "Пн",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Вт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Ср",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Чт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Пт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Сб",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "Вс",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(110, 100, 94)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 5.59,
+          "required": 4.5
+        },
+        {
+          "text": "1",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "2",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "3",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "4",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "5",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "6",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "7",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "8",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "9",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "10",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "11",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "12",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "13",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "14",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "15",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "16",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "17",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "18",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "19",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "20",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "21",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "22",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "23",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "24",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "25",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "26",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "27",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "28",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "29",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        },
+        {
+          "text": "30",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(97, 89, 84)",
+          "background": [
+            255,
+            251,
+            245.39999999999998,
+            1
+          ],
+          "ratio": 6.65,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 9
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 59.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 68.90000000596046
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": false,
+    "width": 1440,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 31,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            255,
+            253,
+            249,
+            1
+          ],
+          "ratio": 1.07,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 13.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 16.600000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/legacy-Be2c71NI.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 66.2000000178814
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.7999999821186066
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 56.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": false,
+    "width": 1440,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 62,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 44.39999997615814
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 46.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 55.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.7000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": false,
+    "width": 1440,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 56,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 11
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 13.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 24.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.8999999761581421
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": false,
+    "width": 1440,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 55,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0.6000000238418579
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 8.899999976158142
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 12.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 22.399999976158142
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": false,
+    "width": 1440,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 36,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 9.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 11.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 22.80000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "winter": true,
+    "width": 390,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 108,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 51.20000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 53.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 65.59999999403954
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": true,
+    "width": 390,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 36,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Вход",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            246.07500000000002,
+            248.84500000000003,
+            250.23,
+            1
+          ],
+          "ratio": 18.29,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 9.299999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 14.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 30.600000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 341,
+        "duration": 11.600000023841858
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0.7000000178813934
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": true,
+    "width": 390,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 79,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выбрать время",
+          "tag": "A",
+          "class": "_glassLink_5tuo7_1",
+          "color": "rgb(32, 27, 26)",
+          "background": [
+            218,
+            190,
+            194.5,
+            1
+          ],
+          "ratio": 9.84,
+          "required": 4.5
+        },
+        {
+          "text": "Доставка",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            245.75,
+            249.25,
+            251.25,
+            1
+          ],
+          "ratio": 18.34,
+          "required": 4.5
+        },
+        {
+          "text": "декабрь 2026 г.",
+          "tag": "STRONG",
+          "class": "",
+          "color": "rgb(32, 27, 26)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 16.09,
+          "required": 4.5
+        },
+        {
+          "text": "Пн",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Вт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Ср",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Чт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Пт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Сб",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Вс",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "1",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "2",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "3",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "4",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "5",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "6",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "7",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "8",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "9",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "10",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "11",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "12",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "13",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "14",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "15",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "16",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "17",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "18",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "19",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "20",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "21",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "22",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "23",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "24",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "25",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "26",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "27",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "28",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "29",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "30",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 9.300000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 12.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 26
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": true,
+    "width": 390,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 28,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.11,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 8.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 14.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/legacy-Be2c71NI.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 24.200000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 16.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": true,
+    "width": 390,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 59,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 40
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 41.70000001788139
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 50.89999997615814
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": true,
+    "width": 390,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 53,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 54.400000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 56.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 66.09999999403954
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": true,
+    "width": 390,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 52,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 13.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 16
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 25.80000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": true,
+    "width": 390,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 33,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 70,
+      "visible": true,
+      "top": 820,
+      "bottom": 890
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 9.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 13.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 22.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "winter": true,
+    "width": 1440,
+    "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 119,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+        "bytes": 0,
+        "duration": 0.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 1.0999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 41.69999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 43.900000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 51.80000001192093
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 2
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+        "bytes": 0,
+        "duration": 0.699999988079071
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+        "bytes": 0,
+        "duration": 1.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+        "bytes": 0,
+        "duration": 1.7000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+        "bytes": 0,
+        "duration": 1.7000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+        "bytes": 0,
+        "duration": 0.699999988079071
+      }
+    ]
+  },
+  {
+    "path": "/profile",
+    "winter": true,
+    "width": 1440,
+    "title": "Профиль | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 39,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Вход",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            246.07500000000002,
+            248.84500000000003,
+            250.23,
+            1
+          ],
+          "ratio": 18.29,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 48.79999998211861
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 51.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 98
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/customer/session",
+        "bytes": 341,
+        "duration": 41.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-900.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/new-year",
+    "winter": true,
+    "width": 1440,
+    "title": "Новогодний предзаказ шашлыка в Воронеже | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 82,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выбрать время",
+          "tag": "A",
+          "class": "_glassLink_5tuo7_1",
+          "color": "rgb(32, 27, 26)",
+          "background": [
+            218,
+            190,
+            194.5,
+            1
+          ],
+          "ratio": 9.84,
+          "required": 4.5
+        },
+        {
+          "text": "Доставка",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(16, 13, 11)",
+          "background": [
+            245.75,
+            249.25,
+            251.25,
+            1
+          ],
+          "ratio": 18.34,
+          "required": 4.5
+        },
+        {
+          "text": "декабрь 2026 г.",
+          "tag": "STRONG",
+          "class": "",
+          "color": "rgb(32, 27, 26)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 16.09,
+          "required": 4.5
+        },
+        {
+          "text": "Пн",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Вт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Ср",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Чт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Пт",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Сб",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "Вс",
+          "tag": "SPAN",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "1",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "2",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "3",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "4",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "5",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "6",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "7",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "8",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "9",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "10",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "11",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "12",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "13",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "14",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "15",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "16",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "17",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "18",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "19",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "20",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "21",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "22",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "23",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "24",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "25",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "26",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "27",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "28",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "29",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        },
+        {
+          "text": "30",
+          "tag": "BUTTON",
+          "class": "",
+          "color": "rgb(82, 96, 90)",
+          "background": [
+            245.4,
+            249,
+            251.2,
+            1
+          ],
+          "ratio": 6.24,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 1.2000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 10.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 13.200000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 22.599999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-1440.avif",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/cart",
+    "winter": true,
+    "width": 1440,
+    "title": "Корзина | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 31,
+      "failures": [],
+      "manual": [
+        {
+          "text": "Выберите блюдо по вкусу",
+          "tag": "H2",
+          "class": "",
+          "color": "rgb(255, 255, 255)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.11,
+          "required": 3
+        },
+        {
+          "text": "Шашлык, шаурма и другие блюда уже ждут вас в меню.",
+          "tag": "P",
+          "class": "",
+          "color": "rgb(255, 243, 232)",
+          "background": [
+            240,
+            244,
+            243,
+            1
+          ],
+          "ratio": 1.02,
+          "required": 4.5
+        }
+      ]
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 8.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 12.300000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/legacy-Be2c71NI.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 25.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.7000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 16.799999982118607
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/home-hero-cinematic.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/delivery",
+    "winter": true,
+    "width": 1440,
+    "title": "Доставка шашлыка по Воронежу | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 62,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 48.79999998211861
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 51
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 60.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1.4000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/about",
+    "winter": true,
+    "width": 1440,
+    "title": "О Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 56,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0.7999999821186066
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 7.9000000059604645
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 13.300000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 22.400000005960464
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.5999999940395355
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/cinematic-grill-optimized.jpg",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/contacts",
+    "winter": true,
+    "width": 1440,
+    "title": "Контакты | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 55,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 8.899999976158142
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 13.200000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 25.19999998807907
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 0.800000011920929
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  },
+  {
+    "path": "/promotions",
+    "winter": true,
+    "width": 1440,
+    "title": "Акции | Шашлык Лайк",
+    "overflow": false,
+    "clippedControls": [],
+    "badImages": [],
+    "contrast": {
+      "checked": 36,
+      "failures": [],
+      "manual": []
+    },
+    "dock": {
+      "count": 4,
+      "labels": [
+        "Главная",
+        "Меню",
+        "Корзина",
+        "Профиль"
+      ],
+      "height": 0,
+      "visible": false,
+      "top": 0,
+      "bottom": 0
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-DXxcv1vH.js",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/index-CxRtZtfS.css",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+        "bytes": 0,
+        "duration": 0
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/bootstrap",
+        "bytes": 14759,
+        "duration": 8.5
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+        "bytes": 1821,
+        "duration": 12.700000017881393
+      },
+      {
+        "name": "http://127.0.0.1:4197/api/analytics",
+        "bytes": 317,
+        "duration": 23.099999994039536
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-192.png",
+        "bytes": 0,
+        "duration": 1.2000000178813934
+      },
+      {
+        "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+        "bytes": 0,
+        "duration": 0
+      }
+    ]
+  }
+]

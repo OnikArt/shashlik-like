@@ -18,6 +18,6 @@ export function Dropdown({ label, children, icon, open, onOpen, align = "start" 
     <button type="button" aria-label={label} aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => onOpen(!open)}>
       {icon || <>{label}<ChevronDown size={15}/></>}
     </button>
-    {open && <div id={id} className={s.popover} onClick={e => { if ((e.target as Element).closest("a")) onOpen(false); }}>{children}</div>}
+    {open && <div id={id} className={s.popover} data-glass="overlay" onClick={e => { if ((e.target as Element).closest("a")) onOpen(false); }}>{children}</div>}
   </div>;
 }
