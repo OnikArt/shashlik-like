@@ -17,7 +17,7 @@ try{
  let r=await req('/api/customer/session');assert.equal(r.body.authenticated,false);assert.equal('orders' in r.body,false);assert.equal('smsAvailable' in r.body,false);pass('02. Анонимная сессия не возвращает историю и не требует SMS');
  const formats=['+7 (900) 000-45-67','8 900 000 45 67','9000004567','+79000004567'];
  const registrations=await Promise.all(formats.map(phone=>req('/api/customer/register',{name:'Тест контакта',phone})));registrations.forEach(r=>assert.equal(r.status,200));const owner=registrations[0],cookie=owner.cookie;
- const store=JSON.parse(await readFile(path.join(os.tmpdir(),'shashlik-rework-20261204/store.json'),'utf8'));assert.equal(store.customerContacts.filter(c=>c.phone==='+79000004567').length,1);pass('03. Четыре формата телефона при параллельной регистрации создают один контакт');
+ const store=JSON.parse(await readFile(process.env.QA_STORE_PATH||path.join(os.tmpdir(),'shashlik-rework-20261204/store.json'),'utf8'));assert.equal(store.customerContacts.filter(c=>c.phone==='+79000004567').length,1);pass('03. Четыре формата телефона при параллельной регистрации создают один контакт');
  const separate=await req('/api/customer/register',{name:'Тест контакта',phone:'9000004568'});assert.equal(separate.status,200);assert.notEqual(separate.body.profile.phone,owner.body.profile.phone);pass('04. Совпадающее имя не объединяет разные телефоны');
  const payload={customerName:'Тест контакта',phone:'8(900)000-45-67',deliveryType:'pickup',pickupPointId:point.id,paymentMethod:'CARD_ON_DELIVERY',items:[{productId:'pork-neck',quantity:100,addons:[]}],total:1};
  const idem=randomUUID();r=await req('/api/orders',payload,{cookie,key:idem});assert.equal(r.status,201);const regular=r.body.order;created.push(regular);assert.ok(r.cookie);const orderCookie=r.cookie;pass('05. Обычный заказ создаёт защищённую сессию в той же транзакции');
@@ -54,5 +54,5 @@ try{
 }finally{
  for(const order of created)await cancel(order);
  if(saved)await config(saved);
- await writeFile('review/product/rework/api-scenarios.json',JSON.stringify({environment:'localhost:4197, isolated test file; no production requests',passed:results.length,results},null,2));
+ await writeFile((process.env.QA_REVIEW_DIR||'review/product/rework')+'/api-scenarios.json',JSON.stringify({environment:'localhost:4197, isolated test file; no production requests',passed:results.length,results},null,2));
 }

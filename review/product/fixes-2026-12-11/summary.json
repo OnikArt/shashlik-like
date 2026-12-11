@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "environment": "isolated localhost file storage, installed Chrome; no production test orders or external messages",
+  "screenshots": 123,
+  "homeViewportChecks": 24,
+  "bookingViewportChecks": 24,
+  "phoneChecks": 15,
+  "browserScenarios": 13,
+  "staffScenarios": 5,
+  "apiScenarios": 34,
+  "hiddenHomeActions": 0,
+  "hiddenBookingActions": 0,
+  "overflow": 0,
+  "tests": {
+    "total": 60,
+    "passed": 59,
+    "skipped": 1,
+    "failed": 0
+  }
+}

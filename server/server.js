@@ -1802,9 +1802,11 @@ function groupNotificationChats(store, eventType) {
 
 function telegramGroupOrderMessage(order) {
   const lines = [
-    `🔥 Заказ #${order.orderNumber}`,
+    (order.orderType === "new_year" ? "🎄 НОВОГОДНИЙ ПРЕДЗАКАЗ #" : "🔥 Заказ #") + order.orderNumber,
+    ...(order.orderType === "new_year" ? [`Выдача: ${order.scheduledDate} · ${order.scheduledTime}–${order.scheduledEndTime} (Москва)`] : []),
     `Статус: ${orderStatusLabels[order.status]}`,
     `Получение: ${order.deliveryType === "pickup" ? "Самовывоз" : "Доставка"}`,
+    ...(order.deliveryType === "pickup" ? [`Точка: ${order.pickupPointName || "Точка будет уточнена"}`] : []),
     "",
     "СОСТАВ:"
   ];
@@ -1836,11 +1838,12 @@ async function sendOrderTelegram(store, order) {
       reason: "no_recipients"
     };
   }
-  const settled = await Promise.allSettled(uniqueRecipients.map((chatId) => telegramRequestWithRetry("sendMessage", {
+  const deliveries = uniqueRecipients.map((chatId) => ({
     chat_id: chatId,
     text: uniqueGroups.includes(chatId) ? telegramGroupOrderMessage(order) : telegramMessage(order),
     reply_markup: telegramOrderKeyboard(order)
-  })));
+  }));
+  const settled = await Promise.allSettled(deliveries.map((body) => telegramRequestWithRetry("sendMessage", body)));
   const messages = settled.flatMap((result, index) => result.status === "fulfilled"
     ? [{ chatId: uniqueRecipients[index], messageId: result.value.message_id, audience: uniqueGroups.includes(uniqueRecipients[index]) ? "group" : "personal" }]
     : []);
@@ -1850,6 +1853,8 @@ async function sendOrderTelegram(store, order) {
     sentCount: messages.length,
     recipientCount: uniqueRecipients.length,
     failedChatIds: uniqueRecipients.filter((_, index) => settled[index].status === "rejected"),
+    failedMessages: deliveries.filter((_, index) => settled[index].status === "rejected")
+      .map((body) => ({ body, audience: uniqueGroups.includes(body.chat_id) ? "group" : "personal" })),
     messages,
     reason: firstError?.reason?.message || ""
   };
@@ -1998,7 +2003,11 @@ async function flushMaxOutbox() {
     const completed = new Set();
     for (const entry of due) {
       const delivery = await sendMaxText(entry.text);
-      if (delivery.sent) completed.add(entry.id);
+      if (delivery.sent) {
+        completed.add(entry.id);
+        const order = entry.orderId && store.orders.find((item) => item.id === entry.orderId);
+        if (order) order.max = delivery;
+      }
       else {
         entry.attempts = Number(entry.attempts || 0) + 1;
         entry.nextAttemptAt = now + Math.min(30 * 60_000, 60_000 * 2 ** entry.attempts);
@@ -2019,7 +2028,11 @@ async function flushTelegramOutbox() {
     const completed = new Set();
     for (const entry of due) {
       try {
-        const body = entry.body || { chat_id: entry.chatId, text: entry.text, parse_mode: entry.parseMode || "HTML", disable_web_page_preview: true };
+        const body = { ...(entry.body || { chat_id: entry.chatId, text: entry.text, parse_mode: entry.parseMode || "HTML", disable_web_page_preview: true }) };
+        const queuedOrder = entry.orderId && store.orders.find((item) => item.id === entry.orderId);
+        const isGroup = entry.audience === "group" || groupNotificationChats(store, "new_order").map(String).includes(String(body.chat_id));
+        // Also protect pending messages written by older releases.
+        if (queuedOrder && isGroup) body.text = telegramGroupOrderMessage(queuedOrder);
         const result = await telegramRequestWithRetry(entry.method || "sendMessage", body, 2);
         if (entry.orderId && result?.message_id) {
           const order = store.orders.find((item) => item.id === entry.orderId);
@@ -2027,11 +2040,12 @@ async function flushTelegramOutbox() {
             order.telegram ||= { sent: false, sentCount: 0, recipientCount: 0, messages: [], reason: "" };
             order.telegram.messages ||= [];
             if (!order.telegram.messages.some((message) => String(message.chatId) === String(body.chat_id))) {
-              order.telegram.messages.push({ chatId: body.chat_id, messageId: result.message_id });
+              order.telegram.messages.push({ chatId: body.chat_id, messageId: result.message_id, audience: isGroup ? "group" : "personal" });
               order.telegram.sentCount = order.telegram.messages.length;
             }
             order.telegram.sent = true;
-            order.telegram.reason = "";
+            order.telegram.failedChatIds = (order.telegram.failedChatIds || []).filter((id) => String(id) !== String(body.chat_id));
+            if (!order.telegram.failedChatIds.length) order.telegram.reason = "";
           }
         }
         completed.add(entry.id);
@@ -2571,16 +2585,17 @@ async function api(req, res, url) {
       setCustomerCookies(res,created.customerAccess,isProduction);
 
       try {
-        const telegram = await sendOrderTelegram(created.notificationStore, created.order);
+        const { failedMessages = [], ...telegram } = await sendOrderTelegram(created.notificationStore, created.order);
         await mutateStore(async (freshStore) => {
           const savedOrder = freshStore.orders.find((item) => item.id === created.order.id);
           if (savedOrder) {
             savedOrder.telegram = telegram;
-            for (const chatId of telegram.failedChatIds || []) {
+            for (const { body, audience } of failedMessages) {
               freshStore.telegramOutbox.push({
                 id: crypto.randomUUID(),
                 method: "sendMessage",
-                body: { chat_id: chatId, text: telegramMessage(savedOrder), reply_markup: telegramOrderKeyboard(savedOrder) },
+                body,
+                audience,
                 orderId: savedOrder.id,
                 attempts: 0,
                 nextAttemptAt: Date.now() + 60_000,
@@ -3409,6 +3424,15 @@ const server = createServer(async (req, res) => {
 });
 
 let telegramPollTimer = null;
+let maxOutboxTimer = null;
+let maxOutboxRunning = false;
+async function retryMaxOutbox() {
+  if (maxOutboxRunning) return;
+  maxOutboxRunning = true;
+  try { await flushMaxOutbox(); }
+  catch { console.warn("[max] Outbox processing failed; will retry"); }
+  finally { maxOutboxRunning = false; }
+}
 
 console.log(`[startup] Configuration validated; binding HTTP server to 0.0.0.0:${port}`);
 console.log(`[startup] MAX notifications ${maxConfigured() ? "configured" : "not configured"}`);
@@ -3416,7 +3440,11 @@ server.listen(port, "0.0.0.0", () => {
   console.log(`[startup] HTTP server is listening on http://0.0.0.0:${port}`);
   void ensureStore()
     .then(() => {
-      void flushMaxOutbox();
+      if (maxConfigured()) {
+        void retryMaxOutbox();
+        maxOutboxTimer = setInterval(() => void retryMaxOutbox(), 30_000);
+        maxOutboxTimer.unref();
+      }
       if (telegramPollingEnabled) {
         console.log("[startup] Telegram polling enabled");
         void pollTelegram();
@@ -3437,6 +3465,7 @@ function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
   if (telegramPollTimer) clearInterval(telegramPollTimer);
+  if (maxOutboxTimer) clearInterval(maxOutboxTimer);
   console.log(`Received ${signal}; stopping HTTP server`);
   const forceExit = setTimeout(() => process.exit(1), 10_000);
   forceExit.unref();

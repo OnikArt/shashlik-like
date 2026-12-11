@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {Chrome,delay,inspectPage} from './chrome-harness.mjs';
-const base='http://127.0.0.1:4197',folder='review/product/rework/staff',results=[],checks=[];await mkdir(folder,{recursive:true});
+const base='http://127.0.0.1:4197',folder=(process.env.QA_REVIEW_DIR||'review/product/rework')+'/staff',results=[],checks=[];await mkdir(folder,{recursive:true});
 const customer=await Chrome.isolated(),employee=await Chrome.isolated();
 const pass=v=>{results.push(v);console.log(v);};
 async function shot(name,page=customer){for(const winter of [false,true]){if(page===customer&&await page.eval('document.documentElement.dataset.winter')!==(winter?'on':'off'))await page.click('[data-grill-header] button[aria-pressed]');for(const width of [390,1440]){await page.size(width);await page.screenshot(`${folder}/${winter?'winter':'regular'}-${width}-${name}.jpg`,page===customer);checks.push({name,width,winter,...await page.eval(inspectPage)});}if(page===employee)break;}}

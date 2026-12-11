@@ -1,0 +1,613 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "height": 568,
+      "winter": false,
+      "limit": 486,
+      "scrollY": 0,
+      "heading": {
+        "x": 16,
+        "y": 137,
+        "width": 273,
+        "height": 64.46875,
+        "top": 137,
+        "right": 289,
+        "bottom": 201.46875,
+        "left": 16
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 299.21875,
+          "bottom": 347.21875,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 351.21875,
+          "bottom": 399.21875,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "winter": false,
+      "limit": 585,
+      "scrollY": 0,
+      "heading": {
+        "x": 16,
+        "y": 153,
+        "width": 328,
+        "height": 65.5,
+        "top": 153,
+        "right": 344,
+        "bottom": 218.5,
+        "left": 16
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 328.890625,
+          "bottom": 376.890625,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 380.890625,
+          "bottom": 428.890625,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "winter": false,
+      "limit": 762,
+      "scrollY": 0,
+      "heading": {
+        "x": 16,
+        "y": 153,
+        "width": 343,
+        "height": 68.125,
+        "top": 153,
+        "right": 359,
+        "bottom": 221.125,
+        "left": 16
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 331.515625,
+          "bottom": 379.515625,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 331.515625,
+          "bottom": 379.515625,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "winter": false,
+      "limit": 850,
+      "scrollY": 0,
+      "heading": {
+        "x": 17.1875,
+        "y": 153,
+        "width": 380.625,
+        "height": 75.125,
+        "top": 153,
+        "right": 397.8125,
+        "bottom": 228.125,
+        "left": 17.1875
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 338.515625,
+          "bottom": 386.515625,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 338.515625,
+          "bottom": 386.515625,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 768,
+      "height": 740,
+      "winter": false,
+      "limit": 740,
+      "scrollY": 0,
+      "heading": {
+        "x": 30.71875,
+        "y": 165,
+        "width": 583.671875,
+        "height": 91.5,
+        "top": 165,
+        "right": 614.390625,
+        "bottom": 256.5,
+        "left": 30.71875
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 342.09375,
+          "bottom": 390.484375,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 342.28125,
+          "bottom": 390.28125,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1024,
+      "height": 668,
+      "winter": false,
+      "limit": 668,
+      "scrollY": 0,
+      "heading": {
+        "x": 40.953125,
+        "y": 165,
+        "width": 696.3125,
+        "height": 97.96875,
+        "top": 165,
+        "right": 737.265625,
+        "bottom": 262.96875,
+        "left": 40.953125
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 348.5625,
+          "bottom": 396.953125,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 348.75,
+          "bottom": 396.75,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1366,
+      "height": 600,
+      "winter": false,
+      "limit": 600,
+      "scrollY": 0,
+      "heading": {
+        "x": 54.625,
+        "y": 165,
+        "width": 840,
+        "height": 130.6875,
+        "top": 165,
+        "right": 894.625,
+        "bottom": 295.6875,
+        "left": 54.625
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 381.28125,
+          "bottom": 429.671875,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 381.46875,
+          "bottom": 429.46875,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1440,
+      "height": 780,
+      "winter": false,
+      "limit": 780,
+      "scrollY": 0,
+      "heading": {
+        "x": 80,
+        "y": 185.390625,
+        "width": 840,
+        "height": 155.71875,
+        "top": 185.390625,
+        "right": 920,
+        "bottom": 341.109375,
+        "left": 80
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 444.890625,
+          "bottom": 493.28125,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 445.078125,
+          "bottom": 493.078125,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1920,
+      "height": 920,
+      "winter": false,
+      "limit": 920,
+      "scrollY": 0,
+      "heading": {
+        "x": 320,
+        "y": 210.59375,
+        "width": 840,
+        "height": 183.03125,
+        "top": 210.59375,
+        "right": 1160,
+        "bottom": 393.625,
+        "left": 320
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 497.40625,
+          "bottom": 545.796875,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 497.59375,
+          "bottom": 545.59375,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "winter": true,
+      "limit": 486,
+      "scrollY": 0,
+      "heading": {
+        "x": 16,
+        "y": 137,
+        "width": 273,
+        "height": 64.46875,
+        "top": 137,
+        "right": 289,
+        "bottom": 201.46875,
+        "left": 16
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 299.21875,
+          "bottom": 347.21875,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 351.21875,
+          "bottom": 399.21875,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "winter": true,
+      "limit": 585,
+      "scrollY": 0,
+      "heading": {
+        "x": 16,
+        "y": 153,
+        "width": 328,
+        "height": 65.5,
+        "top": 153,
+        "right": 344,
+        "bottom": 218.5,
+        "left": 16
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 328.890625,
+          "bottom": 376.890625,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 380.890625,
+          "bottom": 428.890625,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "winter": true,
+      "limit": 762,
+      "scrollY": 0,
+      "heading": {
+        "x": 16,
+        "y": 153,
+        "width": 343,
+        "height": 68.125,
+        "top": 153,
+        "right": 359,
+        "bottom": 221.125,
+        "left": 16
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 331.515625,
+          "bottom": 379.515625,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 331.515625,
+          "bottom": 379.515625,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "winter": true,
+      "limit": 850,
+      "scrollY": 0,
+      "heading": {
+        "x": 17.1875,
+        "y": 153,
+        "width": 380.625,
+        "height": 75.125,
+        "top": 153,
+        "right": 397.8125,
+        "bottom": 228.125,
+        "left": 17.1875
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 338.515625,
+          "bottom": 386.515625,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 338.515625,
+          "bottom": 386.515625,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 768,
+      "height": 740,
+      "winter": true,
+      "limit": 740,
+      "scrollY": 0,
+      "heading": {
+        "x": 30.71875,
+        "y": 165,
+        "width": 583.671875,
+        "height": 91.5,
+        "top": 165,
+        "right": 614.390625,
+        "bottom": 256.5,
+        "left": 30.71875
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 342.09375,
+          "bottom": 390.484375,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 342.28125,
+          "bottom": 390.28125,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1024,
+      "height": 668,
+      "winter": true,
+      "limit": 668,
+      "scrollY": 0,
+      "heading": {
+        "x": 40.953125,
+        "y": 165,
+        "width": 696.3125,
+        "height": 97.96875,
+        "top": 165,
+        "right": 737.265625,
+        "bottom": 262.96875,
+        "left": 40.953125
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 348.5625,
+          "bottom": 396.953125,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 348.75,
+          "bottom": 396.75,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1366,
+      "height": 600,
+      "winter": true,
+      "limit": 600,
+      "scrollY": 0,
+      "heading": {
+        "x": 54.625,
+        "y": 165,
+        "width": 840,
+        "height": 130.6875,
+        "top": 165,
+        "right": 894.625,
+        "bottom": 295.6875,
+        "left": 54.625
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 381.28125,
+          "bottom": 429.671875,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 381.46875,
+          "bottom": 429.46875,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1440,
+      "height": 780,
+      "winter": true,
+      "limit": 780,
+      "scrollY": 0,
+      "heading": {
+        "x": 80,
+        "y": 185.390625,
+        "width": 840,
+        "height": 155.71875,
+        "top": 185.390625,
+        "right": 920,
+        "bottom": 341.109375,
+        "left": 80
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 444.890625,
+          "bottom": 493.28125,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 445.078125,
+          "bottom": 493.078125,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    },
+    {
+      "width": 1920,
+      "height": 920,
+      "winter": true,
+      "limit": 920,
+      "scrollY": 0,
+      "heading": {
+        "x": 320,
+        "y": 210.59375,
+        "width": 840,
+        "height": 183.03125,
+        "top": 210.59375,
+        "right": 1160,
+        "bottom": 393.625,
+        "left": 320
+      },
+      "actions": [
+        {
+          "text": "Выбрать блюда",
+          "top": 497.40625,
+          "bottom": 545.796875,
+          "visible": true
+        },
+        {
+          "text": "Заказать к Новому году",
+          "top": 497.59375,
+          "bottom": 545.59375,
+          "visible": true
+        }
+      ],
+      "overflow": false,
+      "contrast": []
+    }
+  ],
+  "phone": [
+    "Набор 10 цифр по одной",
+    "Полный номер проходит HTML-валидацию",
+    "Backspace удаляет последнюю цифру",
+    "Неполный номер не проходит HTML-валидацию",
+    "Набор российского префикса 8",
+    "Удаление цифры перед закрывающей скобкой",
+    "Замена выделенного кода оператора",
+    "Delete пропускает разделители и удаляет следующую цифру",
+    "Вставка номера с 8",
+    "Вставка E.164",
+    "Вставка национального номера с первой 8",
+    "Вставка национального номера с первой 7",
+    "Полная очистка поля"
+  ]
+}

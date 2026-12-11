@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {CalendarDays,Copy,Download,Flame,Heart,KeyRound,LogOut,MapPin,Package,Phone,Settings2,ShieldCheck} from 'lucide-react';
 import {apiFetch} from '../api';
+import {PhoneInput} from '../components/PhoneInput';
 import {Modal} from '../design-system/Controls';
 import tokens from '../design-system/tokens.module.css';
 import s from './profile.module.css';
@@ -41,7 +42,7 @@ export function Account({onRepeat}:{onRepeat:(order:CustomerOrder)=>void}){
    <h2>{screen==='register'?'Создайте свой профиль':screen==='recover'?'Вернуться к своим заказам':'Вход в профиль'}</h2><p>{screen==='register'?'Заказы и предзаказы в одном месте. Без лишних шагов.':screen==='recover'?'Используйте код, который сохранили при создании профиля.':'Введите номер на вашем доверенном устройстве.'}</p>
    <form onSubmit={e=>{e.preventDefault();void action(screen);}} className={s.form}>
     {screen==='register'&&<label>Ваше имя<input required minLength={2} maxLength={80} autoComplete="given-name" placeholder="Как к вам обращаться" value={name} onChange={e=>setName(e.target.value)}/></label>}
-    <label>Номер телефона<input required type="tel" inputMode="tel" autoComplete="tel" placeholder="+7 (900) 000-00-00" value={phone} onChange={e=>setPhone(e.target.value)}/></label>
+    <label>Номер телефона<PhoneInput required value={phone} onChange={setPhone}/></label>
     {screen==='recover'&&<label>Код восстановления<input required type="password" autoComplete="off" spellCheck={false} placeholder="SL-…" value={code} onChange={e=>setCode(e.target.value)}/></label>}
     <button className={s.primary} disabled={busy}>{busy?'Продолжаем…':screen==='register'?'Продолжить':screen==='recover'?'Восстановить доступ':'Войти'}</button>
     {error&&<p className={s.error} role="alert">{error}</p>}

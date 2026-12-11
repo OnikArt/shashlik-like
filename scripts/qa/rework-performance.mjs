@@ -13,4 +13,4 @@ for(const width of [390,1440])for(const path of ['/','/menu'])for(let run=1;run<
   results.push({width,path,run,...result});console.log(JSON.stringify({width,path,run,lcp:result.lcp,cls:result.cls,fcp:result.fcp,bytes:result.resources.reduce((n,r)=>n+r.transfer,0)}));
  }finally{await c.close();}
 }
-await writeFile('review/product/rework/performance.json',JSON.stringify({kind:'Local laboratory CDP, not field CWV or Lighthouse',browser:'Chrome 158 Windows headless, software rendering',network:{latencyMs:150,downloadBytesPerSecond:200000,uploadBytesPerSecond:93750},cpuSlowdown:4,cache:'disabled',runsPerCase:3,results},null,2));
+await writeFile((process.env.QA_REVIEW_DIR||'review/product/rework')+'/performance.json',JSON.stringify({kind:'Local laboratory CDP, not field CWV or Lighthouse',browser:'Chrome 158 Windows headless, software rendering',network:{latencyMs:150,downloadBytesPerSecond:200000,uploadBytesPerSecond:93750},cpuSlowdown:4,cache:'disabled',runsPerCase:3,results},null,2));

@@ -1,0 +1,78 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> shashlik-like@1.0.0 test
+> node --test tests/*.test.js
+
+✔ formatted addresses retain one city and preserve numbered street names (4.396ms)
+✔ delivery address requires a house (0.8738ms)
+✔ delivery address is normalized into separate fields (0.5363ms)
+✔ explicit address outside Voronezh is rejected (0.6763ms)
+✔ normalizer strips control characters and duplicate spaces (0.3915ms)
+✔ new device never gets name or order history without verification; CSRF is rejected (3.4134ms)
+✔ SMS provider absence is explicit, never simulated (0.5962ms)
+✔ real provider contract, one-time OTP, secure session, scoped history, quick unlock, lockout and logout (68.2433ms)
+✔ Russian phone normalization rejects partial lookup (0.4671ms)
+✔ all equivalent Russian phone formats share one canonical contact; names do not identify customers (8.0401ms)
+✔ same phone on an anonymous device cannot overwrite a contact or reveal another grant history (2.7128ms)
+✔ trusted full-phone login, rotating recovery, revoked old sessions and logout require no SMS (3.4463ms)
+✔ order checkout creates one contact and reuses trusted grant; anonymous reuse stays scoped (16.2196ms)
+✔ CSRF and unproven order claims are rejected; protected link claims only its order (1.0217ms)
+✔ legacy verified devices retain proven rights; recovery revokes legacy sessions too (1.3481ms)
+﹣ PostgreSQL idempotency survives retries, concurrency and interruption (1.2559ms) # Set SHASHLIK_TEST_DATABASE_URL for the isolated test cluster
+✔ Layero builds once and starts the HTTP process without rebuilding (7.8939ms)
+✔ MAX receives a privacy-safe order notification through its official API shape (523.5322ms)
+✔ orders and preorders notify Telegram/MAX, retain privacy through queued retries and persist delivery outcomes (91122.4369ms)
+✔ checkout persists before Telegram and exposes a private tracking DTO (5679.7235ms)
+✔ canonical order status model contains only expected statuses (2.6335ms)
+✔ delivery follows controlled forward transitions (0.6633ms)
+✔ pickup skips courier delivery stage (0.3823ms)
+✔ completed and cancelled orders are final (0.2389ms)
+✔ an order remains available after restarting with the same data store (888.5822ms)
+✔ preorders use the real checkout transaction, reserve atomically, replay keys, release cancelled capacity and keep snapshots (665.7276ms)
+✔ uploaded originals stay intact and generated responsive media is cached (173.1936ms)
+✔ preorder diagnostics distinguish missing configuration, disabled, paused, full and expired (4.7697ms)
+✔ pickup point windows and holiday exceptions are enforced by the reservation transaction (2.3073ms)
+✔ full dates remain visible with reason, and cancellation frees capacity without losing the schedule (0.5515ms)
+✔ booked windows cannot be deleted and unknown pickup points are rejected (0.6743ms)
+✔ preorders default to closed without fabricated slots; ordinary orders remain ordinary (2.9832ms)
+✔ Moscow conversion is independent of host timezone and validates calendar dates (1.7813ms)
+✔ capacity includes all non-cancelled reservations and cancellation releases exactly one place (1.4288ms)
+✔ disabled, past, full, cutoff and incompatible fulfillment slots are rejected (1.0713ms)
+✔ settings retain existing reservations and prohibit moving a booked interval (0.6329ms)
+✔ production rejects a missing ADMIN_TOKEN_SECRET before accepting traffic (303.7427ms)
+✔ production rejects PUBLIC_SITE_URL without a URL scheme (317.5501ms)
+✔ production refuses ephemeral file storage (260.8147ms)
+✔ percent promotion is calculated server-side and capped at subtotal (4.586ms)
+✔ promotion period and state are enforced (1.3482ms)
+✔ health endpoints confirm that the service, frontend and store are available (444.3226ms)
+✔ API preflight allows the configured frontend and rejects unknown origins (7.1815ms)
+✔ public catalog exposes explicit addon assignments (11.0296ms)
+✔ file-backed checkout replays a keyed order without creating a duplicate (62.4682ms)
+✔ promotion quote and set order use server prices and preserve snapshots (125.1014ms)
+✔ modifier groups are managed by admin and exposed to the storefront (54.776ms)
+✔ invalid tracking token never exposes an order (4.756ms)
+✔ last active owner cannot deactivate or demote themself (11.4234ms)
+✔ owner cannot delete their own profile (4.8832ms)
+✔ unknown Telegram link code is rejected without creating a user (42.4357ms)
+✔ admin bootstrap does not expose Telegram secrets or one-time links (5.2514ms)
+✔ owner can configure personal Telegram event filters and create a one-time group command (17.4813ms)
+✔ settings and per-kiosk aggregator links persist and are exposed publicly (20.3213ms)
+✔ unsafe kiosk links are rejected (9.7675ms)
+✔ private tracking DTO exposes order details but hides customer identity (8.8871ms)
+✔ sitemap excludes private routes (1.8883ms)
+✔ static compression honours explicit gzip refusal and encoding quality (1.8179ms)
+✔ precompressed Brotli negotiates quality and streams exact public bytes (54.4222ms)
+✔ compressed static bytes decode exactly, vary by encoding, and HEAD has no body (14.1527ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 91338.3967
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
