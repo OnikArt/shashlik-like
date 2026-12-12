@@ -61,16 +61,20 @@ export function attachOrderProfile(s,req,order){
  return issue(s,g,reusableDevice(s,cookies,g));
 }
 
-export function createCustomerProfiles({mutate,read,send,readJson,publicOrderDto,production,siteOrigin,rateLimit}){
+export function createCustomerProfiles({mutate,read,send,readJson,publicOrderDto,production,siteOrigin,siteOrigins=[],rateLimit}){
+ const allowedOrigins=new Set([siteOrigin,...siteOrigins].filter(Boolean).map(value=>new URL(value).origin));
  const profile=(s,g)=>({name:g.name,phone:g.phone,phoneMasked:g.phone.replace(/(\+7)\d{6}(\d{4})/,'$1 ••• ••• $2'),recoverySaved:Boolean(g.recoveryHash),
   orders:s.orders.filter(o=>o.customerGrantId===g.id||(s.customerOrderAccess||[]).some(a=>a.grantId===g.id&&a.orderId===o.id)||(g.verifiedLegacy&&customerPhone(o.phone)===g.phone)).map(o=>({...publicOrderDto(o,s),trackingToken:o.trackingToken})).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))});
  return async(req,res,url)=>{
   if(!url.pathname.startsWith('/api/customer/'))return false;
   res.setHeader('cache-control','no-store');const cookies=cookieValues(req);
-  if(req.method!=='GET'&&(req.headers['x-customer-action']!=='1'||(req.headers.origin&&req.headers.origin!==(siteOrigin||`http://${req.headers.host}`)))){send(res,403,{error:'Запрос отклонён'});return true;}
+  const origin=req.headers.origin;
+  const originAllowed=!origin||allowedOrigins.has(origin)||(!production&&!allowedOrigins.size&&origin===`http://${req.headers.host}`);
+  if(req.method!=='GET'&&(req.headers['x-customer-action']!=='1'||!originAllowed)){send(res,403,{error:'Запрос отклонён',code:'origin_rejected'});return true;}
   if(!rateLimit(req,res,'customer-'+url.pathname,30,60000))return true;
   try{
    if(req.method==='GET'&&url.pathname==='/api/customer/session'){
+    if(!cookies[SESSION]&&!cookies[DEVICE]){send(res,200,{authenticated:false,recognized:null});return true;}
     const s=await read();initialize(s);const g=authority(s,cookies);
     if(g){send(res,200,{authenticated:true,profile:profile(s,g)});return true;}
     const trusted=authority(s,cookies,'device');send(res,200,{authenticated:false,recognized:trusted?{name:trusted.name,phoneMasked:trusted.phone.replace(/(\+7)\d{6}(\d{4})/,'$1 ••• ••• $2')}:null});return true;

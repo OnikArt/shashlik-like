@@ -1,0 +1,22 @@
+[
+  {
+    "script": "lint",
+    "code": 0,
+    "durationMs": 4620
+  },
+  {
+    "script": "typecheck",
+    "code": 0,
+    "durationMs": 4614
+  },
+  {
+    "script": "test",
+    "code": 0,
+    "durationMs": 91641
+  },
+  {
+    "script": "build",
+    "code": 0,
+    "durationMs": 11233
+  }
+]

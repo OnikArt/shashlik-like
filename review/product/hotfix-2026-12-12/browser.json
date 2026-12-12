@@ -1,0 +1,580 @@
+{
+  "results": [
+    "Сжатие реального bootstrap: 14459 → 2689 байт",
+    "Повторная проверка неизменённого меню: HTTP 304",
+    "Регистрация с Origin собственного домена при PUBLIC_SITE_URL хостинга",
+    "Вход на доверенном устройстве через новый список разрешённых доменов",
+    "Одного номера на чужом устройстве по-прежнему недостаточно",
+    "Восстановление с www-домена отзывает прежнее устройство",
+    "Зависший bootstrap прекращается за 12655 мс, запрос один, есть кнопка повторения",
+    "Кнопка повторения действительно восстанавливает сайт после таймаута"
+  ],
+  "screens": [
+    {
+      "name": "profile-created",
+      "title": "Профиль | Шашлык Лайк",
+      "width": 390,
+      "overflow": false,
+      "clippedControls": [],
+      "badImages": [],
+      "contrast": {
+        "checked": 40,
+        "failures": [],
+        "manual": [
+          {
+            "text": "Предстоящие0",
+            "tag": "BUTTON",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          },
+          {
+            "text": "0",
+            "tag": "SPAN",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          },
+          {
+            "text": "История0",
+            "tag": "BUTTON",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          },
+          {
+            "text": "0",
+            "tag": "SPAN",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          }
+        ]
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 72,
+        "visible": true,
+        "top": 762,
+        "bottom": 834
+      },
+      "resources": [
+        {
+          "name": "https://shashlik-like.ru/fonts/Onest-Variable.ttf",
+          "bytes": 193356,
+          "duration": 19.30000001192093
+        },
+        {
+          "name": "https://shashlik-like.ru/assets/index-CL13XXdT.js",
+          "bytes": 411943,
+          "duration": 28.099999994039536
+        },
+        {
+          "name": "https://shashlik-like.ru/assets/index-BAxOROtI.css",
+          "bytes": 102574,
+          "duration": 30.5
+        },
+        {
+          "name": "https://shashlik-like.ru/api/bootstrap",
+          "bytes": 14759,
+          "duration": 28.19999998807907
+        },
+        {
+          "name": "https://shashlik-like.ru/assets/grill-pork-480.avif",
+          "bytes": 17771,
+          "duration": 4.4000000059604645
+        },
+        {
+          "name": "https://shashlik-like.ru/api/preorders?fulfillment=pickup",
+          "bytes": 1821,
+          "duration": 6.899999976158142
+        },
+        {
+          "name": "https://shashlik-like.ru/api/analytics",
+          "bytes": 317,
+          "duration": 14.200000017881393
+        },
+        {
+          "name": "https://shashlik-like.ru/assets/brand-new-year-128.webp",
+          "bytes": 12200,
+          "duration": 6.899999976158142
+        },
+        {
+          "name": "https://shashlik-like.ru/assets/brand-new-year-128.webp",
+          "bytes": 12200,
+          "duration": 4.299999982118607
+        },
+        {
+          "name": "https://shashlik-like.ru/api/customer/session",
+          "bytes": 341,
+          "duration": 4.0999999940395355
+        },
+        {
+          "name": "https://shashlik-like.ru/api/customer/register",
+          "bytes": 529,
+          "duration": 10.600000023841858
+        },
+        {
+          "name": "https://shashlik-like.ru/api/customer/session",
+          "bytes": 465,
+          "duration": 5.799999982118607
+        }
+      ]
+    },
+    {
+      "name": "profile-restored",
+      "title": "Профиль | Шашлык Лайк",
+      "width": 1440,
+      "overflow": false,
+      "clippedControls": [],
+      "badImages": [],
+      "contrast": {
+        "checked": 43,
+        "failures": [],
+        "manual": [
+          {
+            "text": "Предстоящие0",
+            "tag": "BUTTON",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          },
+          {
+            "text": "0",
+            "tag": "SPAN",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          },
+          {
+            "text": "История0",
+            "tag": "BUTTON",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          },
+          {
+            "text": "0",
+            "tag": "SPAN",
+            "class": "",
+            "color": "rgb(16, 13, 11)",
+            "background": [
+              255,
+              250,
+              243,
+              1
+            ],
+            "ratio": 18.65,
+            "required": 4.5
+          }
+        ]
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 0,
+        "visible": false,
+        "top": 0,
+        "bottom": 0
+      },
+      "resources": [
+        {
+          "name": "https://www.shashlik-like.ru/fonts/Onest-Variable.ttf",
+          "bytes": 193356,
+          "duration": 24.69999998807907
+        },
+        {
+          "name": "https://www.shashlik-like.ru/assets/index-CL13XXdT.js",
+          "bytes": 411943,
+          "duration": 31.400000005960464
+        },
+        {
+          "name": "https://www.shashlik-like.ru/assets/index-BAxOROtI.css",
+          "bytes": 102574,
+          "duration": 33
+        },
+        {
+          "name": "https://www.shashlik-like.ru/api/bootstrap",
+          "bytes": 14759,
+          "duration": 30.80000001192093
+        },
+        {
+          "name": "https://www.shashlik-like.ru/assets/grill-pork-480.avif",
+          "bytes": 17771,
+          "duration": 3.9000000059604645
+        },
+        {
+          "name": "https://www.shashlik-like.ru/api/preorders?fulfillment=pickup",
+          "bytes": 1821,
+          "duration": 6.899999976158142
+        },
+        {
+          "name": "https://www.shashlik-like.ru/api/analytics",
+          "bytes": 317,
+          "duration": 13.599999994039536
+        },
+        {
+          "name": "https://www.shashlik-like.ru/assets/brand-new-year-128.webp",
+          "bytes": 12200,
+          "duration": 6.5
+        },
+        {
+          "name": "https://www.shashlik-like.ru/assets/brand-new-year-128.webp",
+          "bytes": 12200,
+          "duration": 4
+        },
+        {
+          "name": "https://www.shashlik-like.ru/api/customer/session",
+          "bytes": 341,
+          "duration": 2.699999988079071
+        },
+        {
+          "name": "https://www.shashlik-like.ru/assets/grill-pork-900.avif",
+          "bytes": 49681,
+          "duration": 6.5
+        },
+        {
+          "name": "https://www.shashlik-like.ru/api/customer/login",
+          "bytes": 514,
+          "duration": 7.300000011920929
+        },
+        {
+          "name": "https://www.shashlik-like.ru/api/customer/recover",
+          "bytes": 529,
+          "duration": 8.299999982118607
+        },
+        {
+          "name": "https://www.shashlik-like.ru/api/customer/session",
+          "bytes": 465,
+          "duration": 5.4000000059604645
+        }
+      ]
+    },
+    {
+      "name": "menu-timeout",
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "width": 390,
+      "overflow": false,
+      "clippedControls": [],
+      "badImages": [],
+      "contrast": {
+        "checked": 5,
+        "failures": [],
+        "manual": []
+      },
+      "dock": null,
+      "resources": [
+        {
+          "name": "http://127.0.0.1:61283/fonts/Onest-Variable.ttf",
+          "bytes": 193356,
+          "duration": 8
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/index-BAxOROtI.css",
+          "bytes": 102574,
+          "duration": 15.400000005960464
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/index-CL13XXdT.js",
+          "bytes": 411943,
+          "duration": 14.299999982118607
+        },
+        {
+          "name": "http://127.0.0.1:61283/api/bootstrap",
+          "bytes": 0,
+          "duration": 12005.799999982119
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/grill-pork-480.avif",
+          "bytes": 17771,
+          "duration": 9.899999976158142
+        },
+        {
+          "name": "http://127.0.0.1:61283/api/preorders?fulfillment=pickup",
+          "bytes": 1821,
+          "duration": 7
+        },
+        {
+          "name": "http://127.0.0.1:61283/api/analytics",
+          "bytes": 317,
+          "duration": 12.200000017881393
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/brand-new-year-128.webp",
+          "bytes": 12200,
+          "duration": 3.800000011920929
+        }
+      ]
+    },
+    {
+      "name": "menu-retry-success",
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "width": 390,
+      "overflow": false,
+      "clippedControls": [],
+      "badImages": [],
+      "contrast": {
+        "checked": 108,
+        "failures": [],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 72,
+        "visible": true,
+        "top": 762,
+        "bottom": 834
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:61283/fonts/Onest-Variable.ttf",
+          "bytes": 193356,
+          "duration": 8
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/index-BAxOROtI.css",
+          "bytes": 102574,
+          "duration": 15.400000005960464
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/index-CL13XXdT.js",
+          "bytes": 411943,
+          "duration": 14.299999982118607
+        },
+        {
+          "name": "http://127.0.0.1:61283/api/bootstrap",
+          "bytes": 0,
+          "duration": 12005.799999982119
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/grill-pork-480.avif",
+          "bytes": 17771,
+          "duration": 9.899999976158142
+        },
+        {
+          "name": "http://127.0.0.1:61283/api/preorders?fulfillment=pickup",
+          "bytes": 1821,
+          "duration": 7
+        },
+        {
+          "name": "http://127.0.0.1:61283/api/analytics",
+          "bytes": 317,
+          "duration": 12.200000017881393
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/brand-new-year-128.webp",
+          "bytes": 12200,
+          "duration": 3.800000011920929
+        },
+        {
+          "name": "http://127.0.0.1:61283/api/bootstrap",
+          "bytes": 14759,
+          "duration": 8.5
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0.5999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/catalog/shashlik-hero-optimized-480.avif",
+          "bytes": 9276,
+          "duration": 6.799999982118607
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 12783,
+          "duration": 10.599999994039536
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/garlic-sauce-modern.svg",
+          "bytes": 1944,
+          "duration": 11.5
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/flatbread-modern.svg",
+          "bytes": 1713,
+          "duration": 11.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:61283/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 13849,
+          "duration": 12.300000011920929
+        }
+      ]
+    }
+  ],
+  "originEmulation": "Canonical HTTPS domain emulated via CDP interception; ALL actual HTTP requests are forwarded to localhost, never production",
+  "nativeSameOrigin": {
+    "requests": [
+      {
+        "duration": 18.399999976158142,
+        "encodedBytes": 2689,
+        "decodedBytes": 14459
+      }
+    ],
+    "checks": {
+      "title": "Шашлык с доставкой в Воронеже | Шашлык Лайк",
+      "width": 390,
+      "overflow": false,
+      "clippedControls": [],
+      "badImages": [],
+      "contrast": {
+        "checked": 108,
+        "failures": [],
+        "manual": []
+      },
+      "dock": {
+        "count": 4,
+        "labels": [
+          "Главная",
+          "Меню",
+          "Корзина",
+          "Профиль"
+        ],
+        "height": 72,
+        "visible": true,
+        "top": 762,
+        "bottom": 834
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4197/fonts/Onest-Variable.ttf",
+          "bytes": 90162,
+          "duration": 11.099999994039536
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-CqytdUxV.js",
+          "bytes": 106129,
+          "duration": 15.5
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/index-BAxOROtI.css",
+          "bytes": 17284,
+          "duration": 12
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/bootstrap",
+          "bytes": 2989,
+          "duration": 18.399999976158142
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/grill-pork-480.avif",
+          "bytes": 17771,
+          "duration": 14.900000005960464
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/preorders?fulfillment=pickup",
+          "bytes": 601,
+          "duration": 7.800000011920929
+        },
+        {
+          "name": "http://127.0.0.1:4197/api/analytics",
+          "bytes": 317,
+          "duration": 13.099999994039536
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 12200,
+          "duration": 2.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/brand-new-year-128.webp",
+          "bytes": 0,
+          "duration": 0.5999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shashlik-hero-optimized-480.avif",
+          "bytes": 9276,
+          "duration": 4.9000000059604645
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/shawarma-optimized-480.avif",
+          "bytes": 12783,
+          "duration": 6.0999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/garlic-sauce-modern.svg",
+          "bytes": 971,
+          "duration": 6
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/flatbread-modern.svg",
+          "bytes": 878,
+          "duration": 6.0999999940395355
+        },
+        {
+          "name": "http://127.0.0.1:4197/assets/catalog/chicken-skewer-reference-v1-480.avif",
+          "bytes": 13849,
+          "duration": 6.700000017881393
+        }
+      ]
+    }
+  }
+}

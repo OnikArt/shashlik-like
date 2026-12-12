@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <script>if (!location.pathname.startsWith('/admin')) window.__slBootstrap = fetch('/api/bootstrap', {headers: {accept: 'application/json'}}).catch(() => null);</script>
+    <script>if (!location.pathname.startsWith('/admin')) { const controller=new AbortController(); setTimeout(()=>controller.abort(),12000); window.__slBootstrap=fetch('/api/bootstrap',{headers:{accept:'application/json'},signal:controller.signal}).catch(()=>null); }</script>
     <script>try { document.documentElement.dataset.winter = localStorage.getItem("winter-mode") === "on" ? "on" : "off"; } catch {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="preload" href="/fonts/Onest-Variable.ttf" as="font" type="font/ttf" crossorigin />

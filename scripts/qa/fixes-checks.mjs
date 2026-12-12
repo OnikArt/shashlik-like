@@ -2,7 +2,7 @@ import {spawn} from 'node:child_process';
 import path from 'node:path';
 import {appendFileSync,writeFileSync} from 'node:fs';
 import {writeFile} from 'node:fs/promises';
-const folder='review/product/fixes-2026-12-11';
+const folder=process.env.QA_REVIEW_DIR||'review/product/fixes-2026-12-11';
 const results=[];
 for(const script of ['lint','typecheck','test','build']){
  const started=Date.now();const npm=process.env.npm_execpath||path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js');const child=spawn(process.execPath,[npm,script==='test'?'test':'run',...(script==='test'?[]:[script])],{stdio:['ignore','pipe','pipe']});const log=`${folder}/${script}.log`;writeFileSync(log,'');

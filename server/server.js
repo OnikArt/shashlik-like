@@ -8,6 +8,8 @@ import crypto from "node:crypto";
 import pg from "pg";
 import { createCustomerProfiles, attachOrderProfile, setCustomerCookies, validateCustomerContacts, syncCustomerContacts, customerPhone } from "./customer-profiles.js";
 import { streamStatic } from "./static-response.js";
+import {createPublicSnapshot,sendPublicJson} from "./public-response.js";
+import {deliverOutbox} from "./outbox.js";
 import { optimizedImage, coalesceImage, uploadVariants, imageWidths, imageFormats } from "./images.js";
 import { availableOrderTransitions, legacyOrderStatuses, orderStatusLabels, orderStatuses, orderStatusTimestamp } from "./order-status.js";
 import { AddressValidationError, validateDeliveryAddress } from "./address-service.js";
@@ -89,6 +91,10 @@ function optionalExternalUrl(value, fieldName) {
 }
 
 const publicSiteOrigin = parseHttpOrigin(process.env.PUBLIC_SITE_URL, "PUBLIC_SITE_URL", { required: isProduction });
+// Custom production domains remain valid when the hosting URL is still configured.
+// Only exact first-party origins are accepted; no Host/forwarded-header reflection.
+const customerSiteOrigins = [publicSiteOrigin, "https://shashlik-like.ru", "https://www.shashlik-like.ru",
+  ...(!isProduction ? corsOriginPatterns.filter(origin => !origin.includes("*")) : [])].filter(Boolean);
 corsOriginPatterns.forEach((origin) => parseHttpOrigin(origin, "CORS_ALLOWED_ORIGINS", { allowWildcard: true }));
 
 if (!Number.isInteger(port) || port < 1 || port > 65_535) {
@@ -100,6 +106,7 @@ if (!Number.isFinite(databaseConnectionTimeoutMs) || databaseConnectionTimeoutMs
 
 function isAllowedCorsOrigin(origin) {
   if (!origin) return false;
+  if (customerSiteOrigins.includes(origin)) return true;
   return corsOriginPatterns.some((pattern) => {
     if (!pattern.includes("*")) return origin === pattern;
     const expression = pattern.split("*").map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^./]+");
@@ -667,6 +674,10 @@ const storageStartup = {
   readyAt: 0
 };
 let storeInitializationPromise = null;
+const publicSnapshot=createPublicSnapshot(readStore,store=>({
+  ...Object.fromEntries(['categories','products','addons','modifierGroups','promotions','pickupPoints','settings','newYearPreorders'].map(key=>[key,store[key]])),
+  orders:store.orders.filter(o=>o.orderType==='new_year').map(({orderType,status,preorderSlotId})=>({orderType,status,preorderSlotId}))
+}));
 
 async function initializeStore() {
   if (databasePool) {
@@ -1050,7 +1061,7 @@ function writeStore(store) {
     }
   });
   storeWriteQueue = operation.catch(() => undefined);
-  return operation;
+  return operation.then(result=>{publicSnapshot.invalidate();return result;});
 }
 
 let storeMutationQueue = Promise.resolve();
@@ -1123,7 +1134,7 @@ function mutateStore(mutator, idempotency = null) {
     return result;
   });
   storeMutationQueue = operation.catch(() => undefined);
-  return operation;
+  return operation.then(result=>{if(result?.changed!==false)publicSnapshot.invalidate();return result;});
 }
 
 class OrderStatusError extends Error {
@@ -1996,67 +2007,33 @@ async function notifyAudit(store, actor, scope, action, subject, changes = []) {
 
 async function flushMaxOutbox() {
   if (!maxConfigured()) return;
-  await mutateStore(async (store) => {
-    const now = Date.now();
-    const due = store.maxOutbox.filter((entry) => Number(entry.nextAttemptAt || 0) <= now).slice(0, 10);
-    if (!due.length) return { changed: false };
-    const completed = new Set();
-    for (const entry of due) {
-      const delivery = await sendMaxText(entry.text);
-      if (delivery.sent) {
-        completed.add(entry.id);
-        const order = entry.orderId && store.orders.find((item) => item.id === entry.orderId);
-        if (order) order.max = delivery;
-      }
-      else {
-        entry.attempts = Number(entry.attempts || 0) + 1;
-        entry.nextAttemptAt = now + Math.min(30 * 60_000, 60_000 * 2 ** entry.attempts);
-        if (entry.attempts >= 6) completed.add(entry.id);
-      }
-    }
-    store.maxOutbox = store.maxOutbox.filter((entry) => !completed.has(entry.id));
-    return { changed: true };
+  await deliverOutbox({mutate:mutateStore,queue:'maxOutbox',deliver:entry=>sendMaxText(entry.text),
+    record(store,entry,result){const order=entry.orderId&&store.orders.find(o=>o.id===entry.orderId);if(order)order.max=result;}
   });
 }
 
 async function flushTelegramOutbox() {
   if (!process.env.TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_DISABLED === "true") return;
-  await mutateStore(async (store) => {
-    const now = Date.now();
-    const due = store.telegramOutbox.filter((entry) => Number(entry.nextAttemptAt || 0) <= now).slice(0, 10);
-    if (!due.length) return { changed: false };
-    const completed = new Set();
-    for (const entry of due) {
-      try {
-        const body = { ...(entry.body || { chat_id: entry.chatId, text: entry.text, parse_mode: entry.parseMode || "HTML", disable_web_page_preview: true }) };
-        const queuedOrder = entry.orderId && store.orders.find((item) => item.id === entry.orderId);
-        const isGroup = entry.audience === "group" || groupNotificationChats(store, "new_order").map(String).includes(String(body.chat_id));
-        // Also protect pending messages written by older releases.
-        if (queuedOrder && isGroup) body.text = telegramGroupOrderMessage(queuedOrder);
-        const result = await telegramRequestWithRetry(entry.method || "sendMessage", body, 2);
-        if (entry.orderId && result?.message_id) {
-          const order = store.orders.find((item) => item.id === entry.orderId);
-          if (order) {
-            order.telegram ||= { sent: false, sentCount: 0, recipientCount: 0, messages: [], reason: "" };
-            order.telegram.messages ||= [];
-            if (!order.telegram.messages.some((message) => String(message.chatId) === String(body.chat_id))) {
-              order.telegram.messages.push({ chatId: body.chat_id, messageId: result.message_id, audience: isGroup ? "group" : "personal" });
-              order.telegram.sentCount = order.telegram.messages.length;
-            }
-            order.telegram.sent = true;
-            order.telegram.failedChatIds = (order.telegram.failedChatIds || []).filter((id) => String(id) !== String(body.chat_id));
-            if (!order.telegram.failedChatIds.length) order.telegram.reason = "";
-          }
-        }
-        completed.add(entry.id);
-      } catch {
-        entry.attempts = Number(entry.attempts || 0) + 1;
-        entry.nextAttemptAt = now + Math.min(30 * 60_000, 60_000 * 2 ** entry.attempts);
-        if (entry.attempts >= 6) completed.add(entry.id);
+  await deliverOutbox({mutate:mutateStore,queue:'telegramOutbox',
+    prepare(entry,store){
+      const body={...(entry.body||{chat_id:entry.chatId,text:entry.text,parse_mode:entry.parseMode||'HTML',disable_web_page_preview:true})};
+      const order=entry.orderId&&store.orders.find(o=>o.id===entry.orderId);
+      const isGroup=entry.audience==='group'||groupNotificationChats(store,'new_order').map(String).includes(String(body.chat_id));
+      if(order&&isGroup)body.text=telegramGroupOrderMessage(order);
+      return {method:entry.method||'sendMessage',body,isGroup};
+    },
+    async deliver(job){return{sent:true,message:await telegramRequestWithRetry(job.method,job.body,2)};},
+    record(store,entry,result,job){
+      const order=entry.orderId&&store.orders.find(o=>o.id===entry.orderId);if(!order||!result.message?.message_id)return;
+      order.telegram||={sent:false,sentCount:0,recipientCount:0,messages:[],reason:''};order.telegram.messages||=[];
+      if(!order.telegram.messages.some(m=>String(m.chatId)===String(job.body.chat_id))){
+        order.telegram.messages.push({chatId:job.body.chat_id,messageId:result.message.message_id,audience:job.isGroup?'group':'personal'});
+        order.telegram.sentCount=order.telegram.messages.length;
       }
+      order.telegram.sent=true;
+      order.telegram.failedChatIds=(order.telegram.failedChatIds||[]).filter(id=>String(id)!==String(job.body.chat_id));
+      if(!order.telegram.failedChatIds.length)order.telegram.reason='';
     }
-    store.telegramOutbox = store.telegramOutbox.filter((entry) => !completed.has(entry.id));
-    return { changed: true };
   });
 }
 
@@ -2343,7 +2320,7 @@ async function sendHealth(res) {
   });
 }
 
-const customerApi = createCustomerProfiles({mutate:mutateStore,read:readStore,send,readJson,publicOrderDto,production:isProduction,siteOrigin:publicSiteOrigin,rateLimit:enforceRateLimit});
+const customerApi = createCustomerProfiles({mutate:mutateStore,read:readStore,send,readJson,publicOrderDto,production:isProduction,siteOrigin:publicSiteOrigin,siteOrigins:customerSiteOrigins,rateLimit:enforceRateLimit});
 
 async function api(req, res, url) {
   if (req.method === "GET" && url.pathname === "/api/health") {
@@ -2385,17 +2362,17 @@ async function api(req, res, url) {
     } catch {return send(res,404,{error:"Изображение недоступно"});}
   }
 
-  const store = await readStore();
-
   if (req.method === "GET" && url.pathname === "/api/bootstrap") {
-    return send(res, 200, publicStore(store));
+    return sendPublicJson(req,res,publicStore(await publicSnapshot.read()));
   }
 
   if (req.method === "GET" && url.pathname === "/api/preorders") {
     const fulfillment=url.searchParams.get('fulfillment')||'';
     if(fulfillment&&!['pickup','delivery'].includes(fulfillment))return send(res,400,{error:'Неизвестный способ получения'});
-    return send(res, 200, preorderAvailability(store,Date.now(),false,{fulfillment,pickupPointId:url.searchParams.get('pickupPointId')||''}));
+    return sendPublicJson(req,res,preorderAvailability(await publicSnapshot.read(),Date.now(),false,{fulfillment,pickupPointId:url.searchParams.get('pickupPointId')||''}));
   }
+
+  const store = await readStore();
 
   if (req.method === "POST" && url.pathname === "/api/promotions/quote") {
     if (!enforceRateLimit(req, res, "promotion-quote", 40, 60_000)) return;
